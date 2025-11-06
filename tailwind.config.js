@@ -14,9 +14,11 @@ export default {
         'accent-purple': '#a855f7',
         'accent-pink': '#ec4899',
         dark: {
-          100: '#1a1a2e',
+          100: '#0a0e27',
           200: '#16213e',
           300: '#0f3460',
+          400: '#0a0e27',
+          500: '#16213e',
         },
         accent: {
           blue: '#00d4ff',

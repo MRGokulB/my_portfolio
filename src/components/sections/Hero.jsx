@@ -123,7 +123,7 @@ const Hero = () => {
           ].map((stat, index) => (
             <motion.div
               key={index}
-              className="glass-effect rounded-lg p-6"
+              className="  rounded-lg p-6"
               whileHover={{ scale: 1.05, y: -5 }}
             >
               <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">
