@@ -4,21 +4,38 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class', // Keeping class just in case, but forcing light mode
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#ffffff', // True White
-        surface: '#f5f5f5',    // Light Gray
-        primary: '#000000',    // True Black
-        secondary: '#333333',  // Dark Gray
-        muted: '#999999',
-        accent: '#ff3b30',     // International Orange
+        void: '#09090b',
+        surface: {
+          DEFAULT: '#121216',
+          elevated: '#18181f',
+          subtle: '#202029',
+        },
+        lime: {
+          accent: '#d4ff32',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
+        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        display: ['Syne', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
+      },
+      animation: {
+        'marquee-left': 'marqueeLeft 30s linear infinite',
+        'marquee-right': 'marqueeRight 30s linear infinite',
+      },
+      keyframes: {
+        marqueeLeft: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        marqueeRight: {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0%)' },
+        },
       },
     },
   },

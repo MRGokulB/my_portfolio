@@ -1,98 +1,115 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight, Terminal, Shield, ArrowDown, Disc } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
+import VelocityMarquee from '../interactive/VelocityMarquee';
 
 const Hero = () => {
   const { personal } = portfolioData;
-  const firstName = personal.name.split(' ')[0];
-  const lastName = personal.name.split(' ').slice(1).join(' ');
+  const myPhoto = `${import.meta.env.BASE_URL}profile.jpg`;
 
   return (
-    <section id="hero" className="w-full">
-      <div className="grid grid-cols-1 md:grid-cols-12 min-h-[80vh] border-b border-black bg-white">
-        <div className="md:col-span-8 border-r border-black p-8 md:p-12 flex flex-col justify-between">
-          <div>
-            <motion.h1
-              initial={{ x: -30, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.7 }}
-              className="text-[12vw] md:text-[7.5rem] font-black leading-[0.85] tracking-tighter uppercase"
+    <section className="relative min-h-[90vh] flex flex-col justify-between pt-8 sm:pt-16 pb-12 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 w-full mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
+          <div className="max-w-4xl">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-[#d4ff32] mb-6"
             >
-              {firstName} <br />
-              <span className="text-white bg-accent px-4 ml-0 md:ml-4 inline-block">{lastName}</span> <br />
-              Architect
+              <span className="w-2 h-2 rounded-full bg-[#d4ff32] animate-pulse" />
+              <span>GANGAPRASAD BODDAWAR / ARCHITECTURAL PORTFOLIO</span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="text-5xl sm:text-7xl lg:text-[7.5rem] font-extrabold uppercase font-editorial tracking-tighter leading-[0.9] text-white mb-8"
+            >
+              SYSTEMS <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-zinc-600">
+                ARCHITECT
+              </span> <br />
+              <span className="text-[#d4ff32]">
+                & AI BUILDER
+              </span>
             </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-lg sm:text-xl text-zinc-300 max-w-2xl leading-relaxed mb-10 font-normal"
+            >
+              Building resilient, distributed enterprise backends, generative AI multi-agent pipelines, and high-precision spatial web interfaces.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-wrap items-center gap-5"
+            >
+              <a
+                href="#projects"
+                className="px-8 py-4 rounded-full bg-[#d4ff32] text-black font-extrabold text-sm uppercase tracking-wider font-editorial hover:bg-white hover:scale-105 transition-all shadow-[0_0_25px_rgba(212,255,50,0.4)] flex items-center gap-2 group"
+              >
+                <span>View Selected Works</span>
+                <ArrowDown size={16} className="group-hover:translate-y-1 transition-transform" />
+              </a>
+
+              <a
+                href="#contact"
+                className="px-8 py-4 rounded-full border border-white/20 text-white font-mono text-xs uppercase tracking-widest hover:border-[#d4ff32] hover:text-[#d4ff32] transition-colors flex items-center gap-2"
+              >
+                <span>Direct Transmission</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </motion.div>
           </div>
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mt-12 gap-8">
-            <p className="max-w-md text-xl font-medium leading-tight text-secondary">
-              {personal.tagline}
-            </p>
-            <div className="w-12 h-12 border-2 border-black rounded-full shrink-0 flex items-center justify-center transition-transform hover:rotate-90 motion-safe:duration-500">
-              <div className="w-3 h-3 bg-black rounded-full" />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="w-full lg:w-80 shrink-0"
+          >
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 editorial-card p-3 shadow-2xl">
+              <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900">
+                <img
+                  src={myPhoto}
+                  alt={personal.name}
+                  className="w-full h-full object-cover object-top filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono text-[#d4ff32]">
+                  [ STATION : IN ]
+                </div>
+              </div>
+
+              <div className="p-4 pt-4 flex flex-col gap-2 font-mono text-xs text-zinc-400">
+                <div className="flex justify-between items-center">
+                  <span>LOCATION:</span>
+                  <span className="text-zinc-200">NANDED / REMOTE</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span>ENGINEERING:</span>
+                  <span className="text-[#d4ff32] font-semibold">2+ YRS PROD</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span>DEPLOYMENTS:</span>
+                  <span className="text-zinc-200">10+ ENTERPRISE</span>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div className="md:col-span-4 h-full relative group min-h-[50vh]">
-          <img
-            src={`${import.meta.env.BASE_URL}profile.jpg`}
-            alt="Portrait"
-            className="w-full h-full object-cover absolute inset-0 filter grayscale group-hover:grayscale-0 transition-[filter] duration-500"
-          />
-          <div className="absolute top-4 left-4 bg-white px-3 py-1 text-xs border border-black z-10">
-            Fig. 01: {personal.title}
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 border-b border-black">
-        <div className="md:col-span-1 border-r border-black aspect-square flex items-center justify-center bg-accent text-white group overflow-hidden">
-          <h2 className="text-5xl font-black -rotate-90 group-hover:rotate-0 transition-transform duration-500 uppercase">
-            Systems
-          </h2>
-        </div>
-        <div className="md:col-span-2 aspect-square md:aspect-auto relative group overflow-hidden bg-black text-white p-8 md:p-12 flex flex-col justify-end">
-          <div className="relative z-10 max-w-lg">
-            <h3 className="text-3xl md:text-4xl font-bold mb-4 uppercase tracking-tighter">
-              Architecture of Information
-            </h3>
-            <p className="text-sm leading-relaxed text-white/80">
-              {personal.bio}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 border-b border-black">
-        <div className="md:col-span-2 border-r border-black p-8 h-96 flex flex-col justify-between hover:bg-black hover:text-white transition-colors duration-500">
-          <span className="text-xs text-secondary mb-4 block font-medium group-hover:text-white/80">
-            01 / Concept
-          </span>
-          <p className="text-3xl font-bold leading-tight tracking-tight">
-            We strip away the non-essential to reveal the core truth of the platform.
-          </p>
-        </div>
-        <div className="md:col-span-1 border-r border-black p-8 h-96 bg-secondary text-white flex flex-col justify-between">
-          <span className="text-xs text-white/80 mb-4 block font-medium">
-            02 / Execution
-          </span>
-          <div className="h-full flex items-center justify-center">
-            <div className="w-20 h-20 border-2 border-white rounded-full flex items-center justify-center">
-              <div className="w-6 h-6 bg-white rounded-full" />
-            </div>
-          </div>
-        </div>
-        <div className="md:col-span-1 p-8 h-96 flex flex-col justify-between bg-white hover:bg-accent hover:text-white transition-colors duration-300">
-          <span className="text-xs text-secondary mb-4 block font-medium">
-            03 / Delivery
-          </span>
-          <ul className="space-y-4 text-sm font-medium">
-            <li className="flex justify-between border-b border-current pb-2"><span>Architecture</span> <span>Core</span></li>
-            <li className="flex justify-between border-b border-current pb-2"><span>Frontend</span> <span>Modern</span></li>
-            <li className="flex justify-between border-b border-current pb-2"><span>Backend</span> <span>Scalable</span></li>
-          </ul>
-        </div>
-      </div>
+      <VelocityMarquee text="FULL STACK ARCHITECT • ENTERPRISE AI SAAS • DISTRIBUTED SYSTEMS • POSTGRESQL & RLS • HIGH THROUGHPUT" />
     </section>
   );
 };

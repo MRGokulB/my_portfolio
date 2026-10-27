@@ -1,93 +1,195 @@
-import React, { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUp, Menu, X, ArrowUpRight } from 'lucide-react';
+import ParticleCanvas from './interactive/ParticleCanvas';
+import MagneticCursor from './interactive/MagneticCursor';
+import SystemTelemetry from './interactive/SystemTelemetry';
 import { portfolioData } from '../data/portfolio';
 
 const Layout = () => {
-  const { personal } = portfolioData;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const firstName = personal.name.split(' ')[0].toUpperCase();
-  const lastName = personal.name.split(' ').slice(1).join(' ').toUpperCase();
+  const [scrolled, setScrolled] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const location = useLocation();
+  const { personal } = portfolioData;
 
   const navItems = [
     { name: 'Index', path: '/' },
-    { name: 'Works', path: '/works' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' }
+    { name: 'Selected Works', path: '/works' },
+    { name: 'Architecture', path: '/about' },
+    { name: 'Contact', path: '/contact' },
   ];
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+      setShowScrollTop(window.scrollY > 400);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <div className="min-h-screen bg-background text-primary flex">
-      <aside className="hidden md:flex w-64 fixed top-0 left-0 h-screen border-r border-black bg-white z-50 flex-col justify-between p-8">
-        <div>
-          <h1 className="text-4xl font-black tracking-tighter mb-12 uppercase leading-[0.8]">
-            {firstName}<span className="text-accent">.</span><br />
-            {lastName}
-          </h1>
+    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5] flex flex-col relative selection:bg-[#d4ff32] selection:text-black noise-overlay">
+      <ParticleCanvas />
+      <MagneticCursor />
+      <SystemTelemetry />
 
-          <nav className="flex flex-col gap-4">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                className={({ isActive }) =>
-                  `text-lg font-bold uppercase tracking-wide hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 ${isActive ? 'text-accent' : ''}`
-                }
-              >
-                {item.name}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-
-        <div className="text-xs text-secondary space-y-1">
-          <p>© {new Date().getFullYear()}</p>
-          <p>{personal.location.split('|')[0]}</p>
-        </div>
-      </aside>
-
-      <main className="w-full md:ml-64 min-h-screen relative">
-        <header className="h-16 border-b border-black md:flex hidden items-center justify-between px-8 bg-white sticky top-0 z-40">
-          <span className="text-xs text-secondary font-medium">Available for commission</span>
-          <span className="text-xs text-secondary font-mono">{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-        </header>
-
-        <header className="h-16 md:hidden border-b border-black flex items-center justify-between px-6 bg-white sticky top-0 z-40">
-          <NavLink to="/" className="text-xl font-black tracking-tighter uppercase focus-visible:outline-2 focus-visible:outline-accent">
-            {firstName}<span className="text-accent">.</span>{lastName}
-          </NavLink>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation"
-            aria-expanded={mobileMenuOpen}
-            className="text-xs font-medium border border-black px-3 py-1.5 transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-10 py-5 transition-all duration-300 pointer-events-none ${
+          scrolled ? 'backdrop-blur-md bg-[#09090b]/80 border-b border-white/5' : ''
+        }`}
+      >
+        <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
+          <NavLink
+            to="/"
+            className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-[#d4ff32]"
           >
-            {mobileMenuOpen ? 'Close' : 'Menu'}
-          </button>
-        </header>
+            <div className="w-2.5 h-2.5 rounded-full bg-[#d4ff32] shadow-[0_0_8px_#d4ff32] group-hover:scale-125 transition-transform" />
+            <div className="flex flex-col">
+              <span className="text-base font-extrabold tracking-tight font-editorial text-white group-hover:text-[#d4ff32] transition-colors">
+                GOKUL BODDAWAR
+              </span>
+              <span className="text-[10px] text-zinc-400 font-mono tracking-widest uppercase">
+                Systems Architect
+              </span>
+            </div>
+          </NavLink>
 
+          <nav className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <NavLink
+                  key={item.name}
+                  to={item.path}
+                  className={`text-xs font-mono uppercase tracking-widest transition-colors duration-200 relative py-1 focus-visible:outline-2 focus-visible:outline-[#d4ff32] ${
+                    isActive ? 'text-[#d4ff32] font-semibold' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <span>{item.name}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navIndicator"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#d4ff32]"
+                    />
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-4">
+            <NavLink
+              to="/contact"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-xs font-mono tracking-wider uppercase text-white hover:bg-[#d4ff32] hover:text-black hover:border-[#d4ff32] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#d4ff32]"
+            >
+              <span>Initiate Contact</span>
+              <ArrowUpRight size={14} />
+            </NavLink>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-zinc-400 hover:text-white focus-visible:outline-2 focus-visible:outline-[#d4ff32]"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
         {mobileMenuOpen && (
-          <nav className="md:hidden border-b border-black bg-white flex flex-col p-6 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-x-4 top-24 z-50 p-6 rounded-2xl editorial-card border border-white/10 md:hidden flex flex-col gap-4 shadow-2xl"
+          >
             {navItems.map((item) => (
               <NavLink
                 key={item.name}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `text-xl font-bold uppercase tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-black hover:text-accent'}`
+                  `px-4 py-3 rounded-xl text-base font-editorial uppercase tracking-wider flex items-center justify-between ${
+                    isActive
+                      ? 'bg-[#d4ff32] text-black font-bold'
+                      : 'text-zinc-300 hover:bg-white/5'
+                  }`
                 }
               >
-                {item.name}
+                <span>{item.name}</span>
+                <span className="text-xs font-mono opacity-60">0{navItems.indexOf(item) + 1}</span>
               </NavLink>
             ))}
-          </nav>
+          </motion.div>
         )}
+      </AnimatePresence>
 
-        <div className="p-0">
-          <Outlet />
-        </div>
+      <main className="flex-1 relative z-10 pt-28">
+        <Outlet />
       </main>
+
+      <footer className="relative z-10 border-t border-white/10 bg-[#09090b] mt-32">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 py-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+          <div className="flex flex-col gap-2">
+            <span className="text-2xl font-extrabold font-editorial tracking-tight text-white">
+              GOKUL BODDAWAR
+            </span>
+            <span className="text-xs text-zinc-400 max-w-sm">
+              Architecting high-concurrency systems, multi-agent AI pipelines, and zero-compromise web applications.
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-8 text-xs font-mono uppercase tracking-wider text-zinc-400">
+            {Object.entries(personal.social).map(([platform, url]) => (
+              <a
+                key={platform}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#d4ff32] transition-colors focus-visible:outline-2 focus-visible:outline-[#d4ff32]"
+              >
+                {platform}
+              </a>
+            ))}
+          </div>
+
+          <div className="text-xs font-mono text-zinc-500">
+            © {new Date().getFullYear()} · STUDIO EDITION
+          </div>
+        </div>
+      </footer>
+
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            onClick={scrollToTop}
+            className="fixed bottom-6 right-6 z-40 p-3.5 rounded-full editorial-card border border-white/20 text-white hover:bg-[#d4ff32] hover:text-black hover:border-[#d4ff32] transition-all shadow-xl focus-visible:outline-2 focus-visible:outline-[#d4ff32]"
+            aria-label="Scroll back to top"
+          >
+            <ArrowUp size={18} />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

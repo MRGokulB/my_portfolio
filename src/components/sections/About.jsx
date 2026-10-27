@@ -1,79 +1,97 @@
+import React from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 
 const About = () => {
-  const { personal, skills } = portfolioData;
-  const allSkills = skills.flatMap(s => s.items).slice(0, 8);
+  const { personal } = portfolioData;
+
+  const tenets = [
+    {
+      code: '01',
+      title: 'MULTI-TENANT ISOLATION',
+      body: 'Zero cross-tenant leakage. Strict PostgreSQL Row-Level Security (RLS) enforcement at the engine layer ensures ironclad compliance across enterprise cohorts.',
+    },
+    {
+      code: '02',
+      title: 'AUTONOMOUS AI SAAS PIPELINES',
+      body: 'Production RAG, function-calling agent swarms, and streaming LLM integrations designed for low-latency inference and auditable traceability.',
+    },
+    {
+      code: '03',
+      title: 'ZERO-COMPROMISE PERFORMANCE',
+      body: 'Optimizing payload budgets, indexing relational models, leveraging edge networks, and engineering fluid, accessible frontends that never drop a frame.',
+    },
+  ];
 
   return (
-    <section id="about" className="w-full bg-white border-b border-black">
-      <div className="grid grid-cols-1 md:grid-cols-12">
-        <div className="md:col-span-5 border-b md:border-b-0 md:border-r border-black flex flex-col justify-between">
-          <div className="p-8 md:p-12 bg-surface flex-1 border-b border-black">
-            <h2 className="heading-display !mb-0 text-5xl md:text-6xl text-black">
-              Building <br />
-              The Digital <br />
-              Future.
-            </h2>
+    <section id="about" className="py-28 px-6 sm:px-10 max-w-7xl mx-auto relative z-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#d4ff32] mb-3">
+            <span>[ 03 / DOCTRINE ]</span>
           </div>
+          <h2 className="text-4xl sm:text-6xl font-extrabold uppercase font-editorial tracking-tight text-white">
+            SYSTEMS <span className="text-[#d4ff32]">PHILOSOPHY</span>
+          </h2>
+        </div>
+        <div className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
+          DISCIPLINE OVER INTUITION · RESILIENCE OVER CLEVERNESS
+        </div>
+      </div>
 
-          <div className="h-64 bg-accent text-white p-8 md:p-12 flex items-end">
-            <div className="text-3xl font-serif">
-              “Obsessed with<br />the details.”
+      <div className="mb-20">
+        <h3 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-editorial uppercase tracking-tight text-zinc-200 leading-[1.1] max-w-5xl">
+          “THE BEST ARCHITECTURE IS THE ONE THAT <span className="text-[#d4ff32]">NEVER AWAKENS THE ON-CALL ENGINEER</span> AT 3 AM.”
+        </h3>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        {tenets.map((tenet) => (
+          <div
+            key={tenet.code}
+            className="p-8 rounded-2xl border border-white/10 editorial-card flex flex-col justify-between group hover:border-[#d4ff32]/50 transition-colors"
+          >
+            <div>
+              <span className="text-xs font-mono text-[#d4ff32] uppercase tracking-widest block mb-6">
+                TENET // {tenet.code}
+              </span>
+              <h4 className="text-xl font-bold font-editorial uppercase tracking-tight text-white mb-4">
+                {tenet.title}
+              </h4>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                {tenet.body}
+              </p>
+            </div>
+
+            <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-zinc-500">
+              <span>STATUS: MANDATORY</span>
+              <span className="text-[#d4ff32]">ENFORCED</span>
             </div>
           </div>
+        ))}
+      </div>
+
+      <div className="p-10 rounded-2xl border border-white/10 editorial-card flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+        <div>
+          <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest block mb-2">
+            PROFILE SUMMARY
+          </span>
+          <h4 className="text-2xl font-bold font-editorial uppercase text-white mb-2">
+            {personal.name}
+          </h4>
+          <p className="text-sm text-zinc-300 max-w-2xl leading-relaxed">
+            Full-stack engineer with hands-on mastery in React, Next.js, Node.js, Express, PostgreSQL, Supabase, and Generative AI SDKs. Proven delivery across enterprise client portals, AI platforms, and compliance systems.
+          </p>
         </div>
 
-        <div className="md:col-span-7 flex flex-col">
-          <div className="p-8 md:p-12 border-b border-black text-lg md:text-xl font-medium leading-relaxed text-secondary space-y-6">
-            <p>
-              I’m <span className="text-black font-bold font-sans">{personal.name}</span>, a {personal.title} based in {personal.location.split('|')[0]}.
-              My journey has not been a straight line: it has been a continuous loop of learning, building, and refining.
-            </p>
-            <p>
-              {personal.bio}
-            </p>
-            <p>
-              I specialize in full-stack architecture and reliable systems engineering.
-              Whether optimizing render cycles in React or architecting scalable relational schemas with PostgreSQL,
-              I focus on the foundational elements that transform a good application into a great one.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 flex-1">
-            {allSkills.map((skill, idx) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                viewport={{ once: true }}
-                className="p-8 border-b sm:border-r sm:last:border-r-0 sm:[&:nth-child(2n)]:border-r-0 border-black hover:bg-black hover:text-white transition-colors duration-500 group flex flex-col justify-between aspect-[3/2] bg-white"
-              >
-                <div className="flex justify-between items-start mb-4">
-                  <div className="text-3xl grayscale group-hover:grayscale-0 transition-[filter] duration-300 font-mono">
-                    {skill.icon}
-                  </div>
-                  <span className="font-mono text-xs text-secondary opacity-60 font-medium group-hover:text-white">
-                    0{idx + 1}
-                  </span>
-                </div>
-
-                <div>
-                  <div className="font-bold text-xl uppercase tracking-tight font-sans mb-1 text-black group-hover:text-white transition-colors">
-                    {skill.name}
-                  </div>
-                  <div className="flex items-center gap-4 mt-4">
-                    <div className="h-[2px] w-full bg-secondary/30 group-hover:bg-white/30 transition-colors overflow-hidden">
-                      <div className="h-full w-full bg-accent group-hover:bg-white motion-safe:transition-transform motion-reduce:transition-none duration-1000 origin-left" style={{ transform: `scaleX(${skill.level / 100})` }} />
-                    </div>
-                    <span className="font-mono text-xs font-bold w-8 text-right group-hover:text-white transition-colors">{skill.level}%</span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <a
+          href="#contact"
+          className="px-6 py-3 rounded-full bg-white text-black font-editorial font-bold text-xs uppercase tracking-widest hover:bg-[#d4ff32] transition-colors shrink-0 flex items-center gap-2"
+        >
+          <span>Initiate Consultation</span>
+          <ArrowUpRight size={14} />
+        </a>
       </div>
     </section>
   );

@@ -1,84 +1,89 @@
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
 
 const Skills = () => {
   const { skills } = portfolioData;
-
-  const SkillBar = ({ skill, index }) => {
-    return (
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: index * 0.1 }}
-        viewport={{ once: true }}
-        className="flex items-center group py-4 border-b border-black last:border-b-0 hover:bg-black hover:text-white transition-colors duration-300 px-4 -mx-4"
-      >
-        <div className="flex-1 font-mono uppercase tracking-wide flex items-center gap-4 text-secondary group-hover:text-white transition-colors">
-          <span className="text-2xl grayscale group-hover:grayscale-0 transition-[filter] duration-300 font-mono">
-            {skill.icon}
-          </span>
-          {skill.name}
-        </div>
-        <div className="w-1/3 md:w-1/2 flex items-center gap-4">
-          <div className="w-full h-[2px] bg-secondary/30 group-hover:bg-white/30 transition-colors overflow-hidden">
-            <div
-              className="h-full w-full bg-accent group-hover:bg-white motion-safe:transition-transform motion-reduce:transition-none duration-1000 origin-left"
-              style={{ transform: `scaleX(${skill.level / 100})` }}
-            />
-          </div>
-          <span className="font-mono text-sm font-bold w-12 text-right group-hover:text-white transition-colors">
-            {skill.level}%
-          </span>
-        </div>
-      </motion.div>
-    );
-  };
+  const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <section id="skills" className="w-full bg-white border-b border-black">
-      <div className="p-8 md:p-12 border-b border-black bg-surface">
-        <h2 className="heading-display !mb-0 text-5xl md:text-7xl text-black uppercase">
-          Systems & <br />
-          <span className="text-accent">Architecture</span>
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 w-full">
-        {skills.map((category) => (
-          <div
-            key={category.category}
-            className="border-b lg:border-b-0 lg:border-r border-black last:border-r-0 flex flex-col"
-          >
-            <div className="bg-surface text-primary p-6 border-b border-black">
-              <h3 className="text-2xl font-serif italic tracking-wide text-black">
-                {category.category}
-              </h3>
-            </div>
-            <div className="p-8 flex-1 bg-white">
-              {category.items.map((skill, skillIndex) => (
-                <SkillBar
-                  key={skill.name}
-                  skill={skill}
-                  index={skillIndex}
-                />
-              ))}
-            </div>
+    <section id="skills" className="py-28 px-6 sm:px-10 max-w-7xl mx-auto relative z-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#d4ff32] mb-3">
+            <span>[ 04 / TOOLKIT ]</span>
           </div>
-        ))}
+          <h2 className="text-4xl sm:text-6xl font-extrabold uppercase font-editorial tracking-tight text-white">
+            PRODUCTION <span className="text-[#d4ff32]">COMPETENCIES</span>
+          </h2>
+        </div>
+        <div className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
+          STANDARDS: 12-FACTOR NATIVE · DISTRIBUTED RESILIENCE
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 border-t border-black bg-surface">
-        <div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-black flex items-center justify-center">
-          <span className="font-display font-black text-4xl md:text-6xl uppercase tracking-tighter text-primary">
-            Always<br />Learning.
-          </span>
-        </div>
-        <div className="p-8 md:p-12 flex flex-col justify-center text-secondary text-lg font-medium leading-relaxed group">
-          <p className="group-hover:text-black transition-colors">
-            I’m constantly expanding my skillset and staying up-to-date with the latest technologies, with active focus on distributed architectures, multi-agent AI systems, and cloud data safety.
-          </p>
-        </div>
+      <div className="flex flex-wrap gap-3 mb-12">
+        {skills.map((category, idx) => {
+          const isActive = activeTab === idx;
+          return (
+            <button
+              key={category.category}
+              type="button"
+              onClick={() => setActiveTab(idx)}
+              className={`px-6 py-3 rounded-full text-xs font-mono uppercase tracking-widest transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#d4ff32] ${
+                isActive
+                  ? 'bg-[#d4ff32] text-black font-bold shadow-[0_0_15px_rgba(212,255,50,0.3)]'
+                  : 'editorial-card border border-white/10 text-zinc-400 hover:text-white hover:border-white/30'
+              }`}
+            >
+              {category.category}
+            </button>
+          );
+        })}
       </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.3 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {skills[activeTab].items.map((skill, index) => (
+            <div
+              key={skill.name}
+              className="p-6 rounded-2xl border border-white/10 editorial-card flex flex-col justify-between group hover:border-[#d4ff32]/50 transition-colors"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-lg font-bold font-editorial uppercase tracking-tight text-white group-hover:text-[#d4ff32] transition-colors">
+                    {skill.name}
+                  </span>
+                  <span className="text-xs font-mono text-[#d4ff32]">
+                    {skill.level}%
+                  </span>
+                </div>
+
+                <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${skill.level}%` }}
+                    transition={{ duration: 0.8, delay: index * 0.05 }}
+                    className="h-full bg-[#d4ff32]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-2 border-t border-white/5">
+                <span>VERIFICATION</span>
+                <span className="text-zinc-300">PRODUCTION READY</span>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </AnimatePresence>
     </section>
   );
 };
