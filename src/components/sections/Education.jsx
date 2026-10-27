@@ -1,113 +1,106 @@
-import { motion } from 'framer-motion';
+import React from 'react';
 import { portfolioData } from '../../data/portfolio';
-import { GraduationCap } from 'lucide-react';
 
 const Education = () => {
   const { education } = portfolioData;
 
   return (
-    <section id="education" className="w-full bg-white border-b border-black">
-      <div className="p-8 md:p-12 border-b border-black grid grid-cols-1 md:grid-cols-2 gap-8 items-end bg-surface">
+    <section id="education" className="py-28 px-6 sm:px-10 max-w-7xl mx-auto relative z-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8 pb-8 border-b border-white/10">
         <div>
-          <h2 className="heading-display !mb-0 text-5xl md:text-7xl uppercase text-black">
-            Academic <br className="hidden md:block" />Theory
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#d4ff32] mb-3">
+            <span>[ 06 / FOUNDATIONS ]</span>
+          </div>
+          <h2 className="text-4xl sm:text-6xl font-extrabold uppercase font-editorial tracking-tight text-white">
+            ACADEMIC <span className="text-[#d4ff32]">THEORY</span>
           </h2>
         </div>
-        <div className="text-xl font-medium text-secondary max-w-md">
-          Structured learning and technical foundations shaping architectural decisions.
+        <div className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
+          COMPUTATIONAL RIGOR & FORMAL FOUNDATIONS
         </div>
       </div>
 
-      <div className="flex flex-col">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
         {education.degrees.map((edu, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-12 border-b border-black last:border-b-0 group hover:bg-black hover:text-white transition-colors duration-500"
+          <div
+            key={edu.id || index}
+            className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#0d0d12] flex flex-col justify-between group hover:border-[#d4ff32]/50 transition-colors"
           >
-            <div className="md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-black flex flex-col justify-between group-hover:border-white transition-colors">
-              <span className="font-mono text-xs text-secondary group-hover:text-white/80">{edu.period}</span>
-              <div className="mt-8 md:mt-0 font-serif text-2xl font-bold">
-                {edu.institution}
-                <div className="text-sm font-sans font-normal opacity-80 mt-2">
-                  {edu.location}
-                </div>
-              </div>
-            </div>
-
-            <div className="md:col-span-9 p-8 md:p-12 flex flex-col">
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-                <h3 className="font-display text-3xl font-black uppercase tracking-tight flex items-center gap-4">
-                  <GraduationCap strokeWidth={1.5} size={32} className="shrink-0 group-hover:text-white transition-colors" />
-                  {edu.degree}
-                </h3>
-                <div className="flex gap-4">
-                  <span className="px-2.5 py-0.5 border border-current text-xs font-medium self-start">
-                    GPA <span className="font-mono">{edu.gpa}</span>
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-6 pb-6 border-b border-white/10">
+                <div>
+                  <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest block mb-1">
+                    DEGREE 0{index + 1} // {edu.period}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold font-editorial uppercase tracking-tight text-white">
+                    {edu.degree}
+                  </h3>
+                  <span className="text-xs font-mono text-zinc-400 block mt-1">
+                    {edu.institution} · {edu.location}
                   </span>
                 </div>
+
+                <span className="px-3 py-1 rounded-full bg-[#d4ff32]/10 border border-[#d4ff32]/30 text-xs font-mono text-[#d4ff32] shrink-0 font-semibold">
+                  GPA {edu.gpa}
+                </span>
               </div>
 
-              <p className="text-lg leading-relaxed mb-6 max-w-3xl opacity-90">
+              <p className="text-sm text-zinc-300 leading-relaxed mb-8">
                 {edu.description}
-                <br /><span className="mt-2 block font-medium">Major: {edu.major}</span>
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-black group-hover:border-white pt-6 transition-colors">
-                <div>
-                  <h4 className="text-xs font-medium text-secondary group-hover:text-white/80 mb-4">
-                    Key coursework
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {edu.coursework.map(course => (
-                      <span key={course} className="text-xs font-mono border border-current px-2.5 py-1">
-                        {course}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-medium text-secondary group-hover:text-white/80 mb-4">
-                    Achievements
-                  </h4>
-                  <ul className="space-y-2 font-mono text-sm">
-                    {edu.achievements.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <span className="shrink-0 select-none opacity-80 mt-1">■</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <div className="mb-6">
+                <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest block mb-3">
+                  PRIMARY SYLLABUS MODULES:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {edu.coursework.map((c) => (
+                    <span
+                      key={c}
+                      className="px-3 py-1 rounded-full border border-white/10 text-xs font-mono text-zinc-300"
+                    >
+                      {c}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
-          </motion.div>
-        ))}
-      </div>
 
-      {education.additionalLearning && education.additionalLearning.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-black bg-surface">
-          <div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-black flex items-center">
-            <h3 className="font-serif italic text-3xl tracking-wide text-black">
-              Continuous <br />Expansion.
-            </h3>
-          </div>
-          <div className="md:col-span-2 p-8 md:p-12 bg-white">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4">
-              {education.additionalLearning.map((learn, i) => (
-                <div key={i} className="flex flex-col border-b border-black pb-4 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
-                  <span className="font-bold text-lg text-black">{learn.title}</span>
-                  <div className="flex justify-between items-center mt-2 text-xs text-secondary font-medium">
-                    <span>{learn.platform}</span>
-                    <span className="text-black font-mono">{learn.year}</span>
-                  </div>
+            <div className="pt-6 border-t border-white/10 space-y-2">
+              <span className="text-xs font-mono text-[#d4ff32] uppercase tracking-widest block">
+                NOTABLE ACHIEVEMENTS:
+              </span>
+              {edu.achievements.slice(0, 2).map((ach, i) => (
+                <div key={i} className="text-xs text-zinc-400 flex items-start gap-2">
+                  <span className="text-[#d4ff32] font-mono">■</span>
+                  <span>{ach}</span>
                 </div>
               ))}
             </div>
+          </div>
+        ))}
+      </div>
+
+      {education.additionalLearning && (
+        <div className="p-8 rounded-2xl border border-white/10 bg-[#0d0d12]">
+          <span className="text-xs font-mono text-[#d4ff32] uppercase tracking-widest block mb-4">
+            SPECIALIZED INDUSTRY ACCREDITATIONS
+          </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {education.additionalLearning.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-4 rounded-xl border border-white/5 bg-white/[0.02] flex items-center justify-between"
+              >
+                <div>
+                  <h4 className="text-sm font-bold font-editorial text-white uppercase">
+                    {item.title}
+                  </h4>
+                  <span className="text-xs font-mono text-zinc-400">{item.platform}</span>
+                </div>
+                <span className="text-xs font-mono text-[#d4ff32]">{item.year}</span>
+              </div>
+            ))}
           </div>
         </div>
       )}

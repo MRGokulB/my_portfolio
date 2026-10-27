@@ -75,7 +75,7 @@ export const portfolioData = {
         "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?w=800&h=600&fit=crop",
       tags: ["React.js", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "Prisma", "Socket.io", "AWS S3"],
       liveUrl: "",
-      githubUrl: "https://github.com/MRGokulB", // Replace with actual repo if available
+      githubUrl: "https://github.com/MRGokulB",
       featured: true
     },
     {
