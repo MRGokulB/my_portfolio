@@ -1,79 +1,99 @@
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { Briefcase, Calendar, CheckCircle2, Building } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
-import { ArrowUpRight } from 'lucide-react';
+import { MotionReveal } from '../motion/MotionReveal';
+import TiltCard from '../motion/TiltCard';
 
 const Experience = () => {
   const { experience } = portfolioData;
+  const containerRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start center', 'end center'],
+  });
+
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
-    <section id="experience" className="w-full bg-white border-b border-black">
-      <div className="p-8 md:p-12 border-b border-black grid grid-cols-1 md:grid-cols-2 gap-8 items-end bg-surface">
-        <div>
-          <h2 className="heading-display !mb-0 text-5xl md:text-7xl uppercase text-black">
-            Commit <br className="hidden md:block" />History
-          </h2>
+    <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-20">
+          <MotionReveal>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card text-xs text-indigo-300 mb-3 border border-indigo-500/30">
+              <Briefcase size={14} />
+              <span className="font-mono uppercase tracking-wider">CAREER TIMELINE & DELIVERABLES</span>
+            </div>
+          </MotionReveal>
+          <MotionReveal delay={0.1}>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Engineering <span className="gradient-text-accent">Experience</span>
+            </h2>
+          </MotionReveal>
+          <MotionReveal delay={0.2}>
+            <p className="text-base text-slate-400 mt-4 max-w-xl mx-auto">
+              Track record of architecting distributed systems, production AI platforms, and high-performance client web portals.
+            </p>
+          </MotionReveal>
         </div>
-        <div className="text-xl font-medium text-secondary max-w-md">
-          Professional journey structured as a rigorous timeline of contributions and architectural decisions.
-        </div>
-      </div>
 
-      <div className="flex flex-col">
-        {experience.map((job, index) => (
+        <div ref={containerRef} className="relative pl-6 sm:pl-10">
+          <div className="absolute left-2 sm:left-3 top-4 bottom-4 w-0.5 bg-white/10" />
+
           <motion.div
-            key={job.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-12 border-b border-black last:border-b-0 group hover:bg-black hover:text-white transition-colors duration-500"
-          >
-            <div className="md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-black flex flex-col justify-between group-hover:border-white transition-colors">
-              <span className="font-mono text-xs text-secondary group-hover:text-white/80">{job.period}</span>
-              <div className="mt-8 md:mt-0 font-serif text-2xl font-bold">
-                {job.url ? (
-                  <a
-                    href={job.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 w-fit focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
-                  >
-                    <span>{job.company}</span>
-                    <ArrowUpRight strokeWidth={1.5} size={20} className="hidden group-hover:block motion-safe:transition-transform motion-reduce:transition-none group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </a>
-                ) : (
-                  job.company
-                )}
-              </div>
-            </div>
+            className="absolute left-2 sm:left-3 top-4 bottom-4 w-0.5 bg-gradient-to-b from-cyan-400 via-indigo-500 to-purple-500 origin-top shadow-[0_0_12px_rgba(6,182,212,0.8)]"
+            style={{ scaleY }}
+          />
 
-            <div className="md:col-span-9 p-8 md:p-12 flex flex-col">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <h3 className="font-display text-3xl font-black uppercase tracking-tight">
-                  {job.position}
-                </h3>
-                {index === 0 && (
-                  <span className="px-2.5 py-0.5 border border-current text-xs font-medium self-start md:self-auto transition-colors">
-                    Current
-                  </span>
-                )}
-              </div>
+          <div className="space-y-12">
+            {experience.map((exp, index) => (
+              <MotionReveal key={exp.id || index} delay={index * 0.1} className="relative">
+                <div className="absolute -left-[27px] sm:-left-[39px] top-6 w-5 h-5 rounded-full bg-[#07080d] border-2 border-cyan-400 flex items-center justify-center shadow-[0_0_10px_rgba(6,182,212,0.5)]">
+                  <div className="w-1.5 h-1.5 rounded-full bg-cyan-300" />
+                </div>
 
-              <p className="text-lg leading-relaxed mb-8 max-w-3xl text-secondary group-hover:text-white/80 transition-colors">
-                {job.description}
-              </p>
+                <TiltCard className="p-6 sm:p-8 border border-white/10 hover:border-cyan-500/30 transition-colors">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                        {exp.position}
+                      </h3>
+                      <div className="flex items-center gap-2 text-sm text-cyan-300 font-medium mt-1">
+                        <Building size={14} />
+                        <span>{exp.company}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-400 self-start sm:self-auto">
+                      <Calendar size={12} />
+                      <span>{exp.period}</span>
+                    </div>
+                  </div>
 
-              <ul className="space-y-4 font-mono text-sm max-w-3xl border-t border-black group-hover:border-white pt-6 transition-colors">
-                {job.achievements.map((ach, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="shrink-0 mt-0.5">■</span>
-                    <span className="text-secondary group-hover:text-white transition-colors">{ach}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        ))}
+                  <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                    {exp.description}
+                  </p>
+
+                  <div className="space-y-2.5 pt-4 border-t border-white/10">
+                    <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block mb-2">
+                      Key Engineering Outcomes:
+                    </span>
+                    {exp.achievements.map((item, i) => (
+                      <div key={i} className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+                        <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </TiltCard>
+              </MotionReveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
