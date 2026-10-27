@@ -1,123 +1,106 @@
-import { motion } from 'framer-motion';
+import React from 'react';
+import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../../data/portfolio';
-import { ArrowUpRight, Github } from 'lucide-react';
-
-const SwissGridItem = ({ children, className = "", delay = 0, ...props }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay }}
-    viewport={{ once: true }}
-    className={`p-8 md:p-12 relative group overflow-hidden bg-white hover:bg-black hover:text-white transition-colors duration-500 border border-black ${className}`}
-    {...props}
-  >
-    {children}
-  </motion.div>
-);
 
 const Projects = () => {
   const { projects } = portfolioData;
 
   return (
-    <section id="projects" className="w-full bg-white border-b border-black">
-      <div className="p-8 md:p-16 lg:p-24 bg-white border-b border-black">
-        <h2 className="font-serif font-black text-5xl md:text-7xl lg:text-8xl leading-[0.9] tracking-tighter uppercase mb-6 text-black">
-          Selected <br />
-          <span className="text-accent">Works</span>
-        </h2>
-        <p className="text-xl font-medium max-w-2xl text-secondary">
-          A showcase of technical depth, spanning distributed systems, relational databases, and high-performance user interfaces.
-        </p>
+    <section id="projects" className="py-24 max-w-6xl mx-auto px-6 border-t border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-6">
+        <div>
+          <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest block mb-2">
+            SELECTED ARCHITECTURE
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-serif text-white tracking-tight">
+            Commercial Systems & Production Work
+          </h2>
+        </div>
+
+        <Link
+          to="/works"
+          className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
+        >
+          <span>Complete Archive (10+ Projects)</span>
+          <ArrowUpRight size={14} />
+        </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full border-b border-black">
-        {projects.filter(p => p.featured).slice(0, 4).map((project, index) => {
-          const isLarge = index === 0 || index === 3;
-          const colSpanClass = isLarge ? "md:col-span-2 lg:col-span-2" : "md:col-span-1 lg:col-span-1";
-
-          return (
-            <SwissGridItem
-              key={project.id}
-              delay={index * 0.1}
-              className={`${colSpanClass} flex flex-col justify-between min-h-[500px] md:min-h-[600px] !border-t-0 !border-l-0 !border-b-0`}
-            >
-              <div className="relative z-10 flex flex-col h-full">
-                <div className="flex justify-between items-start mb-8">
-                  <span className="font-mono text-xs border border-current px-2.5 py-1">
-                    0{index + 1}
+      <div className="space-y-16">
+        {projects.slice(0, 4).map((project, index) => (
+          <div
+            key={project.id}
+            className="p-8 sm:p-10 rounded-xl bg-[#121316] border border-white/[0.08] hover:border-white/20 transition-colors"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-xs font-mono text-zinc-500">
+                    {(index + 1).toString().padStart(2, '0')}
                   </span>
-                  <div className="flex gap-4">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="View source on GitHub"
-                      className="hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
-                    >
-                      <Github strokeWidth={1.5} size={20} />
-                    </a>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Visit live application"
-                        className="hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
-                      >
-                        <ArrowUpRight strokeWidth={1.5} size={20} />
-                      </a>
-                    )}
-                  </div>
+                  <span className="w-6 h-px bg-white/10" />
+                  <span className="text-xs font-mono text-zinc-400 uppercase">
+                    {project.featured ? 'Flagship System' : 'Production Deployment'}
+                  </span>
                 </div>
 
-                <div className="mt-auto">
-                  <h3 className="font-serif text-3xl md:text-5xl font-bold mb-4 leading-tight">
-                    {project.title}
-                  </h3>
-                  <p className="mb-6 max-w-xl group-hover:text-white/80 transition-colors">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.slice(0, 4).map(tag => (
-                      <span key={tag} className="text-xs font-mono border border-current px-2.5 py-1">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-3">
+                  {project.title.split('(')[0].trim()}
+                </h3>
+
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.06] text-xs font-mono text-zinc-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-5 pt-6 border-t border-white/[0.08]">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-white hover:underline"
+                    >
+                      <span>Visit Live Platform</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  )}
+
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+                  >
+                    <Github size={14} />
+                    <span>View Repository</span>
+                  </a>
                 </div>
               </div>
 
-              <img
-                src={project.image}
-                alt={project.title}
-                className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-30 mix-blend-luminosity filter grayscale transition-opacity duration-500 z-0"
-              />
-            </SwissGridItem>
-          );
-        })}
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3">
-        <Link
-          to="/works"
-          className="block md:col-span-1 border-r border-black aspect-square flex items-center justify-center bg-accent text-white group cursor-pointer hover:bg-black transition-colors duration-500 overflow-hidden focus-visible:outline-2 focus-visible:outline-accent"
-        >
-          <h2 className="text-4xl md:text-6xl font-serif font-black md:-rotate-90 group-hover:rotate-0 motion-safe:transition-transform motion-reduce:transition-none duration-500 uppercase">
-            All Works
-          </h2>
-        </Link>
-        <div className="md:col-span-2 p-8 md:p-16 flex flex-col justify-center items-center text-center bg-white relative overflow-hidden group hover:bg-black hover:text-white transition-colors duration-500">
-          <h3 className="text-2xl md:text-4xl font-serif max-w-2xl italic mb-12 leading-tight relative z-10">
-            “We strip away the non-essential to reveal the core truth of the platform.”
-          </h3>
-          <Link
-            to="/works"
-            className="text-xs font-medium border border-current px-8 py-3.5 hover:bg-white hover:text-black transition-colors duration-300 relative z-10 focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
-          >
-            Explore directory
-          </Link>
-        </div>
+              <div className="lg:col-span-5">
+                <div className="aspect-[16/10] rounded-lg overflow-hidden border border-white/[0.08] bg-zinc-900 group">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover filter grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

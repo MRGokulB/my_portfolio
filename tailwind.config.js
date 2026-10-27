@@ -4,20 +4,25 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class', // Keeping class just in case, but forcing light mode
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#ffffff', // True White
-        surface: '#f5f5f5',    // Light Gray
-        primary: '#000000',    // True Black
-        secondary: '#333333',  // Dark Gray
-        muted: '#999999',
-        accent: '#ff3b30',     // International Orange
+        carbon: {
+          950: '#090a0b',
+          900: '#0c0d0e',
+          850: '#111214',
+          800: '#16171a',
+          700: '#23252a',
+          600: '#32343b',
+          400: '#8e8e93',
+          200: '#d1d1d6',
+          50: '#f5f5f7',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
     },

@@ -1,173 +1,123 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useSpring, useMotionValue } from 'framer-motion';
+import React, { useState } from 'react';
+import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
-import { ArrowUpRight, Github } from 'lucide-react';
 
 const WorksDirectory = () => {
-    const { projects } = portfolioData;
-    const [activeFilter, setActiveFilter] = useState('All');
-    const [hoveredProject, setHoveredProject] = useState(null);
+  const { projects } = portfolioData;
+  const [activeFilter, setActiveFilter] = useState('All');
 
-    const allCategories = ['All', 'Full Stack', 'Frontend', 'AI / ML', 'Mobile'];
+  const categories = ['All', 'Full Stack', 'Frontend', 'AI / ML', 'Mobile'];
 
-    const filteredProjects = activeFilter === 'All'
-        ? projects
-        : projects.filter(project => {
-            if (activeFilter === 'Full Stack') {
-                return project.tags.some(t => ['Node.js', 'Express.js', 'Firebase', 'Next.js', 'PostgreSQL'].includes(t));
-            }
-            if (activeFilter === 'Frontend') {
-                return project.tags.some(t => ['React.js', 'Tailwind CSS', 'Redux'].includes(t));
-            }
-            if (activeFilter === 'AI / ML') {
-                return project.tags.some(t => ['OpenAI TTS', 'DALL·E API', 'FastAPI', 'Gemini API', 'LLM'].includes(t)) || project.title.includes('AI') || project.title.includes('IntraIntel') || project.title.includes('Enclavia');
-            }
-            if (activeFilter === 'Mobile') {
-                return project.tags.some(t => ['React Native', 'Expo'].includes(t));
-            }
-            return true;
-        });
+  const filteredProjects = activeFilter === 'All'
+    ? projects
+    : projects.filter((project) => {
+      if (activeFilter === 'Full Stack') {
+        return project.tags.some((t) => ['Node.js', 'Express.js', 'Firebase', 'Next.js', 'PostgreSQL'].includes(t));
+      }
+      if (activeFilter === 'Frontend') {
+        return project.tags.some((t) => ['React.js', 'Tailwind CSS', 'Redux'].includes(t));
+      }
+      if (activeFilter === 'AI / ML') {
+        return project.tags.some((t) => ['OpenAI TTS', 'DALL·E API', 'FastAPI', 'Gemini API', 'LLM'].includes(t)) ||
+          project.title.includes('AI') || project.title.includes('IntraIntel') || project.title.includes('Enclavia');
+      }
+      if (activeFilter === 'Mobile') {
+        return project.tags.some((t) => ['React Native', 'Expo'].includes(t));
+      }
+      return true;
+    });
 
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
+  return (
+    <section className="py-16 sm:py-24 max-w-6xl mx-auto px-6 min-h-screen">
+      <div className="mb-12">
+        <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest block mb-2">
+          ARCHITECTURAL ARCHIVE
+        </span>
+        <h1 className="text-4xl sm:text-6xl font-serif text-white tracking-tight">
+          Complete Index of Works
+        </h1>
+        <p className="text-sm text-zinc-400 mt-3 max-w-xl">
+          A comprehensive record of commercial engagements, open-source repositories, and autonomous AI systems.
+        </p>
+      </div>
 
-    const springConfig = { damping: 20, stiffness: 150 };
-    const smoothX = useSpring(mouseX, springConfig);
-    const smoothY = useSpring(mouseY, springConfig);
+      <div className="flex flex-wrap gap-2 mb-12">
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => setActiveFilter(category)}
+            className={`px-3.5 py-1.5 rounded text-xs font-mono transition-colors cursor-pointer ${
+              activeFilter === category
+                ? 'bg-white text-black font-medium'
+                : 'bg-[#121316] border border-white/[0.08] text-zinc-400 hover:text-white'
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
 
-    useEffect(() => {
-        const handleMouseMove = (e) => {
-            mouseX.set(e.clientX);
-            mouseY.set(e.clientY);
-        };
-
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, [mouseX, mouseY]);
-
-    return (
-        <section className="min-h-dvh bg-white pt-24 md:pt-32 pb-24 relative overflow-hidden">
-            <div className="px-8 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8 max-w-screen-2xl mx-auto">
-                <div>
-                    <h1 className="font-serif font-black text-5xl md:text-8xl tracking-tighter uppercase text-black">
-                        All Works
-                    </h1>
-                </div>
-
-                <div className="flex flex-wrap gap-2 md:max-w-md justify-start md:justify-end">
-                    {allCategories.map(category => (
-                        <button
-                            key={category}
-                            type="button"
-                            onClick={() => setActiveFilter(category)}
-                            className={`text-xs font-medium px-4 py-2 border border-black transition-colors duration-200 cursor-pointer active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-accent ${activeFilter === category
-                                ? 'bg-black text-white'
-                                : 'bg-white hover:bg-black hover:text-white text-black'
-                                }`}
-                        >
-                            {category}
-                        </button>
-                    ))}
-                </div>
+      <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        {filteredProjects.map((project, index) => (
+          <div
+            key={project.id}
+            className="py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 group"
+          >
+            <div className="flex items-start lg:items-center gap-6">
+              <span className="text-xs font-mono text-zinc-600 pt-1 lg:pt-0">
+                {(index + 1).toString().padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-white group-hover:text-zinc-300 transition-colors">
+                  {project.title.split('(')[0].trim()}
+                </h3>
+                <p className="text-xs text-zinc-400 max-w-xl mt-1 line-clamp-1">
+                  {project.description}
+                </p>
+              </div>
             </div>
 
-            <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-8 relative">
-                <div className="w-full border-t border-black">
-                    {filteredProjects.map((project, index) => (
-                        <motion.div
-                            key={project.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.5, delay: index * 0.05 }}
-                            className={`group flex flex-col md:flex-row items-start md:items-center justify-between p-8 md:px-12 border-b border-black transition-colors transition-opacity duration-300 hover:bg-black hover:text-white cursor-pointer ${hoveredProject && hoveredProject !== project.id ? 'opacity-40' : 'opacity-100'
-                                }`}
-                            onMouseEnter={() => setHoveredProject(project.id)}
-                            onMouseLeave={() => setHoveredProject(null)}
-                        >
-                            <div className="flex items-center gap-8 md:gap-16 w-full md:w-1/2 mb-4 md:mb-0">
-                                <span className="font-mono text-xs opacity-50 block w-8 font-bold">
-                                    {(projects.findIndex(p => p.id === project.id) + 1).toString().padStart(2, '0')}
-                                </span>
-                                <h3 className="font-serif text-3xl md:text-5xl font-bold group-hover:pl-4 motion-safe:transition-[padding] motion-reduce:transition-none duration-300">
-                                    {project.title.split('(')[0].trim()}
-                                </h3>
-                            </div>
+            <div className="flex flex-wrap items-center gap-6">
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-[11px] font-mono text-zinc-400"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
 
-                            <div className="flex flex-wrap gap-2 w-full md:w-1/3 mb-6 md:mb-0">
-                                {project.tags.slice(0, 3).map(tag => (
-                                    <span key={tag} className="text-xs font-mono border border-current bg-white text-black px-3 py-1 block transition-colors group-hover:border-white group-hover:text-black">
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="flex justify-start md:justify-end gap-6 w-full md:w-auto relative z-20">
-                                <a
-                                    href={project.githubUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    aria-label="View source code"
-                                    className="flex items-center gap-2 hover:opacity-70 transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
-                                    onClick={(e) => { e.stopPropagation(); }}
-                                >
-                                    <span className="text-xs font-medium hidden md:inline">Code</span>
-                                    <Github strokeWidth={1.5} size={20} />
-                                </a>
-                                {project.liveUrl && (
-                                    <a
-                                        href={project.liveUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        aria-label="View live deployment"
-                                        className="flex items-center gap-2 hover:opacity-70 transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
-                                        onClick={(e) => { e.stopPropagation(); }}
-                                    >
-                                        <span className="text-xs font-medium hidden md:inline">Live</span>
-                                        <ArrowUpRight strokeWidth={1.5} size={20} />
-                                    </a>
-                                )}
-                            </div>
-                        </motion.div>
-                    ))}
-                    {filteredProjects.length === 0 && (
-                        <div className="p-12 text-center text-sm font-medium text-secondary">
-                            No projects found for this category.
-                        </div>
-                    )}
-                </div>
-            </div>
-
-            <AnimatePresence>
-                {hoveredProject && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                        exit={{ opacity: 0, scale: 0.8, rotate: 5 }}
-                        transition={{ duration: 0.3 }}
-                        style={{
-                            position: 'fixed',
-                            left: 0,
-                            top: 0,
-                            x: smoothX,
-                            y: smoothY,
-                            translateX: '50px',
-                            translateY: '-150px',
-                            pointerEvents: 'none',
-                            zIndex: 50,
-                        }}
-                        className="hidden md:block w-80 h-48 border-2 border-black overflow-hidden bg-black"
-                    >
-                        <img
-                            src={projects.find(p => p.id === hoveredProject)?.image}
-                            alt="Project Preview"
-                            className="w-full h-full object-cover grayscale contrast-125"
-                        />
-                    </motion.div>
+              <div className="flex items-center gap-4">
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-mono text-zinc-400 hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <Github size={13} />
+                  <span>Code</span>
+                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-mono text-white hover:underline flex items-center gap-1"
+                  >
+                    <span>Live</span>
+                    <ArrowUpRight size={13} />
+                  </a>
                 )}
-            </AnimatePresence>
-        </section>
-    );
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 };
 
 export default WorksDirectory;
