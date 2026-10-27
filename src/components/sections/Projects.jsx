@@ -3,120 +3,112 @@ import { Link } from 'react-router-dom';
 import { portfolioData } from '../../data/portfolio';
 import { ArrowUpRight, Github } from 'lucide-react';
 
-const SwissGridItem = ({ children, className = "", delay = 0, ...props }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay }}
-    viewport={{ once: true }}
-    className={`p-8 md:p-12 relative group overflow-hidden bg-white hover:bg-black hover:text-white transition-colors duration-500 border border-black ${className}`}
-    {...props}
-  >
-    {children}
-  </motion.div>
-);
-
 const Projects = () => {
   const { projects } = portfolioData;
 
   return (
-    <section id="projects" className="w-full bg-white border-b border-black">
-      <div className="p-8 md:p-16 lg:p-24 bg-white border-b border-black">
-        <h2 className="font-serif font-black text-5xl md:text-7xl lg:text-8xl leading-[0.9] tracking-tighter uppercase mb-6 text-black">
+    <section id="projects" className="w-full bg-[var(--color-paper)] border-b border-[var(--color-rule)]">
+      <div className="p-8 lg:p-12 border-b border-[var(--color-rule)] bg-[var(--color-paper-2)]">
+        <h2 className="text-4xl lg:text-7xl font-bold tracking-tight uppercase font-display text-[var(--color-ink)] mb-4">
           Selected <br />
-          <span className="text-accent">Works</span>
+          Plates and Systems
         </h2>
-        <p className="text-xl font-medium max-w-2xl text-secondary">
-          A showcase of technical depth, spanning distributed systems, relational databases, and high-performance user interfaces.
+        <p className="text-lg font-normal max-w-2xl text-[var(--color-muted)] leading-relaxed">
+          Architectural registry of production platforms, distributed workflows, and multi-agent compliance systems.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full border-b border-black">
+      <div className="grid grid-cols-1 lg:grid-cols-2 w-full border-b border-[var(--color-rule)]">
         {projects.filter(p => p.featured).slice(0, 4).map((project, index) => {
-          const isLarge = index === 0 || index === 3;
-          const colSpanClass = isLarge ? "md:col-span-2 lg:col-span-2" : "md:col-span-1 lg:col-span-1";
-
           return (
-            <SwissGridItem
+            <motion.div
               key={project.id}
-              delay={index * 0.1}
-              className={`${colSpanClass} flex flex-col justify-between min-h-[500px] md:min-h-[600px] !border-t-0 !border-l-0 !border-b-0`}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              viewport={{ once: true }}
+              className="p-8 lg:p-10 border-b lg:border-b-0 border-[var(--color-rule)] lg:[&:nth-child(2n+1)]:border-r flex flex-col justify-between min-h-[480px] bg-[var(--color-paper)] hover:bg-[var(--color-paper-2)] transition-colors duration-300"
             >
-              <div className="relative z-10 flex flex-col h-full">
-                <div className="flex justify-between items-start mb-8">
-                  <span className="font-mono text-xs border border-current px-2.5 py-1">
-                    0{index + 1}
-                  </span>
+              <div>
+                <div className="flex justify-between items-center mb-6 pb-3 border-b border-[var(--color-rule-2)] text-xs text-[var(--color-muted)]">
+                  <span>Plate <span className="font-mono text-[var(--color-ink)]">0{index + 1}</span></span>
                   <div className="flex gap-4">
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="View source on GitHub"
-                      className="hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
+                      aria-label="View source repository"
+                      className="text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] active:scale-95"
                     >
-                      <Github strokeWidth={1.5} size={20} />
+                      <Github strokeWidth={1.5} size={18} />
                     </a>
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label="Visit live application"
-                        className="hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
+                        aria-label="Visit live system"
+                        className="text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] active:scale-95"
                       >
-                        <ArrowUpRight strokeWidth={1.5} size={20} />
+                        <ArrowUpRight strokeWidth={1.5} size={18} />
                       </a>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-auto">
-                  <h3 className="font-serif text-3xl md:text-5xl font-bold mb-4 leading-tight">
-                    {project.title}
-                  </h3>
-                  <p className="mb-6 max-w-xl group-hover:text-white/80 transition-colors">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.slice(0, 4).map(tag => (
-                      <span key={tag} className="text-xs font-mono border border-current px-2.5 py-1">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                <div className="blueprint-fig aspect-[16/9] w-full mb-6 overflow-hidden bg-[var(--color-paper-3)]">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover filter contrast-125 brightness-95 grayscale hover:grayscale-0 transition-[filter] duration-500"
+                  />
                 </div>
+
+                <h3 className="text-2xl font-bold font-display text-[var(--color-ink)] mb-3 leading-snug">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-[var(--color-muted)] leading-relaxed mb-6">
+                  {project.description}
+                </p>
               </div>
 
-              <img
-                src={project.image}
-                alt={project.title}
-                className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-30 mix-blend-luminosity filter grayscale transition-opacity duration-500 z-0"
-              />
-            </SwissGridItem>
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-[var(--color-rule-2)]">
+                {project.tags.slice(0, 4).map(tag => (
+                  <span
+                    key={tag}
+                    className="text-xs border border-[var(--color-rule-2)] bg-[var(--color-paper-3)] text-[var(--color-ink)] px-2.5 py-1"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3">
-        <Link
-          to="/works"
-          className="block md:col-span-1 border-r border-black aspect-square flex items-center justify-center bg-accent text-white group cursor-pointer hover:bg-black transition-colors duration-500 overflow-hidden focus-visible:outline-2 focus-visible:outline-accent"
-        >
-          <h2 className="text-4xl md:text-6xl font-serif font-black md:-rotate-90 group-hover:rotate-0 motion-safe:transition-transform motion-reduce:transition-none duration-500 uppercase">
-            All Works
-          </h2>
-        </Link>
-        <div className="md:col-span-2 p-8 md:p-16 flex flex-col justify-center items-center text-center bg-white relative overflow-hidden group hover:bg-black hover:text-white transition-colors duration-500">
-          <h3 className="text-2xl md:text-4xl font-serif max-w-2xl italic mb-12 leading-tight relative z-10">
-            “We strip away the non-essential to reveal the core truth of the platform.”
-          </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 bg-[var(--color-paper-2)]">
+        <div className="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-[var(--color-rule)] flex flex-col justify-between">
+          <span className="text-xs text-[var(--color-muted)] font-medium">Drawing archive</span>
+          <p className="text-2xl font-bold font-display uppercase tracking-tight text-[var(--color-ink)] my-6">
+            Complete architectural registry across all production builds
+          </p>
           <Link
             to="/works"
-            className="text-xs font-medium border border-current px-8 py-3.5 hover:bg-white hover:text-black transition-colors duration-300 relative z-10 focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
+            className="w-fit bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-3 text-xs font-medium transition-colors hover:bg-[var(--color-muted)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] active:scale-95"
           >
-            Explore directory
+            Open works register
           </Link>
+        </div>
+
+        <div className="p-8 lg:p-12 flex flex-col justify-between bg-[var(--color-paper-3)]">
+          <span className="text-xs text-[var(--color-muted)] font-medium">Drafting standard</span>
+          <p className="text-base text-[var(--color-ink-2)] leading-relaxed my-6">
+            “Every system must expose unambiguous contracts, verified through executable continuous integration tests and strict multi-tenancy boundaries.”
+          </p>
+          <div className="text-xs text-[var(--color-muted)]">
+            Verified against 12-factor cloud standards
+          </div>
         </div>
       </div>
     </section>

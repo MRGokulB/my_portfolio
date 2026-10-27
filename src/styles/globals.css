@@ -1,36 +1,44 @@
-/* Hallmark · theme: modern-minimal · posture: editorial · scope: website */
+/* Hallmark · theme: blueprint · blueprint: cyanotype · posture: drenched · scope: website */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Playfair Display', Georgia, serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-paper: oklch(35% 0.105 256);
+    --color-paper-2: oklch(31% 0.10 257);
+    --color-paper-3: oklch(26.5% 0.095 258);
+    --color-ink: oklch(97% 0.012 240);
+    --color-ink-2: oklch(90% 0.025 242);
+    --color-muted: oklch(80% 0.045 244);
+    --color-rule: oklch(93% 0.02 240 / 0.85);
+    --color-rule-2: oklch(93% 0.02 240 / 0.32);
+    --color-grid: oklch(97% 0.01 240 / 0.09);
+    --color-grid-2: oklch(97% 0.01 240 / 0.2);
+    --color-accent: oklch(97% 0.012 240);
+    --color-accent-ink: oklch(33% 0.105 256);
+    --color-focus: oklch(97% 0.012 240);
 
-    --bg-primary: #fafaf9;
-    --bg-surface: #f3f3f2;
-    --text-primary: #121316;
-    --text-secondary: #4b515d;
-    --text-muted: #8b93a0;
-    --border: #121316;
-    --border-subtle: #e2e4e8;
-    --accent: #ff3b30;
-    --accent-contrast: #fffefb;
+    --font-display: "Chakra Petch", ui-sans-serif, sans-serif;
+    --font-body: "IBM Plex Sans", ui-sans-serif, sans-serif;
+    --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
 
-    font-family: var(--font-sans);
+    --rule-hair: 1px;
+    --rule-heavy: 2px;
+    --tick: 14px;
+
+    font-family: var(--font-body);
     line-height: 1.5;
     font-weight: 400;
-    color-scheme: light;
+    color-scheme: dark;
     scroll-behavior: smooth;
   }
 
   html,
   body {
     overflow-x: clip;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     @apply antialiased min-w-[320px] min-h-screen tabular-nums tracking-tight;
   }
 
@@ -41,19 +49,26 @@
   h5,
   h6 {
     font-family: var(--font-display);
+    font-weight: 600;
     text-wrap: balance;
   }
 
+  h1,
+  h2 {
+    text-transform: uppercase;
+    line-height: 1.02;
+  }
+
   ::selection {
-    background-color: var(--accent);
-    color: var(--accent-contrast);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
   }
 
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -64,26 +79,72 @@
 }
 
 @layer components {
-  .swiss-grid-item {
-    @apply border-b border-black p-8 relative overflow-hidden;
+  .blueprint-sheet {
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
-  .heading-display {
-    @apply font-serif text-5xl md:text-7xl lg:text-8xl font-black text-black mb-8 leading-[0.9] tracking-tighter uppercase;
-    text-wrap: balance;
+  .blueprint-keyline {
+    border: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .blueprint-keyline-heavy {
+    border: var(--rule-heavy) solid var(--color-rule);
+  }
+
+  .blueprint-fig {
+    position: relative;
+    border: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .blueprint-fig::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: 2;
+    border: var(--rule-hair) solid var(--color-rule-2);
+    pointer-events: none;
+  }
+
+  .blueprint-dim {
+    position: relative;
+    height: var(--rule-hair);
+    background: var(--color-rule);
+  }
+
+  .blueprint-dim::before,
+  .blueprint-dim::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--tick) / -2);
+    width: var(--rule-hair);
+    height: var(--tick);
+    background: var(--color-rule);
+    transform: rotate(45deg);
+  }
+
+  .blueprint-dim::before {
+    left: 0;
+  }
+
+  .blueprint-dim::after {
+    right: 0;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 2px;
+  width: 3px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--color-paper-2);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--color-rule);
 }
 
 @media (prefers-reduced-motion: reduce) {

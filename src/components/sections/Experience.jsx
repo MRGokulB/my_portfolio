@@ -6,15 +6,15 @@ const Experience = () => {
   const { experience } = portfolioData;
 
   return (
-    <section id="experience" className="w-full bg-white border-b border-black">
-      <div className="p-8 md:p-12 border-b border-black grid grid-cols-1 md:grid-cols-2 gap-8 items-end bg-surface">
+    <section id="experience" className="w-full bg-[var(--color-paper)] border-b border-[var(--color-rule)]">
+      <div className="p-8 lg:p-12 border-b border-[var(--color-rule)] grid grid-cols-1 md:grid-cols-2 gap-8 items-end bg-[var(--color-paper-2)]">
         <div>
-          <h2 className="heading-display !mb-0 text-5xl md:text-7xl uppercase text-black">
-            Commit <br className="hidden md:block" />History
+          <h2 className="text-4xl lg:text-7xl font-bold tracking-tight uppercase font-display text-[var(--color-ink)] mb-2">
+            Revision <br />Schedule
           </h2>
         </div>
-        <div className="text-xl font-medium text-secondary max-w-md">
-          Professional journey structured as a rigorous timeline of contributions and architectural decisions.
+        <div className="text-base font-normal text-[var(--color-muted)] max-w-md leading-relaxed">
+          Chronological record of commercial engagements, architectural migrations, and production releases.
         </div>
       </div>
 
@@ -22,55 +22,69 @@ const Experience = () => {
         {experience.map((job, index) => (
           <motion.div
             key={job.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
+            transition={{ delay: index * 0.08 }}
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-12 border-b border-black last:border-b-0 group hover:bg-black hover:text-white transition-colors duration-500"
+            className="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--color-rule)] last:border-b-0 group hover:bg-[var(--color-paper-2)] transition-colors duration-300"
           >
-            <div className="md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-black flex flex-col justify-between group-hover:border-white transition-colors">
-              <span className="font-mono text-xs text-secondary group-hover:text-white/80">{job.period}</span>
-              <div className="mt-8 md:mt-0 font-serif text-2xl font-bold">
-                {job.url ? (
-                  <a
-                    href={job.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 w-fit focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
-                  >
-                    <span>{job.company}</span>
-                    <ArrowUpRight strokeWidth={1.5} size={20} className="hidden group-hover:block motion-safe:transition-transform motion-reduce:transition-none group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </a>
+            <div className="lg:col-span-4 p-8 border-b lg:border-b-0 lg:border-r border-[var(--color-rule)] flex flex-col justify-between bg-[var(--color-paper-3)]">
+              <div>
+                <div className="text-xs text-[var(--color-muted)] flex justify-between items-center mb-4">
+                  <span>Entry <span className="font-mono text-[var(--color-ink)]">0{index + 1}</span></span>
+                  <span className="font-mono">{job.period}</span>
+                </div>
+                <div className="text-2xl font-bold font-display text-[var(--color-ink)]">
+                  {job.url ? (
+                    <a
+                      href={job.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 hover:text-[var(--color-muted)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] active:scale-95"
+                    >
+                      <span>{job.company}</span>
+                      <ArrowUpRight strokeWidth={1.5} size={18} />
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-8 pt-4 border-t border-[var(--color-rule-2)] text-xs text-[var(--color-muted)]">
+                {index === 0 ? (
+                  <span className="border border-[var(--color-rule)] px-2.5 py-1 text-xs text-[var(--color-ink)] font-medium bg-[var(--color-paper)]">
+                    Current appointment
+                  </span>
                 ) : (
-                  job.company
+                  <span>Verified commercial milestone</span>
                 )}
               </div>
             </div>
 
-            <div className="md:col-span-9 p-8 md:p-12 flex flex-col">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <h3 className="font-display text-3xl font-black uppercase tracking-tight">
+            <div className="lg:col-span-8 p-8 lg:p-10 flex flex-col justify-between">
+              <div>
+                <h3 className="text-2xl font-bold font-display uppercase tracking-tight text-[var(--color-ink)] mb-4">
                   {job.position}
                 </h3>
-                {index === 0 && (
-                  <span className="px-2.5 py-0.5 border border-current text-xs font-medium self-start md:self-auto transition-colors">
-                    Current
-                  </span>
-                )}
+                <p className="text-base text-[var(--color-ink-2)] leading-relaxed mb-6">
+                  {job.description}
+                </p>
               </div>
 
-              <p className="text-lg leading-relaxed mb-8 max-w-3xl text-secondary group-hover:text-white/80 transition-colors">
-                {job.description}
-              </p>
-
-              <ul className="space-y-4 font-mono text-sm max-w-3xl border-t border-black group-hover:border-white pt-6 transition-colors">
-                {job.achievements.map((ach, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="shrink-0 mt-0.5">■</span>
-                    <span className="text-secondary group-hover:text-white transition-colors">{ach}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="border-t border-[var(--color-rule-2)] pt-6">
+                <div className="text-xs text-[var(--color-muted)] font-medium mb-4">
+                  Milestone deliverables
+                </div>
+                <ul className="space-y-3 text-sm text-[var(--color-muted)]">
+                  {job.achievements.map((ach, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="text-[var(--color-rule)] select-none mt-0.5">↳</span>
+                      <span className="text-[var(--color-ink-2)] leading-normal">{ach}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </motion.div>
         ))}

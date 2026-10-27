@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import React from 'react';
 import { portfolioData } from '../../data/portfolio';
 import { GraduationCap } from 'lucide-react';
 
@@ -6,104 +6,134 @@ const Education = () => {
   const { education } = portfolioData;
 
   return (
-    <section id="education" className="w-full bg-white border-b border-black">
-      <div className="p-8 md:p-12 border-b border-black grid grid-cols-1 md:grid-cols-2 gap-8 items-end bg-surface">
-        <div>
-          <h2 className="heading-display !mb-0 text-5xl md:text-7xl uppercase text-black">
-            Academic <br className="hidden md:block" />Theory
+    <section id="education" className="w-full bg-[var(--color-paper)] border-b border-[var(--color-rule)]">
+      <div className="p-8 lg:p-12 border-b border-[var(--color-rule)] bg-[var(--color-paper-2)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="lg:col-span-8">
+          <div className="flex items-center gap-3 text-xs text-[var(--color-muted)] mb-3">
+            <span>Schedule 04</span>
+            <span className="w-8 h-px bg-[var(--color-rule)]" />
+            <span>Academic Theory and Formal Qualifications</span>
+          </div>
+          <h2 className="text-4xl lg:text-7xl font-bold tracking-tight uppercase font-display text-[var(--color-ink)]">
+            Academic <br className="hidden md:block" />
+            Qualifications
           </h2>
         </div>
-        <div className="text-xl font-medium text-secondary max-w-md">
-          Structured learning and technical foundations shaping architectural decisions.
+        <div className="lg:col-span-4 text-base text-[var(--color-muted)] leading-relaxed">
+          Structured computer science theory, systems architecture fundamentals, and computational engineering foundations.
         </div>
       </div>
 
       <div className="flex flex-col">
         {education.degrees.map((edu, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-12 border-b border-black last:border-b-0 group hover:bg-black hover:text-white transition-colors duration-500"
+          <div
+            key={edu.id || index}
+            className="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--color-rule)] last:border-b-0 bg-[var(--color-paper)]"
           >
-            <div className="md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-black flex flex-col justify-between group-hover:border-white transition-colors">
-              <span className="font-mono text-xs text-secondary group-hover:text-white/80">{edu.period}</span>
-              <div className="mt-8 md:mt-0 font-serif text-2xl font-bold">
-                {edu.institution}
-                <div className="text-sm font-sans font-normal opacity-80 mt-2">
+            <div className="lg:col-span-3 p-8 border-b lg:border-b-0 lg:border-r border-[var(--color-rule)] flex flex-col justify-between bg-[var(--color-paper-2)]">
+              <div>
+                <span className="text-xs text-[var(--color-muted)] block mb-1">
+                  Plate AC-0{index + 1}
+                </span>
+                <span className="text-sm text-[var(--color-ink)] font-mono">{edu.period}</span>
+              </div>
+              <div className="mt-8 lg:mt-0">
+                <div className="text-lg font-bold text-[var(--color-ink)] font-display uppercase tracking-tight">
+                  {edu.institution}
+                </div>
+                <div className="text-xs text-[var(--color-muted)] mt-1">
                   {edu.location}
                 </div>
               </div>
             </div>
 
-            <div className="md:col-span-9 p-8 md:p-12 flex flex-col">
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-                <h3 className="font-display text-3xl font-black uppercase tracking-tight flex items-center gap-4">
-                  <GraduationCap strokeWidth={1.5} size={32} className="shrink-0 group-hover:text-white transition-colors" />
-                  {edu.degree}
-                </h3>
-                <div className="flex gap-4">
-                  <span className="px-2.5 py-0.5 border border-current text-xs font-medium self-start">
-                    GPA <span className="font-mono">{edu.gpa}</span>
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-lg leading-relaxed mb-6 max-w-3xl opacity-90">
-                {edu.description}
-                <br /><span className="mt-2 block font-medium">Major: {edu.major}</span>
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-black group-hover:border-white pt-6 transition-colors">
-                <div>
-                  <h4 className="text-xs font-medium text-secondary group-hover:text-white/80 mb-4">
-                    Key coursework
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {edu.coursework.map(course => (
-                      <span key={course} className="text-xs font-mono border border-current px-2.5 py-1">
-                        {course}
-                      </span>
-                    ))}
+            <div className="lg:col-span-9 p-8 lg:p-12 flex flex-col justify-between">
+              <div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[var(--color-rule)]">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap strokeWidth={1.5} size={28} className="text-[var(--color-accent)] shrink-0" />
+                    <h3 className="font-display text-2xl lg:text-3xl font-bold uppercase tracking-tight text-[var(--color-ink)]">
+                      {edu.degree}
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <span className="px-3 py-1 border border-[var(--color-rule)] text-xs text-[var(--color-ink)] bg-[var(--color-paper-3)]">
+                      GPA <span className="font-mono font-medium">{edu.gpa}</span>
+                    </span>
                   </div>
                 </div>
 
-                <div>
-                  <h4 className="text-xs font-medium text-secondary group-hover:text-white/80 mb-4">
-                    Achievements
-                  </h4>
-                  <ul className="space-y-2 font-mono text-sm">
-                    {edu.achievements.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <span className="shrink-0 select-none opacity-80 mt-1">■</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <p className="text-base text-[var(--color-ink-2)] leading-relaxed mb-6 max-w-3xl">
+                  {edu.description}
+                </p>
+
+                <div className="text-xs text-[var(--color-muted)] mb-6">
+                  Primary specialization: <span className="text-[var(--color-ink)] font-medium">{edu.major}</span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[var(--color-rule)]">
+                  <div>
+                    <h4 className="text-xs font-semibold text-[var(--color-ink)] mb-3">
+                      Coursework syllabus
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {edu.coursework.map((course) => (
+                        <span
+                          key={course}
+                          className="text-xs border border-[var(--color-rule-2)] px-2.5 py-1 text-[var(--color-ink-2)] bg-[var(--color-paper-2)]"
+                        >
+                          {course}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-semibold text-[var(--color-ink)] mb-3">
+                      Verified records and achievements
+                    </h4>
+                    <ul className="space-y-2 text-xs text-[var(--color-ink-2)]">
+                      {edu.achievements.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5">
+                          <span className="text-[var(--color-accent)] shrink-0 select-none">■</span>
+                          <span className="leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
       {education.additionalLearning && education.additionalLearning.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-black bg-surface">
-          <div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-black flex items-center">
-            <h3 className="font-serif italic text-3xl tracking-wide text-black">
-              Continuous <br />Expansion.
-            </h3>
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-t border-[var(--color-rule)] bg-[var(--color-paper-3)]">
+          <div className="lg:col-span-4 p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-[var(--color-rule)] flex flex-col justify-between">
+            <div>
+              <span className="text-xs text-[var(--color-muted)] block mb-1">
+                Supplementary record
+              </span>
+              <h3 className="font-display text-2xl lg:text-3xl font-bold uppercase tracking-tight text-[var(--color-ink)]">
+                Continuous Technical Accreditations
+              </h3>
+            </div>
+            <p className="text-xs text-[var(--color-muted)] mt-4 leading-relaxed">
+              Targeted modules in full-stack architecture and machine learning applied foundations.
+            </p>
           </div>
-          <div className="md:col-span-2 p-8 md:p-12 bg-white">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4">
+          <div className="lg:col-span-8 p-8 lg:p-12 bg-[var(--color-paper)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {education.additionalLearning.map((learn, i) => (
-                <div key={i} className="flex flex-col border-b border-black pb-4 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
-                  <span className="font-bold text-lg text-black">{learn.title}</span>
-                  <div className="flex justify-between items-center mt-2 text-xs text-secondary font-medium">
+                <div
+                  key={i}
+                  className="flex flex-col justify-between p-5 border border-[var(--color-rule)] bg-[var(--color-paper-2)]"
+                >
+                  <span className="font-semibold text-base text-[var(--color-ink)]">{learn.title}</span>
+                  <div className="flex justify-between items-center mt-4 pt-3 border-t border-[var(--color-rule-2)] text-xs text-[var(--color-muted)]">
                     <span>{learn.platform}</span>
-                    <span className="text-black font-mono">{learn.year}</span>
+                    <span className="text-[var(--color-ink)] font-mono">{learn.year}</span>
                   </div>
                 </div>
               ))}
