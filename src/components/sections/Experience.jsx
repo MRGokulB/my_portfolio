@@ -8,12 +8,12 @@ export const Experience = () => {
   const { experience } = portfolioData;
 
   return (
-    <section id="experience" className="w-full bg-background border-b border-black/10">
+    <section id="experience" className="w-full relative z-10 border-b border-black/10">
       <div className="p-8 md:p-14 lg:p-16 border-b border-black/10 bg-white">
         <div className="flex items-center gap-2 mb-4">
           <span className="w-6 h-0.5 bg-accent" />
           <span className="text-xs font-semibold text-accent">
-            Track record & proven execution
+            Track record & engineering milestones
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
@@ -36,7 +36,7 @@ export const Experience = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.08, duration: 0.5 }}
             viewport={{ once: true }}
-            className="grid grid-cols-1 lg:grid-cols-12 border-b border-black/10 last:border-b-0 hover:bg-surface/50 transition-colors duration-300"
+            className="grid grid-cols-1 lg:grid-cols-12 border-b border-black/10 last:border-b-0 hover:bg-surface/50 transition-colors duration-300 relative group"
           >
             <div className="lg:col-span-4 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-black/10 flex flex-col justify-between">
               <div>
@@ -72,7 +72,7 @@ export const Experience = () => {
               </div>
 
               <div className="mt-8 text-xs text-muted">
-                Role 0{index + 1}
+                Milestone 0{index + 1}
               </div>
             </div>
 

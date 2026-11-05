@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../../data/portfolio';
-import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Github, Terminal, Layers, Cpu } from 'lucide-react';
 import { SpotlightCard } from '../ui/SpotlightCard';
 import { Magnetic } from '../ui/Magnetic';
 
@@ -15,24 +15,24 @@ export const Projects = () => {
   const filteredProjects = featured.filter((project) => {
     if (filter === 'ai') {
       return (
-        project.tags.some((t) => /AI|FastAPI|OpenAI|Compliance/i.test(t)) ||
+        project.tags.some((t) => /AI|FastAPI|OpenAI|Compliance|pgvector/i.test(t)) ||
         project.title.toLowerCase().includes('compliance') ||
-        project.title.toLowerCase().includes('gps')
+        project.title.toLowerCase().includes('enclavia')
       );
     }
-    if (filter === 'fullstack') {
-      return project.tags.some((t) => /Node|React|MongoDB|Express/i.test(t));
+    if (filter === 'visualizers') {
+      return project.tags.some((t) => /GSAP|TypeScript|Internals|Structures/i.test(t));
     }
     return true;
   });
 
   return (
-    <section id="projects" className="w-full bg-background border-b border-black/10">
+    <section id="projects" className="w-full relative z-10 border-b border-black/10">
       <div className="p-8 md:p-14 lg:p-16 border-b border-black/10 bg-white">
         <div className="flex items-center gap-2 mb-4">
           <span className="w-6 h-0.5 bg-accent" />
           <span className="text-xs font-semibold text-accent">
-            Featured systems & production code
+            Featured systems & production architectures
           </span>
         </div>
 
@@ -48,9 +48,9 @@ export const Projects = () => {
 
           <div className="flex items-center gap-2 bg-surface p-1.5 rounded-full border border-black/10 self-start md:self-auto">
             {[
-              { id: 'all', label: 'All Selected' },
+              { id: 'all', label: 'All Architectures' },
               { id: 'ai', label: 'AI & Cloud' },
-              { id: 'fullstack', label: 'Full Stack' },
+              { id: 'visualizers', label: 'Engine Visualizers' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -74,95 +74,90 @@ export const Projects = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 w-full border-b border-black/10 bg-white">
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              layout
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.3 }}
-              className={`relative border-b md:border-b-0 ${
-                index % 2 === 0 ? 'md:border-r border-black/10' : ''
-              } ${index < 2 ? 'md:border-b border-black/10' : ''}`}
-            >
-              <SpotlightCard className="p-8 md:p-12 h-full flex flex-col justify-between min-h-[500px] hover:bg-surface/50 transition-colors duration-300">
-                <div className="flex justify-between items-start mb-8 relative z-10">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-surface border border-black/10 text-secondary">
-                    Project 0{index + 1}
-                  </span>
+      <div className="p-6 md:p-10 lg:p-14 bg-surface/30">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl mx-auto">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => {
+              const isLarge = index === 0 || index === 3;
+              const colSpan = isLarge ? 'lg:col-span-8' : 'lg:col-span-4';
 
-                  <div className="flex gap-2.5 items-center">
-                    {project.githubUrl && (
-                      <Magnetic strength={0.4}>
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label="View source on GitHub"
-                          className="w-10 h-10 rounded-full border border-black/10 bg-white flex items-center justify-center text-primary hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-sm"
-                        >
-                          <Github size={17} strokeWidth={2} />
-                        </a>
-                      </Magnetic>
-                    )}
-                    {project.liveUrl && (
-                      <Magnetic strength={0.4}>
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label="Visit live application"
-                          className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center hover:bg-accent-hover transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-accent"
-                        >
-                          <ArrowUpRight size={18} strokeWidth={2.5} />
-                        </a>
-                      </Magnetic>
-                    )}
-                  </div>
-                </div>
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.4, delay: index * 0.06 }}
+                  className={`${colSpan} w-full`}
+                >
+                  <SpotlightCard className="p-8 md:p-10 rounded-2xl bg-white border border-black/10 h-full flex flex-col justify-between shadow-sm min-h-[440px] hover:border-black/25 transition-colors duration-300">
+                    <div>
+                      <div className="flex justify-between items-start mb-6">
+                        <span className="text-xs font-semibold px-3 py-1 rounded-full bg-surface border border-black/10 text-secondary">
+                          Architecture 0{index + 1}
+                        </span>
 
-                <div className="relative z-10 mt-auto">
-                  <h3 className="font-serif text-2xl md:text-3xl font-bold mb-3 leading-tight text-primary">
-                    {project.title}
-                  </h3>
-                  <p className="mb-6 max-w-xl text-secondary text-sm md:text-base leading-relaxed">
-                    {project.description}
-                  </p>
+                        <div className="flex gap-2.5 items-center">
+                          {project.githubUrl && (
+                            <Magnetic strength={0.35}>
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="View source on GitHub"
+                                className="w-10 h-10 rounded-full border border-black/10 bg-white flex items-center justify-center text-primary hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-sm"
+                              >
+                                <Github size={17} strokeWidth={2} />
+                              </a>
+                            </Magnetic>
+                          )}
+                          {project.liveUrl && (
+                            <Magnetic strength={0.35}>
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="Visit live application"
+                                className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center hover:bg-accent-hover transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-accent"
+                              >
+                                <ArrowUpRight size={18} strokeWidth={2.5} />
+                              </a>
+                            </Magnetic>
+                          )}
+                        </div>
+                      </div>
 
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs font-medium px-3 py-1 rounded-full bg-surface border border-black/5 text-secondary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                      <h3 className="font-serif text-2xl md:text-3xl font-bold mb-3 leading-snug text-primary">
+                        {project.title}
+                      </h3>
 
-                <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover opacity-5 hover:opacity-10 filter grayscale contrast-125 transition-opacity duration-500"
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+                      <p className="text-sm md:text-base leading-relaxed text-secondary mb-6 max-w-2xl">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-6 border-t border-black/5">
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.slice(0, 5).map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-xs font-mono px-3 py-1 rounded-full bg-surface border border-black/5 text-secondary"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
       </div>
 
-      <div className="p-10 md:p-14 bg-surface flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="p-10 md:p-14 bg-surface border-t border-black/10 flex flex-col md:flex-row justify-between items-center gap-6">
         <div>
           <h3 className="text-xl md:text-2xl font-bold text-primary mb-1">
             Want to explore the complete technical catalog?
