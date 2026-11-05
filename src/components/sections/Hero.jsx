@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import { Magnetic } from '../ui/Magnetic';
 import { HaikeiContours } from '../ui/HaikeiBackground';
+import { Interactive3DShowcase } from '../3d/Interactive3DShowcase';
 
 export const Hero = () => {
   const { personal } = portfolioData;
@@ -16,7 +17,7 @@ export const Hero = () => {
       <HaikeiContours className="opacity-[0.035] text-primary" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[85vh] border-b border-black/10 relative z-10">
-        <div className="lg:col-span-8 border-r border-black/10 p-8 md:p-14 lg:p-16 flex flex-col justify-between">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-black/10 p-8 md:p-14 lg:p-16 flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-8">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-surface border border-black/10 text-secondary">
@@ -32,14 +33,14 @@ export const Hero = () => {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[14vw] md:text-[6.5rem] lg:text-[7.2rem] font-black leading-[0.85] tracking-tighter uppercase text-primary"
+              className="text-[14vw] md:text-[6rem] lg:text-[6.8rem] font-black leading-[0.85] tracking-tighter uppercase text-primary"
             >
               {firstName} <br />
               <span className="text-accent inline-block relative">
                 {lastName}
                 <span className="absolute -bottom-2 left-0 w-16 h-1.5 bg-accent rounded-full hidden md:block" />
               </span> <br />
-              <span className="text-secondary/90 font-serif italic font-normal tracking-tight text-[11vw] md:text-[5.5rem] lg:text-[6rem]">
+              <span className="text-secondary/90 font-serif italic font-normal tracking-tight text-[11vw] md:text-[5rem] lg:text-[5.5rem]">
                 Architect.
               </span>
             </motion.h1>
@@ -77,27 +78,8 @@ export const Hero = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-4 relative group min-h-[420px] lg:min-h-full bg-surface overflow-hidden flex flex-col justify-between p-8">
-          <img
-            src={`${import.meta.env.BASE_URL}profile.jpg?v=20261102b`}
-            alt="Portrait"
-            className="w-full h-full object-cover absolute inset-0 filter grayscale contrast-105 group-hover:grayscale-0 transition-[filter] duration-700 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10" />
-
-          <div className="relative z-20 self-start glass-pill px-3.5 py-1.5 text-xs rounded-full text-primary shadow-sm">
-            Fig. 01: {personal.title.split('&')[0]}
-          </div>
-
-          <div className="relative z-20 text-white max-w-xs">
-            <p className="text-xs font-semibold text-accent mb-1 flex items-center gap-1.5">
-              <Terminal size={13} />
-              <span>Core stack</span>
-            </p>
-            <p className="text-sm font-medium text-white/90 leading-snug">
-              React 19, TypeScript, FastAPI, PostgreSQL, Cloud Run
-            </p>
-          </div>
+        <div className="lg:col-span-5 relative flex flex-col min-h-[520px] lg:min-h-full">
+          <Interactive3DShowcase />
         </div>
       </div>
 
