@@ -12,8 +12,8 @@ const Experience = () => {
       <div className="p-8 md:p-14 lg:p-16 border-b border-black/10 bg-white">
         <div className="flex items-center gap-2 mb-4">
           <span className="w-6 h-0.5 bg-accent" />
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent font-semibold">
-            Track Record & Proven Execution
+          <span className="text-xs font-semibold text-accent">
+            Track record & proven execution
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
@@ -47,7 +47,7 @@ const Experience = () => {
                     {job.period}
                   </span>
                   {index === 0 && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       Current
                     </span>
@@ -71,8 +71,8 @@ const Experience = () => {
                 </div>
               </div>
 
-              <div className="mt-8 text-xs font-mono text-muted uppercase tracking-wider">
-                Role Index 0{index + 1}
+              <div className="mt-8 text-xs text-muted">
+                Role 0{index + 1}
               </div>
             </div>
 

@@ -14,8 +14,8 @@ const Projects = () => {
       <div className="p-8 md:p-14 lg:p-16 border-b border-black/10 bg-white">
         <div className="flex items-center gap-2 mb-4">
           <span className="w-6 h-0.5 bg-accent" />
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent font-semibold">
-            Featured Systems & Production Code
+          <span className="text-xs font-semibold text-accent">
+            Featured systems & production code
           </span>
         </div>
         <h2 className="font-serif font-black text-4xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight uppercase mb-6 text-primary">
@@ -36,7 +36,7 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
               viewport={{ once: true }}
-              className={`p-8 md:p-12 relative group overflow-hidden bg-white hover:bg-surface/60 transition-all duration-500 border-b md:border-b-0 ${
+              className={`p-8 md:p-12 relative group overflow-hidden bg-white hover:bg-surface/60 transition-colors duration-300 border-b md:border-b-0 ${
                 index % 2 === 0 ? 'md:border-r border-black/10' : ''
               } ${index < 2 ? 'md:border-b border-black/10' : ''} flex flex-col justify-between min-h-[520px]`}
             >
@@ -100,8 +100,9 @@ const Projects = () => {
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover opacity-5 group-hover:opacity-15 filter grayscale contrast-125 transition-all duration-700 motion-safe:group-hover:scale-105"
-                    loading="lazy"
+                    className="w-full h-full object-cover opacity-5 group-hover:opacity-15 filter grayscale contrast-125 transition-opacity duration-500"
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent group-hover:from-white/40 transition-colors duration-500" />
