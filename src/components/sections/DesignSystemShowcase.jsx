@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Layers, Wand2, Compass, Move, Zap, Check, Eye } from 'lucide-react';
+import { Sparkles, Layers, Wand2, Compass, Move, Zap, Check, Eye, Film } from 'lucide-react';
 import { Magnetic } from '../ui/Magnetic';
 import { SpotlightCard } from '../ui/SpotlightCard';
 import { HaikeiContours } from '../ui/HaikeiBackground';
@@ -8,6 +8,23 @@ import { HaikeiContours } from '../ui/HaikeiBackground';
 export const DesignSystemShowcase = () => {
   const [activeTab, setActiveTab] = useState('palette');
   const [copiedToken, setCopiedToken] = useState(null);
+  const [selectedModel, setSelectedModel] = useState('katana');
+  const [selectedMotion, setSelectedMotion] = useState('orbit');
+  const [aspectRatio, setAspectRatio] = useState('16:9');
+
+  const models = [
+    { id: 'katana', name: 'Katana Pacing', desc: 'Reference edit timing & cuts' },
+    { id: 'kling', name: 'Kling 1.5 Pro', desc: 'Fluid cinematic realism' },
+    { id: 'wan', name: 'Wan 2.1 Cine', desc: 'Visual narrative depth' },
+    { id: 'soul', name: 'Soul ID', desc: 'Persistent character identity' },
+  ];
+
+  const motions = [
+    { id: 'orbit', label: 'Orbit 360°' },
+    { id: 'dolly', label: 'Dolly Zoom' },
+    { id: 'pan', label: 'Horizontal Pan' },
+    { id: 'crane', label: 'Crane Rise' },
+  ];
 
   const palettes = [
     {
@@ -192,6 +209,17 @@ export const DesignSystemShowcase = () => {
             }`}
           >
             Physics Playground
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('higgsfield')}
+            className={`whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
+              activeTab === 'higgsfield'
+                ? 'bg-accent text-background font-bold shadow-sm'
+                : 'bg-surface text-secondary hover:text-primary hover:bg-white/5'
+            }`}
+          >
+            Higgsfield AI Studio
           </button>
         </div>
       </div>
@@ -427,6 +455,159 @@ export const DesignSystemShowcase = () => {
                   <div className="pt-6 border-t border-white/5 flex items-center gap-2 text-xs text-secondary">
                     <Eye size={15} className="text-accent" />
                     <span>Tactile physical feedback grounded in motion design invariants</span>
+                  </div>
+                </SpotlightCard>
+              </div>
+            </motion.div>
+          )}
+
+          {activeTab === 'higgsfield' && (
+            <motion.div
+              key="higgsfield"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.35 }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8"
+            >
+              <div className="lg:col-span-5 p-8 md:p-10 rounded-3xl bg-surface/80 border border-white/10 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-semibold text-accent flex items-center gap-1.5">
+                      <Film size={14} />
+                      <span>MCP Generative Engine</span>
+                    </span>
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-surface border border-white/10 text-emerald-400">
+                      mcp.higgsfield.ai
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-primary mb-2">
+                    Higgsfield AI Video Studio
+                  </h3>
+                  <p className="text-sm text-secondary leading-relaxed mb-6">
+                    Connects Claude and agent assistants to Higgsfield’s foundational video synthesis, camera control, and Katana reference pacing models.
+                  </p>
+
+                  <div className="space-y-4">
+                    <div>
+                      <span className="text-xs font-semibold text-muted block mb-2">Synthesis Model</span>
+                      <div className="grid grid-cols-2 gap-2">
+                        {models.map((m) => (
+                          <button
+                            key={m.id}
+                            type="button"
+                            onClick={() => setSelectedModel(m.id)}
+                            className={`p-3 rounded-2xl text-left border text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                              selectedModel === m.id
+                                ? 'bg-accent text-background border-accent font-bold'
+                                : 'bg-surface border-white/10 text-secondary hover:text-primary hover:bg-white/5'
+                            }`}
+                          >
+                            <span className="block text-primary font-bold">{m.name}</span>
+                            <span className="text-[10px] opacity-80">{m.desc}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-xs font-semibold text-muted block mb-2">Camera Motion Vector</span>
+                      <div className="flex flex-wrap gap-2">
+                        {motions.map((motion) => (
+                          <button
+                            key={motion.id}
+                            type="button"
+                            onClick={() => setSelectedMotion(motion.id)}
+                            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                              selectedMotion === motion.id
+                                ? 'bg-accent text-background border-accent font-bold'
+                                : 'bg-surface border-white/10 text-secondary hover:text-primary hover:bg-white/5'
+                            }`}
+                          >
+                            {motion.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-xs font-semibold text-muted block mb-2">Aspect Ratio</span>
+                      <div className="flex gap-2">
+                        {['16:9', '9:16', '1:1'].map((ratio) => (
+                          <button
+                            key={ratio}
+                            type="button"
+                            onClick={() => setAspectRatio(ratio)}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                              aspectRatio === ratio
+                                ? 'bg-accent text-background border-accent font-bold'
+                                : 'bg-surface border-white/10 text-secondary hover:text-primary'
+                            }`}
+                          >
+                            {ratio}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-6 border-t border-white/5 mt-6 flex items-center justify-between">
+                  <span className="text-xs text-muted">MCP Protocol: Streamable HTTP</span>
+                  <span className="text-xs font-semibold text-emerald-400">OAuth 2.0 PKCE Ready</span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 flex flex-col gap-6">
+                <SpotlightCard className="p-8 rounded-3xl bg-surface/80 border border-white/10 flex flex-col justify-between min-h-[380px]">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-xs font-semibold text-secondary flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>Live Preview Canvas</span>
+                      </span>
+                      <span className="text-xs font-semibold text-accent">60 FPS Render Pipeline</span>
+                    </div>
+
+                    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-background border border-white/10 flex items-center justify-center">
+                      <img
+                        src={`${import.meta.env.BASE_URL}assets/haikei-aurora-glow.svg`}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover opacity-60"
+                      />
+                      <img
+                        src={`${import.meta.env.BASE_URL}assets/haikei-contour-lines.svg`}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover opacity-35"
+                      />
+
+                      <div className="relative z-10 text-center p-6 space-y-3">
+                        <div className="w-16 h-16 rounded-full bg-accent/20 border border-accent/40 mx-auto flex items-center justify-center text-accent">
+                          <Film size={28} />
+                        </div>
+                        <h4 className="text-lg font-bold text-primary">
+                          {selectedModel === 'katana' ? 'Katana Shot Pacing Synthesis' : selectedModel === 'kling' ? 'Kling 1.5 Cinematic Video' : selectedModel === 'wan' ? 'Wan 2.1 Visual Storyboard' : 'Soul ID Character Consistency'}
+                        </h4>
+                        <p className="text-xs text-secondary max-w-md mx-auto">
+                          Camera vector {selectedMotion}, {aspectRatio} format, real-time generative latent diffusion
+                        </p>
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 right-3 glass-pill px-4 py-2 rounded-xl flex items-center justify-between text-xs text-muted">
+                        <span>Timecode: 00:04.2 / 00:06.0</span>
+                        <span className="text-accent font-semibold">Higgsfield Latent Video</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/5 mt-4">
+                    <span className="text-xs text-muted block mb-1.5">MCP Tool Signature</span>
+                    <code className="text-xs font-mono text-secondary block bg-background/80 p-3 rounded-xl border border-white/5 overflow-x-auto">
+                      {`higgsfield.generate_video(prompt="Cinematic architectural flythrough", model="${selectedModel}", camera="${selectedMotion}", aspect_ratio="${aspectRatio}")`}
+                    </code>
                   </div>
                 </SpotlightCard>
               </div>

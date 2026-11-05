@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { Magnetic } from './ui/Magnetic';
+import { CursorTracker } from './ui/CursorTracker';
 
 export const Layout = () => {
   const { personal } = portfolioData;
@@ -20,6 +21,7 @@ export const Layout = () => {
 
   return (
     <div className="min-h-screen bg-background text-primary flex flex-col relative overflow-x-clip selection:bg-accent selection:text-background">
+      <CursorTracker />
       <header className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-4xl">
         <div className="glass-pill px-5 py-3 rounded-full flex items-center justify-between border border-white/10">
           <NavLink
