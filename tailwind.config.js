@@ -8,20 +8,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#fafaf9',
-        surface: '#f3f3f2',
-        'surface-elevated': '#ffffff',
-        primary: '#121316',
-        secondary: '#4b515d',
-        muted: '#8b93a0',
+        background: '#090a0f',
+        surface: '#12131a',
+        'surface-elevated': '#181924',
+        primary: '#f8fafc',
+        secondary: '#94a3b8',
+        muted: '#64748b',
         accent: {
-          DEFAULT: '#ff3b30',
-          hover: '#e03126',
-          glow: 'rgba(255, 59, 48, 0.25)',
+          DEFAULT: '#ffc928',
+          hover: '#eab308',
+          glow: 'rgba(255, 201, 40, 0.35)',
         },
         'accent-emerald': '#39ff88',
-        'accent-cobalt': '#007ba7',
-        'accent-gold': '#f4d9a0',
+        'accent-cobalt': '#38bdf8',
+        'accent-gold': '#ffc928',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],

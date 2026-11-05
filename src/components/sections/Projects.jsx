@@ -27,8 +27,17 @@ export const Projects = () => {
   });
 
   return (
-    <section id="projects" className="w-full relative z-10 border-b border-black/10">
-      <div className="p-8 md:p-14 lg:p-16 border-b border-black/10 bg-white">
+    <section id="projects" className="w-full relative z-10 border-b border-white/10 overflow-hidden">
+      <div className="w-full h-12 md:h-16 overflow-hidden pointer-events-none -mb-1">
+        <img
+          src={`${import.meta.env.BASE_URL}assets/haikei-layered-waves.svg`}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover opacity-60"
+        />
+      </div>
+
+      <div className="p-8 md:p-14 lg:p-16 border-b border-white/10 bg-surface/50 backdrop-blur-md relative">
         <div className="flex items-center gap-2 mb-4">
           <span className="w-6 h-0.5 bg-accent" />
           <span className="text-xs font-semibold text-accent">
@@ -46,7 +55,7 @@ export const Projects = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 bg-surface p-1.5 rounded-full border border-black/10 self-start md:self-auto">
+          <div className="flex items-center gap-2 bg-surface p-1.5 rounded-full border border-white/10 self-start md:self-auto">
             {[
               { id: 'all', label: 'All Architectures' },
               { id: 'ai', label: 'AI & Cloud' },
@@ -56,8 +65,8 @@ export const Projects = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 ${
-                  filter === tab.id ? 'text-white' : 'text-secondary hover:text-primary'
+                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
+                  filter === tab.id ? 'text-background font-bold' : 'text-secondary hover:text-primary'
                 }`}
               >
                 {filter === tab.id && (
@@ -74,7 +83,14 @@ export const Projects = () => {
         </div>
       </div>
 
-      <div className="p-6 md:p-10 lg:p-14 bg-surface/30">
+      <div className="p-6 md:p-10 lg:p-14 relative">
+        <img
+          src={`${import.meta.env.BASE_URL}assets/haikei-poly-grid.svg`}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none -z-10"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl mx-auto">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
@@ -91,10 +107,10 @@ export const Projects = () => {
                   transition={{ duration: 0.4, delay: index * 0.06 }}
                   className={`${colSpan} w-full`}
                 >
-                  <SpotlightCard className="p-8 md:p-10 rounded-2xl bg-white border border-black/10 h-full flex flex-col justify-between shadow-sm min-h-[440px] hover:border-black/25 transition-colors duration-300">
+                  <SpotlightCard className="p-8 md:p-10 rounded-3xl bg-surface/80 border border-white/10 h-full flex flex-col justify-between shadow-sm min-h-[440px] hover:border-accent/40 transition-colors duration-300">
                     <div>
                       <div className="flex justify-between items-start mb-6">
-                        <span className="text-xs font-semibold px-3 py-1 rounded-full bg-surface border border-black/10 text-secondary">
+                        <span className="text-xs font-semibold px-3 py-1 rounded-full bg-surface border border-white/10 text-secondary">
                           Architecture 0{index + 1}
                         </span>
 
@@ -106,7 +122,7 @@ export const Projects = () => {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="View source on GitHub"
-                                className="w-10 h-10 rounded-full border border-black/10 bg-white flex items-center justify-center text-primary hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-sm"
+                                className="w-10 h-10 rounded-full border border-white/15 bg-surface flex items-center justify-center text-primary hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
                               >
                                 <Github size={17} strokeWidth={2} />
                               </a>
@@ -119,7 +135,7 @@ export const Projects = () => {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="Visit live application"
-                                className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center hover:bg-accent-hover transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-accent"
+                                className="w-10 h-10 rounded-full bg-accent text-background flex items-center justify-center hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-accent"
                               >
                                 <ArrowUpRight size={18} strokeWidth={2.5} />
                               </a>
@@ -137,12 +153,12 @@ export const Projects = () => {
                       </p>
                     </div>
 
-                    <div className="pt-6 border-t border-black/5">
+                    <div className="pt-6 border-t border-white/5">
                       <div className="flex flex-wrap gap-2">
                         {project.tags.slice(0, 5).map((tag) => (
                           <span
                             key={tag}
-                            className="text-xs font-mono px-3 py-1 rounded-full bg-surface border border-black/5 text-secondary"
+                            className="text-xs font-mono px-3 py-1 rounded-full bg-surface border border-white/5 text-secondary"
                           >
                             {tag}
                           </span>
@@ -157,7 +173,7 @@ export const Projects = () => {
         </div>
       </div>
 
-      <div className="p-10 md:p-14 bg-surface border-t border-black/10 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="p-10 md:p-14 bg-surface/70 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
         <div>
           <h3 className="text-xl md:text-2xl font-bold text-primary mb-1">
             Want to explore the complete technical catalog?
@@ -170,7 +186,7 @@ export const Projects = () => {
         <Magnetic strength={0.35}>
           <Link
             to="/works"
-            className="accent-pill px-7 py-3.5 text-sm font-semibold inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shrink-0"
+            className="accent-pill px-7 py-3.5 text-sm font-bold text-background inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shrink-0"
           >
             <span>All Works Directory</span>
             <ArrowRight size={16} strokeWidth={2.5} />

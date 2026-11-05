@@ -8,8 +8,8 @@ export const Experience = () => {
   const { experience } = portfolioData;
 
   return (
-    <section id="experience" className="w-full relative z-10 border-b border-black/10">
-      <div className="p-8 md:p-14 lg:p-16 border-b border-black/10 bg-white">
+    <section id="experience" className="w-full relative z-10 border-b border-white/10">
+      <div className="p-8 md:p-14 lg:p-16 border-b border-white/10 bg-surface/50 backdrop-blur-md">
         <div className="flex items-center gap-2 mb-4">
           <span className="w-6 h-0.5 bg-accent" />
           <span className="text-xs font-semibold text-accent">
@@ -28,7 +28,7 @@ export const Experience = () => {
         </div>
       </div>
 
-      <div className="flex flex-col bg-white">
+      <div className="flex flex-col bg-transparent">
         {experience.map((job, index) => (
           <motion.div
             key={job.id}
@@ -36,17 +36,17 @@ export const Experience = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.08, duration: 0.5 }}
             viewport={{ once: true }}
-            className="grid grid-cols-1 lg:grid-cols-12 border-b border-black/10 last:border-b-0 hover:bg-surface/50 transition-colors duration-300 relative group"
+            className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/10 last:border-b-0 hover:bg-surface/60 transition-colors duration-300 relative group backdrop-blur-sm"
           >
-            <div className="lg:col-span-4 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-black/10 flex flex-col justify-between">
+            <div className="lg:col-span-4 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4">
-                  <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-surface border border-black/10 text-secondary">
+                  <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-surface border border-white/10 text-secondary">
                     {job.period}
                   </span>
                   {index === 0 && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Current
                     </span>
                   )}
@@ -87,7 +87,7 @@ export const Experience = () => {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-black/5">
+              <div className="pt-6 border-t border-white/5">
                 <ul className="space-y-3.5 max-w-3xl">
                   {job.achievements.map((ach, i) => (
                     <li key={i} className="flex items-start gap-3.5 text-sm md:text-base text-secondary leading-normal">

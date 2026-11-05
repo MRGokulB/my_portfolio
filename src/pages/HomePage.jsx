@@ -1,5 +1,5 @@
 import React from 'react';
-import GlobalSpatialCanvas from '../components/3d/GlobalSpatialCanvas';
+import ArchitecturalAtmosphere from '../components/ui/ArchitecturalAtmosphere';
 import Hero from '../components/sections/Hero';
 import Projects from '../components/sections/Projects';
 import DesignSystemShowcase from '../components/sections/DesignSystemShowcase';
@@ -9,7 +9,7 @@ import Contact from '../components/sections/Contact';
 const HomePage = () => {
   return (
     <div className="relative flex flex-col w-full">
-      <GlobalSpatialCanvas />
+      <ArchitecturalAtmosphere />
       <Hero />
       <Projects />
       <DesignSystemShowcase />

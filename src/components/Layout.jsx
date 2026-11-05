@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { Magnetic } from './ui/Magnetic';
 
@@ -18,27 +19,28 @@ export const Layout = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-primary flex">
-      <aside className="hidden md:flex w-64 fixed top-0 left-0 h-screen border-r border-black/10 bg-white z-50 flex-col justify-between p-8">
-        <div>
-          <NavLink to="/" className="block group">
-            <h1 className="text-3xl font-black tracking-tighter mb-10 uppercase leading-[0.85] text-primary">
-              {firstName}
-              <span className="text-accent">.</span><br />
-              <span className="text-secondary/80 group-hover:text-primary transition-colors">{lastName}</span>
-            </h1>
+    <div className="min-h-screen bg-background text-primary flex flex-col relative overflow-x-clip selection:bg-accent selection:text-background">
+      <header className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-4xl">
+        <div className="glass-pill px-5 py-3 rounded-full flex items-center justify-between border border-white/10">
+          <NavLink
+            to="/"
+            className="flex items-center gap-2.5 font-bold text-sm text-primary focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>{firstName}</span>
+            <span className="text-accent">{lastName}</span>
           </NavLink>
 
-          <nav className="flex flex-col gap-2">
+          <nav className="hidden md:flex items-center gap-1.5">
             {navItems.map((item) => (
               <NavLink
                 key={item.name}
                 to={item.path}
                 className={({ isActive }) =>
-                  `px-4 py-2.5 rounded-full text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent active:scale-95 ${
+                  `px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent active:scale-95 ${
                     isActive
-                      ? 'bg-accent text-white shadow-sm'
-                      : 'text-secondary hover:text-primary hover:bg-black/5'
+                      ? 'bg-accent text-background font-bold'
+                      : 'text-secondary hover:text-primary hover:bg-white/5'
                   }`
                 }
               >
@@ -46,67 +48,101 @@ export const Layout = () => {
               </NavLink>
             ))}
           </nav>
-        </div>
 
-        <div className="text-xs text-muted space-y-1.5 pt-6 border-t border-black/5">
-          <p>© {new Date().getFullYear()} Gangaprasad</p>
-          <p className="truncate">{personal.location.split('|')[0]}</p>
-        </div>
-      </aside>
-
-      <main className="w-full md:ml-64 min-h-screen relative">
-        <header className="h-16 border-b border-black/10 md:flex hidden items-center justify-between px-8 bg-white sticky top-0 z-40">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-medium text-secondary">
-              Available for architecture & consulting
-            </span>
+          <div className="hidden md:flex items-center gap-3">
+            <Magnetic strength={0.25}>
+              <a
+                href={personal.resume}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-1.5 text-xs font-semibold rounded-full border border-white/15 text-primary hover:bg-white/10 transition-colors inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-accent"
+                aria-label="View Resume"
+              >
+                <span>Resume</span>
+                <ArrowUpRight size={13} strokeWidth={2.2} />
+              </a>
+            </Magnetic>
           </div>
-          <span className="text-xs text-muted">
-            {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-          </span>
-        </header>
 
-        <header className="h-16 md:hidden border-b border-black/10 flex items-center justify-between px-6 bg-white sticky top-0 z-40">
-          <NavLink to="/" className="text-lg font-black tracking-tighter uppercase focus-visible:outline-2 focus-visible:outline-accent">
-            {firstName}<span className="text-accent">.</span>{lastName}
-          </NavLink>
-          <Magnetic strength={0.3}>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation"
-              aria-expanded={mobileMenuOpen}
-              className="text-xs font-semibold px-4 py-2 rounded-full border border-black/15 bg-white transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {mobileMenuOpen ? 'Close' : 'Menu'}
-            </button>
-          </Magnetic>
-        </header>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation"
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 bg-surface text-primary transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {mobileMenuOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
 
         {mobileMenuOpen && (
-          <nav className="md:hidden border-b border-black/10 bg-white flex flex-col p-6 space-y-3 sticky top-16 z-30 shadow-lg">
+          <nav className="md:hidden mt-2 p-4 rounded-2xl glass-pill flex flex-col gap-2 border border-white/10">
             {navItems.map((item) => (
               <NavLink
                 key={item.name}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
-                    isActive ? 'bg-accent text-white' : 'text-primary hover:bg-black/5'
+                  `px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                    isActive ? 'bg-accent text-background' : 'text-primary hover:bg-white/5'
                   }`
                 }
               >
                 {item.name}
               </NavLink>
             ))}
+            <a
+              href={personal.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2.5 rounded-xl text-sm font-semibold text-accent hover:bg-white/5 flex items-center justify-between border-t border-white/10 mt-1"
+            >
+              <span>Resume</span>
+              <ArrowUpRight size={14} />
+            </a>
           </nav>
         )}
+      </header>
 
-        <div className="p-0">
-          <Outlet />
-        </div>
+      <main className="w-full min-h-screen relative pt-20">
+        <Outlet />
       </main>
+
+      <footer className="w-full relative z-10 border-t border-white/10 py-10 px-8 bg-surface/80">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-muted">
+          <div className="flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="text-secondary font-medium">Available for architecture & AI systems</span>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-primary transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href={personal.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-primary transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${personal.email}`}
+              className="hover:text-primary transition-colors"
+            >
+              Email
+            </a>
+          </div>
+
+          <p>© {new Date().getFullYear()} {personal.name}</p>
+        </div>
+      </footer>
     </div>
   );
 };

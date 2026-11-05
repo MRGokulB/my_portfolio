@@ -64,7 +64,7 @@ export const WorksDirectory = () => {
           </span>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-8 border-b border-black/10">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-8 border-b border-white/10">
           <div>
             <h1 className="font-serif font-black text-5xl md:text-7xl lg:text-8xl tracking-tight uppercase text-primary">
               All <span className="text-accent italic font-normal">Works.</span>
@@ -77,10 +77,10 @@ export const WorksDirectory = () => {
                 key={category}
                 type="button"
                 onClick={() => setActiveFilter(category)}
-                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 ${
+                className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
                   activeFilter === category
-                    ? 'text-white'
-                    : 'text-secondary bg-surface hover:text-primary hover:bg-black/5'
+                    ? 'text-background font-bold'
+                    : 'text-secondary bg-surface border border-white/10 hover:text-primary hover:bg-white/5'
                 }`}
               >
                 {activeFilter === category && (
@@ -98,7 +98,7 @@ export const WorksDirectory = () => {
       </div>
 
       <div className="w-full max-w-screen-2xl mx-auto px-6 md:px-12 relative z-10">
-        <div className="w-full border-t border-black/10 bg-white">
+        <div className="w-full border-t border-white/10 bg-surface/50 backdrop-blur-md">
           {filteredProjects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -106,7 +106,7 @@ export const WorksDirectory = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4, delay: index * 0.04 }}
-              className={`group flex flex-col md:flex-row items-start md:items-center justify-between p-8 md:px-12 border-b border-black/10 transition-colors duration-200 hover:bg-surface/60 cursor-pointer ${
+              className={`group flex flex-col md:flex-row items-start md:items-center justify-between p-8 md:px-12 border-b border-white/10 transition-colors duration-200 hover:bg-surface/80 cursor-pointer ${
                 hoveredProject && hoveredProject !== project.id ? 'opacity-40' : 'opacity-100'
               }`}
               onMouseEnter={() => setHoveredProject(project.id)}
@@ -125,7 +125,7 @@ export const WorksDirectory = () => {
                 {project.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs font-mono px-3 py-1 rounded-full bg-surface border border-black/5 text-secondary"
+                    className="text-xs font-mono px-3 py-1 rounded-full bg-surface border border-white/5 text-secondary"
                   >
                     {tag}
                   </span>
@@ -140,7 +140,7 @@ export const WorksDirectory = () => {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="View source code on GitHub"
-                      className="w-10 h-10 rounded-full border border-black/10 bg-white flex items-center justify-center text-primary hover:bg-black hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-sm"
+                      className="w-10 h-10 rounded-full border border-white/15 bg-surface flex items-center justify-center text-primary hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Github strokeWidth={2} size={17} />
@@ -154,7 +154,7 @@ export const WorksDirectory = () => {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="View live deployment"
-                      className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center hover:bg-accent-hover transition-colors focus-visible:outline-2 focus-visible:outline-accent active:scale-95 shadow-accent"
+                      className="w-10 h-10 rounded-full bg-accent text-background flex items-center justify-center hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-accent active:scale-95"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <ArrowUpRight strokeWidth={2.5} size={18} />
@@ -191,7 +191,7 @@ export const WorksDirectory = () => {
               pointerEvents: 'none',
               zIndex: 50,
             }}
-            className="hidden md:block w-80 h-48 rounded-xl border border-black overflow-hidden bg-black"
+            className="hidden md:block w-80 h-48 rounded-2xl border border-white/20 overflow-hidden bg-surface"
           >
             <img
               src={projects.find((p) => p.id === hoveredProject)?.image}

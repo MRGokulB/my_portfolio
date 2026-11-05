@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%">
+  <defs>
+    <filter id="superGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="90" />
+    </filter>
+    <linearGradient id="auroraGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffc928" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#ff5722" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="auroraGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#ffc928" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="800" fill="#0d0e12" />
+  <ellipse cx="280" cy="220" rx="420" ry="260" fill="url(#auroraGrad1)" filter="url(#superGlow)" />
+  <ellipse cx="920" cy="380" rx="480" ry="320" fill="url(#auroraGrad2)" filter="url(#superGlow)" />
+  <circle cx="600" cy="250" r="300" fill="url(#centerGlow)" filter="url(#superGlow)" />
+</svg>

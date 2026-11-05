@@ -40,7 +40,7 @@ export const GlobalSpatialCanvas = () => {
     fillLight.position.set(-5, -2, -3);
     scene.add(fillLight);
 
-    const accentLight = new THREE.DirectionalLight(0xdc2626, 2.0);
+    const accentLight = new THREE.DirectionalLight(0xffc82a, 2.2);
     accentLight.position.set(3, -4, 2);
     scene.add(accentLight);
 
@@ -66,9 +66,9 @@ export const GlobalSpatialCanvas = () => {
 
     const ringGeometry = new THREE.TorusGeometry(2.1, 0.015, 16, 100);
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: 0xdc2626,
+      color: 0xffc82a,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.5,
     });
     const ring = new THREE.Mesh(ringGeometry, ringMaterial);
     ring.rotation.x = Math.PI / 3;
@@ -76,9 +76,9 @@ export const GlobalSpatialCanvas = () => {
 
     const ring2Geometry = new THREE.TorusGeometry(2.35, 0.012, 16, 100);
     const ring2Material = new THREE.MeshBasicMaterial({
-      color: 0x121316,
+      color: 0x38bdf8,
       transparent: true,
-      opacity: 0.2,
+      opacity: 0.35,
     });
     const ring2 = new THREE.Mesh(ring2Geometry, ring2Material);
     ring2.rotation.y = Math.PI / 4;
@@ -100,10 +100,10 @@ export const GlobalSpatialCanvas = () => {
     );
 
     const particleMaterial = new THREE.PointsMaterial({
-      color: 0xdc2626,
-      size: 0.035,
+      color: 0xffc82a,
+      size: 0.04,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.65,
     });
 
     const particles = new THREE.Points(particleGeometry, particleMaterial);
