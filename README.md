@@ -1,8 +1,8 @@
-# Gangaprasad Boddawar — Build Stack portfolio
+# Gangaprasad Boddawar — Project Stories portfolio
 
-Version 3 is a responsive, four-page React portfolio built around an interactive CSS 3D stack. Interface, intelligence, and infrastructure layers connect to JavaScript Universe, the Proposal Capture Engine, and Enclavia. Framer Motion animates selection and restrained page transitions; real project screenshots and career information carry the rest of the site.
+Version 4 connects three spatial explanations to real projects: Enclavia's system map, Proposal Capture's document workflow, and JavaScript Universe's closure walkthrough. Selecting a project changes the actual scene, explanation, and real screenshot. Native CSS 3D and Framer Motion provide restrained depth and meaningful transitions.
 
-Version 2 is preserved at `fbf2b30` on `snapshot/portfolio-v2-2026-11-08`. This version lives on `feat/portfolio-v3-interactive`. Version 1 remains on `snapshot/portfolio-v1-2026-11-08`.
+Version 3 is preserved at `9b18217` on `snapshot/portfolio-v3-stack-2026-11-10`. This version lives on `feat/portfolio-v4-project-explorer`. The v1 and v2 snapshot branches remain available.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Open the URL printed by Vite, normally **http://localhost:3000/my_portfolio/**. 
 
 ```powershell
 npm run lint
-node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/portfolio-v3/build
+node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/portfolio-v4/build
 ```
 
 The custom output directory avoids overwriting the repository's tracked `dist/` deployment snapshot. `npm run build` still produces the normal deployment build when intended.
@@ -25,23 +25,27 @@ The custom output directory avoids overwriting the repository's tracked `dist/` 
 The Chromium audit accepts an installed Playwright module path:
 
 ```powershell
-node .gravitas/sessions/portfolio-v3/production-smoke.mjs C:/path/to/playwright/index.mjs
+node .gravitas/sessions/portfolio-v4/production-smoke.mjs C:/path/to/playwright/index.mjs
+node .gravitas/sessions/portfolio-v4/explorer-audit.mjs C:/path/to/playwright/index.mjs
 ```
 
-It starts a temporary production preview on port 4174, checks routes, keyboard and pointer interactions, project filters, grid/list layouts, contact behavior, responsive widths, reduced motion, touch scrolling, and axe accessibility, then closes the preview. It downloads pinned axe-core 4.10.3 and fails explicitly if that engine cannot load. Evidence JSON is saved beside the scripts; screenshots and builds are ignored.
+The first script starts a temporary production preview on port 4174, checks routes, keyboard and pointer interactions, project filters, grid/list layouts, contact behavior, responsive widths, reduced motion, touch scrolling, and axe accessibility, then closes the preview. It downloads pinned axe-core 4.10.3 and fails explicitly if that engine cannot load. The second uses port 4176 to inspect all three projects and every step, including actual content visibility and text containment. Evidence JSON is saved beside the scripts; screenshots and builds are ignored.
 
-To check a running development server, use `audit.mjs` with the same Playwright argument. It defaults to `http://127.0.0.1:3000/my_portfolio/`; override with `PORTFOLIO_URL`.
+To check a running development server, use `audit.mjs` with the same Playwright argument. It defaults to `http://localhost:3000/my_portfolio/`; override with `PORTFOLIO_URL`.
 
 ## Editing the portfolio
 
 - `src/data/portfolio.js`: identity, projects, links, career history, and education.
 - `src/data/projectGroups.js`: project filter categories.
-- `src/data/buildLayers.js`: the hero's three layers and their project mappings.
-- `src/components/visuals/BuildStack.jsx`: rotation, layer selection, collapse, and reset.
+- `src/data/projectStories.js`: project mappings, capability explanations, manual steps, and the teaching snippet.
+- `src/components/visuals/ProjectExplorer.jsx`: the system map, pipeline, closure example, node selection, perspective, and flat view.
 - `src/styles/tokens.css`: color, typography, spacing, and motion roles.
-- `src/styles/globals.css`: layouts, responsive rules, and component styling.
+- `src/styles/globals.css`: shared layouts and component styling.
+- `src/styles/project-explorer.css`: spatial node geometry and responsive story layouts.
 
-The hero uses actual CSS perspective, extruded faces, depth translation, and bounded pointer rotation. Its parallel native buttons provide keyboard access. Touch keeps vertical scrolling available, and reduced motion removes spring travel and drag rotation. No autonomous animation loop or WebGL context is required. The earlier Three.js implementation and dependencies remain available, but v3 does not import them into its production bundle.
+The hero uses CSS perspective, rounded depth contours, selected-node elevation, SVG connections, and bounded pointer rotation. Project and node controls are native buttons. Flat view retains all information; reduced motion removes travel and drag rotation. Touch keeps native vertical scrolling. The runtime example actually changes its visible call frames, retained binding, source highlight, and result. No autonomous animation loop or WebGL context is required. Existing Three.js dependencies remain available without being imported into the v4 production bundle.
+
+The scenes are explanatory sketches based on supplied project descriptions and technology lists. They are not live telemetry or verified deployment topology. The closure snippet is explicitly a simplified teaching example.
 
 Scrolling remains native. Section movement runs once and stays visible throughout; reduced motion removes translated effects. All essential routes remain available without interacting with the 3D object. A basic name, contact, and résumé fallback remains when JavaScript is disabled.
 
@@ -55,7 +59,7 @@ The custom direction applies selected guidance from [Impeccable](https://impecca
 
 The workspace skill at `D:/FreeLance/.agents/skills/shrut-uiux/SKILL.md` was updated to version 2.0.0. It now chooses standard, clean, professional, minimal, or immersive treatment from the actual brief and preserves an existing design system for scoped edits. Before/after copies are retained with the v3 design references; the active skill is outside this repository.
 
-See [the design specification](.gravitas/sessions/portfolio-v3/DESIGN.md), [source provenance](.gravitas/sessions/portfolio-v3/references/sources.json), and [the audit](.gravitas/sessions/portfolio-v3/AUDIT.md) for decisions, verification, and limitations.
+See [the design specification](.gravitas/sessions/portfolio-v4/DESIGN.md), [source provenance](.gravitas/sessions/portfolio-v3/references/sources.json), and [the audit](.gravitas/sessions/portfolio-v4/AUDIT.md) for decisions, verification, and limitations.
 
 ## Deployment
 

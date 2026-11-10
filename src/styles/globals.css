@@ -1,14 +1,17 @@
-/* Hallmark · shape: Build Stack · genre: playful · theme: custom · redesign: full · job: hire · idea: "Explore the layers behind Gangaprasad's real work" · vibe: tactile engineering with a human touch
- * paper: cool near-white · accent: coral · display: Clash Grotesk · body: Figtree · hero: wide heading over an interactive stack · nav: name and ordinary routes · footer: personal contact details · imagery: real project screenshots and portrait · signature: selectable interface, intelligence and infrastructure layers
+/* Hallmark · shape: Project Stories · genre: playful · theme: custom · redesign: full · job: hire · idea: "Explore the engineering decisions behind three real projects" · vibe: tactile engineering with a human touch
+ * paper: cool near-white · accent: coral · display: Clash Grotesk · body: Figtree · hero: wide heading over a project-driven spatial explorer · nav: name and ordinary routes · footer: personal contact details · imagery: real project screenshots and portrait · signature: architecture, document flow and closure walkthroughs
  * axes: light/grotesk-sans/chromatic-coral · posture: full palette · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, grounded each layer in a named real project */
 /* Hallmark · waive 59 · custom portfolio rhythm · sections use 80–96px internal space plus distinct surfaces; the detected 48px is the final footer seam */
 /* Hallmark · waive 79 · render selector measures headings alone · the stack fills Home below the heading, and inner-page content follows its short header; verified in fold captures */
 /* Hallmark · waive 44c · custom composition already declared · production minification removes the stamp used by the render tier; header height is not full hero height */
-/* Hallmark · hero-review: fix · 4 findings · 4 resolved; finish-review: subagent · 3 findings · 3 resolved · gap: none */
+/* Hallmark · waive 39b · project and diagram selectors · these rich native controls contain project context or diagram content and need larger targets than a single-line CTA */
+/* Hallmark · waive 80 · labelled functional system diagrams · these sketches explain three real projects beside their actual screenshots; they are not substitute product illustrations */
+/* Hallmark · v4 finish-review: subagent · 2 findings · 2 resolved · confirmed against phone recaptures; gap: none */
 /* Hallmark · reworded figurative slogans into project, capability and person headings; omitted disputed numeric highlights */
 @import './tokens.css';
 @import './base.css' layer(base);
+@import './project-explorer.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -284,287 +287,6 @@ main:focus {
   flex-wrap: wrap;
   gap: var(--space-lg);
   margin-top: var(--space-lg);
-}
-.build-explorer {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.8fr) minmax(0, 0.9fr);
-  gap: var(--space-xl);
-  min-height: 434px;
-  align-items: center;
-  position: relative;
-  padding-block: var(--space-md);
-}
-.stack-navigation {
-  z-index: var(--z-raised);
-}
-.stack-instruction {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  line-height: 1.6;
-  margin-bottom: var(--space-lg);
-}
-.layer-options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-.layer-option {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm);
-  padding-block: var(--space-xs);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-  text-align: left;
-  min-height: 52px;
-}
-.layer-option[aria-pressed='true'] {
-  background: var(--color-paper-2);
-  border-color: var(--color-rule);
-}
-.layer-option:hover {
-  background: var(--color-paper-2);
-}
-.layer-symbol {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border-radius: 7px;
-}
-.layer-interface .layer-symbol {
-  background: var(--color-interface);
-}
-.layer-intelligence .layer-symbol {
-  background: var(--color-intelligence);
-}
-.layer-infrastructure .layer-symbol {
-  background: var(--color-infrastructure);
-}
-.layer-selection {
-  margin-left: auto;
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: transparent;
-}
-.layer-option[aria-pressed='true'] .layer-selection {
-  background: var(--color-ink);
-}
-.stack-utility {
-  display: flex;
-  gap: var(--space-md);
-  align-items: center;
-  margin-top: var(--space-lg);
-}
-.stack-utility button {
-  min-height: 44px;
-  background: none;
-  border: 0;
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  padding: 0;
-}
-.stack-utility button:first-child {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.stack-utility button:last-child {
-  min-width: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-control);
-}
-.stack-utility button:hover {
-  color: var(--color-ink);
-}
-.stack-stage {
-  height: 440px;
-  min-width: 0;
-  display: grid;
-  place-items: center;
-  perspective: 1100px;
-  cursor: grab;
-  user-select: none;
-  touch-action: pan-y;
-  position: relative;
-}
-.stack-stage.is-dragging {
-  cursor: grabbing;
-}
-.stack-ground {
-  position: absolute;
-  left: 15%;
-  right: 8%;
-  bottom: 15%;
-  height: 18%;
-  border-radius: 50%;
-  background: var(--color-shadow);
-  filter: blur(28px);
-  pointer-events: none;
-}
-.stack-fit {
-  transform-style: preserve-3d;
-  transform: scale3d(0.86, 0.86, 0.86);
-}
-.stack-machine {
-  width: 300px;
-  height: 235px;
-  position: relative;
-  transform-style: preserve-3d;
-  margin-top: 0;
-}
-.stack-module {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  --module-color: var(--color-interface);
-  --module-side: color-mix(in oklab, var(--module-color) 75%, var(--color-ink));
-}
-.module-intelligence {
-  --module-color: var(--color-intelligence);
-}
-.module-infrastructure {
-  --module-color: var(--color-infrastructure);
-}
-.module-contour {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-card);
-  background: var(--module-side);
-  backface-visibility: hidden;
-  pointer-events: none;
-}
-.module-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  border: 0;
-  border-radius: var(--radius-card);
-  padding: var(--space-lg);
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--module-color) 80%, var(--color-paper)),
-    var(--module-color)
-  );
-  color: var(--color-ink);
-  box-shadow:
-    inset 0 1px 1px var(--color-highlight),
-    inset 0 -1px 1px var(--module-side);
-  text-align: left;
-  cursor: inherit;
-  backface-visibility: hidden;
-}
-.module-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-.module-legend {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 76px;
-  font-weight: 600;
-  line-height: 1;
-  margin-top: var(--space-lg);
-  letter-spacing: -0.03em;
-}
-.module-infrastructure .module-legend {
-  font-size: 60px;
-}
-.module-tools {
-  display: block;
-  position: absolute;
-  bottom: var(--space-lg);
-  left: var(--space-lg);
-  font-size: 11px;
-}
-.module-screenshot {
-  position: absolute;
-  width: 27%;
-  height: auto;
-  aspect-ratio: 1.4;
-  object-fit: cover;
-  border-radius: var(--radius-control);
-  right: var(--space-lg);
-  top: 85px;
-}
-.module-connector {
-  position: absolute;
-  right: var(--space-lg);
-  bottom: var(--space-lg);
-  display: flex;
-  gap: var(--space-2xs);
-}
-.module-connector i {
-  width: 4px;
-  height: 11px;
-  background: var(--color-overlay);
-  border-radius: 2px;
-}
-.stack-drag-hint {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  position: absolute;
-  bottom: 0;
-  color: var(--color-muted);
-  font-size: var(--text-xs);
-}
-.stack-proof {
-  align-self: center;
-  padding-top: var(--space-xl);
-  z-index: var(--z-raised);
-  min-width: 0;
-}
-.proof-key {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-control);
-  background: var(--color-interface);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-lg);
-  margin-bottom: var(--space-lg);
-}
-.proof-intelligence {
-  background: var(--color-intelligence);
-}
-.proof-infrastructure {
-  background: var(--color-infrastructure);
-  font-size: var(--text-sm);
-}
-.proof-live h2 {
-  font-size: 27px;
-  letter-spacing: -0.025em;
-  max-width: 12ch;
-  margin-bottom: var(--space-md);
-}
-.proof-live p {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  line-height: 1.65;
-  min-height: 70px;
-}
-.proof-project {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  margin-top: var(--space-md);
-}
-.stack-proof .text-link {
-  font-size: var(--text-xs);
-  gap: var(--space-sm);
 }
 .hero-bottom {
   display: flex;
@@ -1426,16 +1148,6 @@ main:focus {
   .hero-heading {
     padding-top: var(--space-3xl);
   }
-  .build-explorer {
-    min-height: 510px;
-  }
-  .stack-stage {
-    height: 470px;
-  }
-  .stack-machine {
-    width: 340px;
-    height: 270px;
-  }
 }
 @media (max-width: 1100px) {
   :root {
@@ -1444,39 +1156,6 @@ main:focus {
   }
   .brand-name {
     display: none;
-  }
-  .build-explorer {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr) minmax(0, 0.95fr);
-    gap: var(--space-lg);
-  }
-  .stack-machine {
-    width: 250px;
-    height: 205px;
-  }
-  .stack-stage {
-    height: 400px;
-  }
-  .module-legend {
-    font-size: 62px;
-    margin-top: var(--space-md);
-  }
-  .module-infrastructure .module-legend {
-    font-size: 48px;
-  }
-  .module-screenshot {
-    top: 78px;
-    width: 24%;
-  }
-  .module-tools {
-    font-size: 9px;
-  }
-  .proof-live h2 {
-    font-size: 23px;
-  }
-  .layer-option {
-    font-size: 12px;
-    gap: var(--space-xs);
-    padding-inline: var(--space-xs);
   }
   .hero-intro {
     max-width: 335px;
@@ -1579,116 +1258,6 @@ main:focus {
   }
   .hero-actions {
     margin-top: var(--space-md);
-  }
-  .build-explorer {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding: 0;
-  }
-  .stack-navigation {
-    display: contents;
-  }
-  .stack-instruction {
-    display: none;
-  }
-  .layer-options {
-    flex-direction: row;
-    justify-content: space-between;
-    gap: var(--space-2xs);
-    order: 0;
-    margin-top: var(--space-sm);
-  }
-  .layer-option {
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    font-size: 11px;
-    gap: var(--space-xs);
-    min-height: 64px;
-    padding: var(--space-sm) var(--space-2xs);
-  }
-  .layer-selection {
-    display: none;
-  }
-  .layer-symbol {
-    width: 26px;
-    height: 26px;
-  }
-  .stack-stage {
-    order: 1;
-    height: 352px;
-    margin-inline: calc(-1 * var(--space-md));
-  }
-  .stack-fit {
-    transform: scale3d(0.84, 0.84, 0.84);
-  }
-  .stack-machine {
-    width: 245px;
-    height: 200px;
-    margin-top: 0;
-  }
-  .module-face {
-    padding: var(--space-md);
-  }
-  .module-header {
-    font-size: 12px;
-  }
-  .module-header svg {
-    width: 20px;
-    height: 20px;
-  }
-  .module-tools {
-    left: var(--space-md);
-    bottom: var(--space-md);
-  }
-  .module-connector {
-    right: var(--space-md);
-    bottom: var(--space-md);
-  }
-  .module-screenshot {
-    top: 70px;
-    right: var(--space-md);
-  }
-  .stack-drag-hint {
-    display: none;
-  }
-  .stack-utility {
-    order: 2;
-    margin-top: 0;
-    justify-content: center;
-    gap: var(--space-lg);
-  }
-  .stack-proof {
-    order: 3;
-    padding: var(--space-lg);
-    margin-block: var(--space-lg) var(--space-xl);
-    background: var(--color-paper-2);
-    border-radius: var(--radius-card);
-  }
-  .proof-live {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: var(--space-md);
-  }
-  .proof-key {
-    margin-bottom: 0;
-    grid-row: 1 / 3;
-  }
-  .proof-live h2 {
-    font-size: 24px;
-    max-width: none;
-    margin-bottom: var(--space-xs);
-  }
-  .proof-live p {
-    grid-column: 2;
-    min-height: 0;
-    font-size: var(--text-sm);
-  }
-  .proof-project {
-    grid-column: 2;
-  }
-  .stack-proof .text-link {
-    margin-left: var(--space-3xl);
   }
   .hero-bottom {
     gap: var(--space-lg);
@@ -1982,28 +1551,6 @@ main:focus {
     font-size: 13px;
     gap: var(--space-sm);
   }
-  .stack-machine {
-    width: 220px;
-    height: 185px;
-  }
-  .stack-fit {
-    transform: scale3d(0.8, 0.8, 0.8);
-  }
-  .module-legend {
-    font-size: 55px;
-  }
-  .module-infrastructure .module-legend {
-    font-size: 42px;
-  }
-  .module-tools {
-    font-size: 8px;
-  }
-  .stack-stage {
-    height: 320px;
-  }
-  .proof-live h2 {
-    font-size: 21px;
-  }
   .project-filters button {
     padding-inline: var(--space-xs);
     font-size: 11px;
@@ -2017,12 +1564,6 @@ main:focus {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stack-stage {
-    cursor: default;
-  }
-  .stack-drag-hint {
-    display: none;
-  }
   .job-toggle,
   .button:active,
   .header-contact:active {

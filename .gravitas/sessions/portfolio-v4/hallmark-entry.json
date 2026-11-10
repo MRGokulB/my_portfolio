@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-10",
+  "mode": "redesign",
+  "depth": "full",
+  "shape": "Project Stories",
+  "theme": "custom",
+  "axes": "light/grotesk-sans/chromatic-coral",
+  "hero": "Wide introduction over a project selector and three distinct spatial explanations",
+  "nav": "Preserved name, primary routes and contact action",
+  "footer": "Preserved factual name and social destinations",
+  "imagery": "Large real project screenshot beside an interactive labeled diagram",
+  "photos": [],
+  "entry": "Choose a real project, explore a component or advance a meaningful step",
+  "fingerprint": {
+    "opening": "wide introduction above project-driven scenes",
+    "flow": "manual system, document and runtime walkthroughs",
+    "proof": "diagram paired with a substantial real capture",
+    "rhythm": "quiet paper with semantic scene tints",
+    "person": "existing portrait and career history",
+    "close": "existing product and team invitation"
+  },
+  "sections": ["Introduction", "Project Stories", "Selected work", "Engineering capabilities", "Portrait", "Experience", "Contact", "Footer"],
+  "signature": "Three structurally different models explain the engineering behind Enclavia, Proposal Capture and JavaScript Universe",
+  "waived": ["39b", "44c", "59", "79", "80"],
+  "prompt": "Build a restrained, creative spatial portfolio catered to the owner's actual project and resume data, with meaningful interactions and readable mobile layouts",
+  "finish_review": "Two findings resolved and confirmed in the required scoring round",
+  "sweep": "Final render check recorded in portfolio-v4/AUDIT.md"
+}

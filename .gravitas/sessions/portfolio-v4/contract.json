@@ -1,0 +1,24 @@
+{
+  "mode": "implement",
+  "objective": "Replace the generic stack with three distinct project-driven spatial explanations grounded in the supplied portfolio data",
+  "planning": "deep",
+  "context_depth": "dependency",
+  "verification_depth": "impact",
+  "delegation": "review per Hallmark",
+  "reason_codes": ["approved-concept-change", "three-distinct-interactions", "responsive-spatial-layout"],
+  "baseline": "9b18217",
+  "snapshot_branch": "snapshot/portfolio-v3-stack-2026-11-10",
+  "implementation_branch": "feat/portfolio-v4-project-explorer",
+  "allowed_write_scope": ["src/components/visuals/", "src/components/sections/Hero.jsx", "src/data/projectStories.js", "src/data/buildLayers.js", "src/styles/globals.css", "src/styles/tokens.css", "src/styles/project-explorer.css", ".gravitas/sessions/portfolio-v4/", ".hallmark/", "README.md"],
+  "acceptance_criteria": [
+    "Each of the three projects has a different scene and meaningful manual steps",
+    "Architecture explanations distinguish sourced capabilities from illustrative examples",
+    "All node labels and selected content remain readable and unoccluded",
+    "Native project and node buttons work by keyboard and touch",
+    "Flat view, bounded drag, reset and reduced motion retain meaning",
+    "Responsive layouts recompose at narrow widths without tiny diagram text",
+    "Existing routes, project links, contact and resume behavior remain working",
+    "Lint, isolated production build, browser/axe checks and actual visual review pass",
+    "Commit implementation on the separate local branch"
+  ]
+}

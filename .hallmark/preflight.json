@@ -1,7 +1,7 @@
 {
-  "scope": "Full custom redesign; four existing portfolio routes",
-  "date": "2026-11-09",
-  "baseline": "fbf2b30",
+  "scope": "Replace the generic hero stack with three project-specific spatial explanations; preserve four existing routes",
+  "date": "2026-11-10",
+  "baseline": "9b18217",
   "inputs": [
     "package.json:1 — React 19, Vite, Framer Motion, existing Three.js dependencies",
     "src/data/portfolio.js:1 — supplied identity, career, projects and links",
@@ -9,11 +9,11 @@
     "public/assets/ — supplied portrait, résumé, Enclavia and proposal images",
     ".gravitas/sessions/portfolio-v3/references/sources.json — primary design references"
   ],
-  "preserved": ["Existing route destinations", "Portfolio data and résumé", "Contact form field names, validation and email-draft behavior", "All nine projects", "Version 2 snapshot branch"],
-  "introduced": ["Build Stack CSS 3D explorer", "Clash Grotesk and Figtree token system", "Real public project captures", "Responsive editorial layouts", "Adaptive local UI/UX skill version 2"],
+  "preserved": ["Existing route destinations", "Portfolio data and résumé", "Contact form field names, validation and email-draft behavior", "All nine projects", "Existing typography and color system", "Version 3 snapshot branch"],
+  "introduced": ["Enclavia system map", "Proposal Capture workflow", "JavaScript closure walkthrough", "Per-project screenshot and explanation", "Flat view and native node controls", "Responsive spatial layouts"],
   "material": "Actual project screenshots, existing portrait, résumé and career content; no invented metrics or endorsements",
   "job": "Hire or start a project conversation",
   "audience": "Hiring managers, technical leads and clients",
-  "direction": "Immersive focal interaction with quieter professional content and forms",
-  "before_capture": ".hallmark/before/"
+  "direction": "Project Stories: distinct system, document-flow and closure models with actual screenshots, native controls and restrained depth",
+  "before_capture": ".gravitas/sessions/portfolio-v3/screenshots/stack-refined/"
 }

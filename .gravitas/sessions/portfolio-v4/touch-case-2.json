@@ -1,0 +1,41 @@
+{
+  "project": "javascript",
+  "step": "2",
+  "events": [
+    {
+      "type": "pointerdown",
+      "target": "node-face",
+      "closest": "capture",
+      "x": 195,
+      "y": 605.6687622070312
+    },
+    {
+      "type": "pointercancel",
+      "target": "node-face",
+      "closest": "capture",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "pointerdown",
+      "target": "memory-binding",
+      "closest": "capture",
+      "x": 282.32000732421875,
+      "y": 385.3699951171875
+    },
+    {
+      "type": "pointerup",
+      "target": "memory-binding",
+      "closest": "capture",
+      "x": 282.32000732421875,
+      "y": 385.3699951171875
+    },
+    {
+      "type": "click",
+      "target": "memory-binding",
+      "closest": "capture",
+      "x": 282,
+      "y": 385
+    }
+  ]
+}

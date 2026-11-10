@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-10",
+  "baseline": "9b18217",
+  "core_checks": 52,
+  "scene_checks": 75,
+  "axe_scans": 12,
+  "axe_violations": 0,
+  "touch_cases": 3,
+  "production_sha256": {
+    "index-B_sdZ6kr.css": "16865954aed8e55a0ba3395d0957ede483de430a2847f68642af7159bb106f7a",
+    "index-YO3q22aW.js": "8bdd6ff36b164455eb914125bbc1cf4df8546f01553946bee09e69bd7614a449"
+  },
+  "hallmark": {
+    "fail": 0,
+    "open_reflex": 0,
+    "warnings_reviewed": 8,
+    "waiver_instances": 13,
+    "notes_reviewed": 7
+  },
+  "independent_review": "2 findings resolved and confirmed",
+  "verdict": "PASS"
+}

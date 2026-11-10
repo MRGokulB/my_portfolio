@@ -20,7 +20,7 @@
   --color-highlight: oklch(99% 0.004 270 / 0.6);
   --font-display: 'Clash Grotesk', 'Figtree', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-code: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-code: 'Cascadia Code', Consolas, ui-monospace, monospace;
   --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;

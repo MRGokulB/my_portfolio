@@ -1,0 +1,45 @@
+{
+  "project": "enclavia",
+  "step": "2",
+  "events": [
+    {
+      "type": "pointerdown",
+      "target": "node-face",
+      "closest": "runtime",
+      "x": 195,
+      "y": 591.8937377929688
+    },
+    {
+      "type": "pointercancel",
+      "target": "node-face",
+      "closest": "runtime",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "pointerdown",
+      "target": "scene-board layout-system",
+      "x": 197.4199981689453,
+      "y": 293.69000244140625
+    },
+    {
+      "type": "pointerup",
+      "target": "scene-board layout-system",
+      "x": 197.4199981689453,
+      "y": 293.69000244140625
+    },
+    {
+      "type": "click",
+      "target": "scene-board layout-system",
+      "x": 197,
+      "y": 294
+    },
+    {
+      "type": "click",
+      "target": "project-node node-retrieval ",
+      "closest": "retrieval",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

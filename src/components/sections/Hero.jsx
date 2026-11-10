@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
-import BuildStack from '../visuals/BuildStack';
+import ProjectExplorer from '../visuals/ProjectExplorer';
 
 export default function Hero() {
   const reduced = useReducedMotion();
@@ -37,7 +37,7 @@ export default function Hero() {
           </div>
         </div>
       </motion.div>
-      <BuildStack />
+      <ProjectExplorer />
       <div className="hero-bottom">
         <span>Full stack engineer. Based in India.</span>
         <button

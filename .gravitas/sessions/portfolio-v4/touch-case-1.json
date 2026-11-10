@@ -1,0 +1,45 @@
+{
+  "project": "proposal",
+  "step": "3",
+  "events": [
+    {
+      "type": "pointerdown",
+      "target": "node-face",
+      "closest": "compile",
+      "x": 195,
+      "y": 576.7312622070312
+    },
+    {
+      "type": "pointercancel",
+      "target": "node-face",
+      "closest": "compile",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "pointerdown",
+      "target": "scene-board layout-pipeline",
+      "x": 110.66999816894531,
+      "y": 360.1300048828125
+    },
+    {
+      "type": "pointerup",
+      "target": "scene-board layout-pipeline",
+      "x": 110.66999816894531,
+      "y": 360.1300048828125
+    },
+    {
+      "type": "click",
+      "target": "scene-board layout-pipeline",
+      "x": 111,
+      "y": 360
+    },
+    {
+      "type": "click",
+      "target": "project-node node-compile ",
+      "closest": "compile",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

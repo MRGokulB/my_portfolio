@@ -1,0 +1,278 @@
+{
+  "results": [
+    {
+      "name": "Keyboard skip link moves focus to main content",
+      "passed": true
+    },
+    {
+      "name": "Project and node selection work with Space and Enter",
+      "passed": true
+    },
+    {
+      "name": "Drag changes perspective without changing the step; reset restores the view",
+      "passed": true
+    },
+    {
+      "name": "Closure walkthrough changes source highlight, call frames, retained scope and result",
+      "passed": true
+    },
+    {
+      "name": "Route focus, all project filters and grid/list controls remain working",
+      "passed": true
+    },
+    {
+      "name": "Resume resolves under the deployment base",
+      "passed": true
+    },
+    {
+      "name": "Responsive home 1920",
+      "passed": true
+    },
+    {
+      "name": "Responsive works 1920",
+      "passed": true
+    },
+    {
+      "name": "Responsive about 1920",
+      "passed": true
+    },
+    {
+      "name": "Responsive contact 1920",
+      "passed": true
+    },
+    {
+      "name": "Accessibility home 1440",
+      "passed": true
+    },
+    {
+      "name": "Accessibility project 1 1440",
+      "passed": true
+    },
+    {
+      "name": "Accessibility project 2 1440",
+      "passed": true
+    },
+    {
+      "name": "Responsive home 1440",
+      "passed": true
+    },
+    {
+      "name": "Accessibility works 1440",
+      "passed": true
+    },
+    {
+      "name": "Responsive works 1440",
+      "passed": true
+    },
+    {
+      "name": "Accessibility about 1440",
+      "passed": true
+    },
+    {
+      "name": "Responsive about 1440",
+      "passed": true
+    },
+    {
+      "name": "Accessibility contact 1440",
+      "passed": true
+    },
+    {
+      "name": "Responsive contact 1440",
+      "passed": true
+    },
+    {
+      "name": "Responsive home 1280",
+      "passed": true
+    },
+    {
+      "name": "Responsive works 1280",
+      "passed": true
+    },
+    {
+      "name": "Responsive about 1280",
+      "passed": true
+    },
+    {
+      "name": "Responsive contact 1280",
+      "passed": true
+    },
+    {
+      "name": "Responsive home 1024",
+      "passed": true
+    },
+    {
+      "name": "Responsive works 1024",
+      "passed": true
+    },
+    {
+      "name": "Responsive about 1024",
+      "passed": true
+    },
+    {
+      "name": "Responsive contact 1024",
+      "passed": true
+    },
+    {
+      "name": "Responsive home 768",
+      "passed": true
+    },
+    {
+      "name": "Responsive works 768",
+      "passed": true
+    },
+    {
+      "name": "Responsive about 768",
+      "passed": true
+    },
+    {
+      "name": "Responsive contact 768",
+      "passed": true
+    },
+    {
+      "name": "Accessibility home 390",
+      "passed": true
+    },
+    {
+      "name": "Accessibility project 1 390",
+      "passed": true
+    },
+    {
+      "name": "Accessibility project 2 390",
+      "passed": true
+    },
+    {
+      "name": "Responsive home 390",
+      "passed": true
+    },
+    {
+      "name": "Accessibility works 390",
+      "passed": true
+    },
+    {
+      "name": "Responsive works 390",
+      "passed": true
+    },
+    {
+      "name": "Accessibility about 390",
+      "passed": true
+    },
+    {
+      "name": "Responsive about 390",
+      "passed": true
+    },
+    {
+      "name": "Accessibility contact 390",
+      "passed": true
+    },
+    {
+      "name": "Responsive contact 390",
+      "passed": true
+    },
+    {
+      "name": "Responsive home 320",
+      "passed": true
+    },
+    {
+      "name": "Responsive works 320",
+      "passed": true
+    },
+    {
+      "name": "Responsive about 320",
+      "passed": true
+    },
+    {
+      "name": "Responsive contact 320",
+      "passed": true
+    },
+    {
+      "name": "Contact validates input and opens an addressed email draft",
+      "passed": true
+    },
+    {
+      "name": "Clipboard success and failure recovery remain honest",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion preserves project and step selection with no animated travel",
+      "passed": true
+    },
+    {
+      "name": "Touch scroll remains native and node tapping selects a meaningful stage",
+      "passed": true
+    },
+    {
+      "name": "No-script identity and resume fallback remains available",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "accessibility": [
+    {
+      "label": "home 1440",
+      "rulesPassed": 43,
+      "violations": []
+    },
+    {
+      "label": "project 1 1440",
+      "rulesPassed": 43,
+      "violations": []
+    },
+    {
+      "label": "project 2 1440",
+      "rulesPassed": 43,
+      "violations": []
+    },
+    {
+      "label": "works 1440",
+      "rulesPassed": 42,
+      "violations": []
+    },
+    {
+      "label": "about 1440",
+      "rulesPassed": 36,
+      "violations": []
+    },
+    {
+      "label": "contact 1440",
+      "rulesPassed": 41,
+      "violations": []
+    },
+    {
+      "label": "home 390",
+      "rulesPassed": 43,
+      "violations": []
+    },
+    {
+      "label": "project 1 390",
+      "rulesPassed": 43,
+      "violations": []
+    },
+    {
+      "label": "project 2 390",
+      "rulesPassed": 43,
+      "violations": []
+    },
+    {
+      "label": "works 390",
+      "rulesPassed": 42,
+      "violations": []
+    },
+    {
+      "label": "about 390",
+      "rulesPassed": 36,
+      "violations": []
+    },
+    {
+      "label": "contact 390",
+      "rulesPassed": 41,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "verdict": "PASS",
+  "baseURL": "http://127.0.0.1:4174/my_portfolio/",
+  "testedAt": "2026-11-10T09:04:58.777Z"
+}

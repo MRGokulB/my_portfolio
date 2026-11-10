@@ -1,0 +1,876 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "name": "Enclavia.ai",
+      "step": 0,
+      "layout": "scene-board layout-system",
+      "heading": "Prerender the interface.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Enclavia.ai",
+      "step": 1,
+      "layout": "scene-board layout-system",
+      "heading": "Keep AI behind a clear API.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Enclavia.ai",
+      "step": 2,
+      "layout": "scene-board layout-system",
+      "heading": "Give the system a data foundation.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Enclavia.ai",
+      "step": 3,
+      "layout": "scene-board layout-system",
+      "heading": "Deploy the interface as a container.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Enclavia.ai",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Proposal Capture",
+      "step": 0,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Start with the source material.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Proposal Capture",
+      "step": 1,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Retrieve context by meaning.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Proposal Capture",
+      "step": 2,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Let longer work finish reliably.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Proposal Capture",
+      "step": 3,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Finish with a repeatable document.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "Proposal Capture",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "JavaScript Universe",
+      "step": 0,
+      "layout": "scene-board layout-runtime",
+      "heading": "Begin with something concrete.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "JavaScript Universe",
+      "step": 1,
+      "layout": "scene-board layout-runtime",
+      "heading": "A call creates an execution context.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "JavaScript Universe",
+      "step": 2,
+      "layout": "scene-board layout-runtime",
+      "heading": "The frame returns. The reference survives.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "JavaScript Universe",
+      "step": 3,
+      "layout": "scene-board layout-runtime",
+      "heading": "See why the closure matters.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "name": "JavaScript Universe",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Enclavia.ai",
+      "step": 0,
+      "layout": "scene-board layout-system",
+      "heading": "Prerender the interface.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Enclavia.ai",
+      "step": 1,
+      "layout": "scene-board layout-system",
+      "heading": "Keep AI behind a clear API.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Enclavia.ai",
+      "step": 2,
+      "layout": "scene-board layout-system",
+      "heading": "Give the system a data foundation.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Enclavia.ai",
+      "step": 3,
+      "layout": "scene-board layout-system",
+      "heading": "Deploy the interface as a container.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Enclavia.ai",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Proposal Capture",
+      "step": 0,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Start with the source material.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Proposal Capture",
+      "step": 1,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Retrieve context by meaning.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Proposal Capture",
+      "step": 2,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Let longer work finish reliably.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Proposal Capture",
+      "step": 3,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Finish with a repeatable document.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "Proposal Capture",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "JavaScript Universe",
+      "step": 0,
+      "layout": "scene-board layout-runtime",
+      "heading": "Begin with something concrete.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "JavaScript Universe",
+      "step": 1,
+      "layout": "scene-board layout-runtime",
+      "heading": "A call creates an execution context.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "JavaScript Universe",
+      "step": 2,
+      "layout": "scene-board layout-runtime",
+      "heading": "The frame returns. The reference survives.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "JavaScript Universe",
+      "step": 3,
+      "layout": "scene-board layout-runtime",
+      "heading": "See why the closure matters.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "name": "JavaScript Universe",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Enclavia.ai",
+      "step": 0,
+      "layout": "scene-board layout-system",
+      "heading": "Prerender the interface.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Enclavia.ai",
+      "step": 1,
+      "layout": "scene-board layout-system",
+      "heading": "Keep AI behind a clear API.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Enclavia.ai",
+      "step": 2,
+      "layout": "scene-board layout-system",
+      "heading": "Give the system a data foundation.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Enclavia.ai",
+      "step": 3,
+      "layout": "scene-board layout-system",
+      "heading": "Deploy the interface as a container.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Enclavia.ai",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Proposal Capture",
+      "step": 0,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Start with the source material.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Proposal Capture",
+      "step": 1,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Retrieve context by meaning.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Proposal Capture",
+      "step": 2,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Let longer work finish reliably.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Proposal Capture",
+      "step": 3,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Finish with a repeatable document.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "Proposal Capture",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "JavaScript Universe",
+      "step": 0,
+      "layout": "scene-board layout-runtime",
+      "heading": "Begin with something concrete.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "JavaScript Universe",
+      "step": 1,
+      "layout": "scene-board layout-runtime",
+      "heading": "A call creates an execution context.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "JavaScript Universe",
+      "step": 2,
+      "layout": "scene-board layout-runtime",
+      "heading": "The frame returns. The reference survives.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "JavaScript Universe",
+      "step": 3,
+      "layout": "scene-board layout-runtime",
+      "heading": "See why the closure matters.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "name": "JavaScript Universe",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Enclavia.ai",
+      "step": 0,
+      "layout": "scene-board layout-system",
+      "heading": "Prerender the interface.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Enclavia.ai",
+      "step": 1,
+      "layout": "scene-board layout-system",
+      "heading": "Keep AI behind a clear API.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Enclavia.ai",
+      "step": 2,
+      "layout": "scene-board layout-system",
+      "heading": "Give the system a data foundation.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Enclavia.ai",
+      "step": 3,
+      "layout": "scene-board layout-system",
+      "heading": "Deploy the interface as a container.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Enclavia.ai",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Proposal Capture",
+      "step": 0,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Start with the source material.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Proposal Capture",
+      "step": 1,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Retrieve context by meaning.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Proposal Capture",
+      "step": 2,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Let longer work finish reliably.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Proposal Capture",
+      "step": 3,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Finish with a repeatable document.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "Proposal Capture",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "JavaScript Universe",
+      "step": 0,
+      "layout": "scene-board layout-runtime",
+      "heading": "Begin with something concrete.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "JavaScript Universe",
+      "step": 1,
+      "layout": "scene-board layout-runtime",
+      "heading": "A call creates an execution context.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "JavaScript Universe",
+      "step": 2,
+      "layout": "scene-board layout-runtime",
+      "heading": "The frame returns. The reference survives.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "JavaScript Universe",
+      "step": 3,
+      "layout": "scene-board layout-runtime",
+      "heading": "See why the closure matters.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "name": "JavaScript Universe",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Enclavia.ai",
+      "step": 0,
+      "layout": "scene-board layout-system",
+      "heading": "Prerender the interface.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Enclavia.ai",
+      "step": 1,
+      "layout": "scene-board layout-system",
+      "heading": "Keep AI behind a clear API.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Enclavia.ai",
+      "step": 2,
+      "layout": "scene-board layout-system",
+      "heading": "Give the system a data foundation.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Enclavia.ai",
+      "step": 3,
+      "layout": "scene-board layout-system",
+      "heading": "Deploy the interface as a container.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Enclavia.ai",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Proposal Capture",
+      "step": 0,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Start with the source material.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Proposal Capture",
+      "step": 1,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Retrieve context by meaning.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Proposal Capture",
+      "step": 2,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Let longer work finish reliably.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Proposal Capture",
+      "step": 3,
+      "layout": "scene-board layout-pipeline",
+      "heading": "Finish with a repeatable document.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "Proposal Capture",
+      "check": "flat/spatial controls",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "JavaScript Universe",
+      "step": 0,
+      "layout": "scene-board layout-runtime",
+      "heading": "Begin with something concrete.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "JavaScript Universe",
+      "step": 1,
+      "layout": "scene-board layout-runtime",
+      "heading": "A call creates an execution context.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "JavaScript Universe",
+      "step": 2,
+      "layout": "scene-board layout-runtime",
+      "heading": "The frame returns. The reference survives.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "JavaScript Universe",
+      "step": 3,
+      "layout": "scene-board layout-runtime",
+      "heading": "See why the closure matters.",
+      "exposure": {
+        "exposed": true,
+        "overflowing": false
+      },
+      "blockedNodes": [],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "name": "JavaScript Universe",
+      "check": "flat/spatial controls",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "verdict": "PASS"
+}
