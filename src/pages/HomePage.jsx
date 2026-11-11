@@ -11,8 +11,8 @@ export default function HomePage() {
       <Hero />
       <Projects />
       <Introduction />
-      <AboutPreview />
       <Experience />
+      <AboutPreview />
       <ContactBanner />
     </>
   );

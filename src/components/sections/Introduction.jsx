@@ -1,41 +1,44 @@
-import { Braces, Cpu, Cloud, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Introduction() {
   return (
-    <section className="introduction container">
-      <div className="intro-statement">
-        <h2>The interface is just the beginning.</h2>
-        <p>
-          At Enclavia, my work connects React interfaces, AI workflows, and containerized services.
-          I like knowing how the whole thing fits together.
-        </p>
-        <Link className="text-link" to="/about">
-          Meet the engineer
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
-      </div>
-      <div className="system-diagram" aria-label="Technologies used in my Enclavia work">
-        <div className="system-node">
-          <Braces size={28} aria-hidden="true" />
-          <div>
-            <strong>What people use</strong>
-            <span>React interfaces and product experiences</span>
-          </div>
+    <section className="engineering-note" aria-labelledby="engineering-title">
+      <div className="container engineering-grid">
+        <div className="engineering-copy">
+          <h2 id="engineering-title">
+            Beyond the
+            <br />
+            visible interface.
+          </h2>
+          <p>
+            For Proposal Capture, I connected solicitation interpretation, semantic retrieval,
+            durable jobs, and deterministic PDF generation.
+          </p>
+          <Link className="text-link" to="/works/proposal-capture">
+            Read the engineering story <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </div>
-        <div className="system-node">
-          <Cpu size={28} aria-hidden="true" />
+        <div className="engineering-flow" aria-label="Proposal Capture conceptual workflow">
           <div>
-            <strong>What makes it useful</strong>
-            <span>FastAPI, retrieval, and structured AI outputs</span>
+            <span>Interpret</span>
+            <p>Solicitation requirements</p>
           </div>
-        </div>
-        <div className="system-node">
-          <Cloud size={28} aria-hidden="true" />
           <div>
-            <strong>What keeps it running</strong>
-            <span>Docker, Cloud Run, and deployment pipelines</span>
+            <span>Retrieve</span>
+            <p>PostgreSQL & pgvector</p>
           </div>
+          <div>
+            <span>Orchestrate</span>
+            <p>Durable background jobs</p>
+          </div>
+          <div>
+            <span>Compile</span>
+            <p>Deterministic PDFs</p>
+          </div>
+          <p className="flow-caption">
+            An explanatory workflow, based on the project’s documented capabilities.
+          </p>
         </div>
       </div>
     </section>

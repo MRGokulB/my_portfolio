@@ -1,61 +1,61 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import PageHeading from '../PageHeading';
-import Reveal from '../motion/Reveal';
 
 export default function About() {
   const { personal } = portfolioData;
+
   return (
-    <section className="about-section section container">
-      <PageHeading
-        title="The person behind"
-        accent="the pull requests."
-        aside="Gangaprasad Boddawar"
-      />
-      <div className="about-grid">
-        <Reveal className="portrait-frame">
+    <section className="v5-person section container" aria-labelledby="person-title">
+      <PageHeading title="The person behind" accent="the products." />
+      <div className="v5-person-layout">
+        <figure className="v5-person-portrait">
           <img
             src={`${import.meta.env.BASE_URL}profile.jpg`}
             alt="Gangaprasad Boddawar"
             width="896"
             height="1200"
           />
-          <span className="portrait-caption">
-            <MapPin size={14} aria-hidden="true" /> Nanded, India
-          </span>
-        </Reveal>
-        <Reveal className="about-copy">
-          <p className="about-lead">
-            I’m Gangaprasad, a full stack engineer who cares as much about how a product feels as
-            how it works.
+          <figcaption>
+            <span>Gangaprasad Boddawar</span>
+            <span>
+              <MapPin size={15} aria-hidden="true" /> Nanded, India
+            </span>
+          </figcaption>
+        </figure>
+        <div className="v5-person-copy">
+          <h2 id="person-title">I like knowing how the pieces fit.</h2>
+          <p className="v5-person-lead">
+            I’m Gangaprasad, a full stack engineer building across interfaces, AI workflows, and the
+            systems underneath.
           </p>
           <p>
-            I build React and Next.js interfaces, Python and Node.js services, and AI workflows
-            backed by PostgreSQL. My work includes enterprise platforms, learning tools, and
-            everyday services.
+            My work moves between React and Next.js interfaces, Python and Node.js services,
+            PostgreSQL, and cloud deployments. Sometimes that means making complex ideas easier to
+            learn. Sometimes it means making an everyday service easier to run.
           </p>
           <p>
-            I like understanding how the pieces fit, then making them work well together. From an
-            interaction in the browser to a job running in the cloud, the details matter.
+            I enjoy following a problem through the whole product: what someone needs to do, how the
+            interface helps them, and what has to happen behind it.
           </p>
-          <div className="about-facts">
+          <dl className="v5-person-facts">
             <div>
-              <span>Based in</span>
-              <strong>Nanded, Maharashtra</strong>
+              <dt>Based in</dt>
+              <dd>Nanded, Maharashtra</dd>
             </div>
             <div>
-              <span>Working across</span>
-              <strong>India & remote teams</strong>
+              <dt>Working with</dt>
+              <dd>India and remote teams</dd>
             </div>
             <div>
-              <span>Focused on</span>
-              <strong>Web, AI & cloud</strong>
+              <dt>Building across</dt>
+              <dd>Web, AI, and cloud</dd>
             </div>
             <div>
-              <span>Approach</span>
-              <strong>Build. Learn. Refine.</strong>
+              <dt>Remote overlap</dt>
+              <dd>US Eastern time</dd>
             </div>
-          </div>
+          </dl>
           <a
             className="button button-primary"
             href={personal.resume}
@@ -64,7 +64,7 @@ export default function About() {
           >
             View my résumé <ArrowUpRight size={18} aria-hidden="true" />
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

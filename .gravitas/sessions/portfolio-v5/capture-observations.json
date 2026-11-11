@@ -1,0 +1,37 @@
+[
+  {
+    "width": 1440,
+    "view": "3d",
+    "canvas": true,
+    "font": "\"Reddit Sans\", Figtree, ui-sans-serif, system-ui, sans-serif",
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "view": "3d",
+    "canvas": true,
+    "font": "\"Reddit Sans\", Figtree, ui-sans-serif, system-ui, sans-serif",
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "view": "3d",
+    "canvas": true,
+    "font": "\"Reddit Sans\", Figtree, ui-sans-serif, system-ui, sans-serif",
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "view": "3d",
+    "canvas": true,
+    "font": "\"Reddit Sans\", Figtree, ui-sans-serif, system-ui, sans-serif",
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "view": "3d",
+    "canvas": true,
+    "font": "\"Reddit Sans\", Figtree, ui-sans-serif, system-ui, sans-serif",
+    "overflow": false
+  }
+]

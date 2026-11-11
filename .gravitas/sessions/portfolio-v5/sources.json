@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-11",
+  "primary_local_skills": ["D:/FreeLance/.agents/skills/gravitas/SKILL.md", "D:/FreeLance/.agents/skills/shrut-uiux/SKILL.md", "D:/FreeLance/.agents/skills/hallmark/SKILL.md"],
+  "prior_design_sources": "../portfolio-v3/references/sources.json",
+  "application": "One custom visual system. Guidance selected for real product evidence, recruiter hierarchy, role tokens, control states and reduced motion; conflicting compulsory templates and effects are not combined.",
+  "official_technical_sources": [
+    {"url":"https://r3f.docs.pmnd.rs/advanced/scaling-performance", "applied":"Demand rendering, invalidation and reuse"},
+    {"url":"https://r3f.docs.pmnd.rs/advanced/pitfalls", "applied":"Delta-based ref mutations, no per-frame React state"},
+    {"url":"https://r3f.docs.pmnd.rs/api/canvas", "applied":"DPR cap, fallback and renderer configuration"},
+    {"url":"https://drei.docs.pmnd.rs/shapes/rounded-box", "applied":"Studied rounded solid geometry constraints; final geometry is a custom continuously rounded extrusion"},
+    {"url":"https://motion.dev/docs/react-scroll-animations", "applied":"Motion values and useScroll for the single structural scene response"},
+    {"url":"https://motion.dev/docs/react-accessibility", "applied":"Reduced motion preserves information without spatial travel"}
+  ],
+  "community_references_cross_checked": [
+    "https://github.com/agents-inc/skills/blob/main/src/skills/web-3d-react-three-fiber/SKILL.md",
+    "https://github.com/secondsky/claude-skills/blob/main/plugins/motion/skills/motion/SKILL.md"
+  ],
+  "limits": "No global installation, dependency upgrade, paid source or external design CLI execution. ThreeUI current text fetch was unavailable; prior public-gallery visual references remain in the V3 provenance. Render, runtime and accessibility claims rely on the local audit evidence."
+}

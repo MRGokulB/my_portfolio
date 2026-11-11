@@ -1,0 +1,40 @@
+{
+  "mode": "implement",
+  "objective": "Build a distinct recruiter-first portfolio on feat/portfolio-v5-full-picture, with refined real 3D product exhibits, coherent four-route design, truthful project evidence and accessible motion.",
+  "planning_policy": {
+    "planning": "deep",
+    "context_depth": "dependency",
+    "verification_depth": "impact",
+    "delegation": "parallel bounded implementation and independent design review",
+    "reason_codes": ["full-redesign", "multiple-routes", "webgl-fallback", "recruiter-clarity"]
+  },
+  "allowed_write_scope": [
+    "src/",
+    "index.html",
+    "public/favicon.svg",
+    "README.md",
+    "DESIGN.md",
+    ".hallmark/",
+    ".gravitas/sessions/portfolio-v5/"
+  ],
+  "acceptance_criteria": [
+    "A new local branch preserves V4 and contains a genuinely different visual composition.",
+    "The first viewport states identity, role and a direct work/resume action.",
+    "The hero uses true rounded solid Three.js geometry and actual project captures, selected with native DOM controls.",
+    "Public work and specific contributions precede career and contact, without invented metrics or credentials.",
+    "All nine projects, four original routes, resume and contact behavior remain reachable; case studies add readable engineering detail.",
+    "Mobile scroll, keyboard, reduced motion, WebGL failure and static view preserve information and actions.",
+    "Lint and isolated production build pass after final relevant source changes.",
+    "Production Chromium responsive, accessibility, route, project, contact and 3D fallback checks pass; fresh design review findings are resolved or documented.",
+    "The user-selected porcelain, graphite and cobalt palette is applied consistently and passes final contrast checks."
+  ],
+  "non_goals": [
+    "Deployment or remote push",
+    "Changing disputed resume facts",
+    "Global skill installation",
+    "Replacing the tracked dist deployment snapshot"
+  ],
+  "risk": "medium",
+  "budget": "deep",
+  "verification": "production browser, lint, build, independent rendered review"
+}

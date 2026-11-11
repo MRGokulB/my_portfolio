@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import PageHeading from '../PageHeading';
+import '../../styles/inner-v5.css';
 
 export default function Contact() {
   const { personal } = portfolioData;
@@ -26,17 +27,13 @@ export default function Contact() {
     window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
   return (
-    <section className="contact-page section container">
-      <PageHeading
-        title="Let’s build"
-        accent="something worth using."
-        aside="Open to projects & opportunities"
-      >
-        A web product, an AI workflow, or a place on your team. Tell me what you’re working on.
+    <section className="contact-page v5-contact section container">
+      <PageHeading title="Let’s make" accent="something useful.">
+        A role, a collaboration, or a product you need to build.
       </PageHeading>
-      <div className="contact-grid">
-        <div className="contact-information">
-          <div className="direct-email">
+      <div className="v5-contact-layout">
+        <div className="v5-contact-information">
+          <div className="v5-direct-email">
             <span>Email me directly</span>
             <a href={`mailto:${personal.email}`}>
               {personal.email}
@@ -54,14 +51,14 @@ export default function Contact() {
               {copyStatus}
             </p>
           </div>
-          <div className="contact-location">
+          <div className="v5-contact-location">
             <MapPin size={19} aria-hidden="true" />
             <div>
               <strong>Nanded, Maharashtra, India</strong>
               <span>Working remotely, with US Eastern overlap.</span>
             </div>
           </div>
-          <div className="contact-socials">
+          <div className="v5-contact-socials">
             <a href={personal.social.github} target="_blank" rel="noreferrer">
               <Github size={19} aria-hidden="true" />
               GitHub
@@ -72,10 +69,14 @@ export default function Contact() {
               LinkedIn
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
+            <a href={personal.resume} target="_blank" rel="noreferrer">
+              <span>View résumé</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
         </div>
-        <form className="contact-form" onSubmit={composeEmail}>
-          <h2>Tell me about your project.</h2>
+        <form className="contact-form v5-contact-form" onSubmit={composeEmail}>
+          <h2>Start a conversation.</h2>
           <div className="form-row">
             <label>
               Your name
@@ -101,7 +102,7 @@ export default function Contact() {
           </div>
           <label>
             What brings you here?
-            <select name="projectType" defaultValue="A new project">
+            <select name="projectType" defaultValue="A role or collaboration">
               <option>A new project</option>
               <option>A role or collaboration</option>
               <option>A technical conversation</option>

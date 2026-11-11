@@ -1,0 +1,176 @@
+{
+  "palette": "User-selected light porcelain, graphite and cobalt blue",
+  "checks": [
+    {
+      "foreground": "ink",
+      "background": "paper",
+      "foregroundRGB": [
+        26,
+        29,
+        33
+      ],
+      "backgroundRGB": [
+        247,
+        249,
+        251
+      ],
+      "ratio": 16.03,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "ink-2",
+      "background": "paper",
+      "foregroundRGB": [
+        60,
+        64,
+        70
+      ],
+      "backgroundRGB": [
+        247,
+        249,
+        251
+      ],
+      "ratio": 9.88,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "muted",
+      "background": "paper",
+      "foregroundRGB": [
+        86,
+        91,
+        98
+      ],
+      "backgroundRGB": [
+        247,
+        249,
+        251
+      ],
+      "ratio": 6.48,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "ink",
+      "background": "hero",
+      "foregroundRGB": [
+        26,
+        29,
+        33
+      ],
+      "backgroundRGB": [
+        241,
+        244,
+        247
+      ],
+      "ratio": 15.32,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "muted",
+      "background": "hero",
+      "foregroundRGB": [
+        86,
+        91,
+        98
+      ],
+      "backgroundRGB": [
+        241,
+        244,
+        247
+      ],
+      "ratio": 6.2,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent",
+      "foregroundRGB": [
+        250,
+        252,
+        254
+      ],
+      "backgroundRGB": [
+        50,
+        101,
+        243
+      ],
+      "ratio": 4.76,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "paper",
+      "background": "ink",
+      "foregroundRGB": [
+        247,
+        249,
+        251
+      ],
+      "backgroundRGB": [
+        26,
+        29,
+        33
+      ],
+      "ratio": 16.03,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "foreground": "focus",
+      "background": "paper",
+      "foregroundRGB": [
+        35,
+        80,
+        213
+      ],
+      "backgroundRGB": [
+        247,
+        249,
+        251
+      ],
+      "ratio": 6.26,
+      "minimum": 3,
+      "passed": true
+    },
+    {
+      "foreground": "focus-on-dark",
+      "background": "ink",
+      "foregroundRGB": [
+        152,
+        191,
+        254
+      ],
+      "backgroundRGB": [
+        26,
+        29,
+        33
+      ],
+      "ratio": 9.04,
+      "minimum": 3,
+      "passed": true
+    },
+    {
+      "foreground": "muted",
+      "background": "paper-2",
+      "foregroundRGB": [
+        86,
+        91,
+        98
+      ],
+      "backgroundRGB": [
+        236,
+        239,
+        242
+      ],
+      "ratio": 5.93,
+      "minimum": 3,
+      "passed": true
+    }
+  ],
+  "verdict": "PASS"
+}

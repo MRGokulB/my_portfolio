@@ -1,32 +1,37 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { portfolioData } from '../../data/portfolio';
-import ProjectCard from '../ProjectCard';
-import { projectGroups } from '../../data/projectGroups';
-import PageHeading from '../PageHeading';
 import { Grid2X2, List } from 'lucide-react';
+import { portfolioData } from '../../data/portfolio';
+import { projectGroups } from '../../data/projectGroups';
+import ProjectCard from '../ProjectCard';
 
 const categories = ['All work', 'AI systems', 'Full stack', 'Interactive web'];
 
 export default function WorksDirectory() {
   const [filter, setFilter] = useState('All work');
   const [view, setView] = useState('grid');
-  const reducedMotion = useReducedMotion();
   const projects = portfolioData.projects.filter(
     (project) => filter === 'All work' || projectGroups[project.id] === filter
   );
+
   return (
-    <section className="directory section container">
-      <PageHeading
-        title="Things I’ve"
-        accent="made work."
-        aside={`${portfolioData.projects.length} projects across web, AI & cloud`}
-      >
-        Enterprise AI, learning tools, and everyday services. Different problems, built from the
-        interface down to the infrastructure.
-      </PageHeading>
+    <section className="directory section container" aria-labelledby="directory-title">
+      <header className="directory-heading">
+        <h1 id="directory-title">
+          The work.
+          <br />
+          The thinking behind it.
+        </h1>
+        <div>
+          <p>
+            Enterprise AI, interactive learning, and services for everyday life. A closer look at
+            what I built and the engineering choices behind it.
+          </p>
+          <span>{portfolioData.projects.length} projects across web, AI, and cloud</span>
+        </div>
+      </header>
+
       <div className="filter-toolbar">
-        <div className="project-filters" aria-label="Filter projects">
+        <div className="project-filters" role="group" aria-label="Filter projects">
           {categories.map((category) => (
             <button
               key={category}
@@ -40,17 +45,17 @@ export default function WorksDirectory() {
           ))}
         </div>
         <div className="directory-tools">
-          <p className="project-count" role="status">
+          <p className="project-count" role="status" aria-live="polite">
             {projects.length} projects
           </p>
-          <div className="view-switch" aria-label="Project layout">
+          <div className="view-switch" role="group" aria-label="Project layout">
             <button
               type="button"
               aria-label="Grid view"
               aria-pressed={view === 'grid'}
               onClick={() => setView('grid')}
             >
-              <Grid2X2 size={17} aria-hidden="true" />
+              <Grid2X2 size={18} aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -63,18 +68,17 @@ export default function WorksDirectory() {
           </div>
         </div>
       </div>
+
       <h2 className="sr-only">Projects</h2>
-      <motion.div
-        key={filter}
-        className={`project-grid ${view === 'list' ? 'project-list' : ''}`}
-        initial={{ opacity: reducedMotion ? 1 : 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.25 }}
-      >
+      <div className={`project-grid${view === 'list' ? ' project-list' : ''}`}>
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
-      </motion.div>
+      </div>
+      <p className="directory-evidence-note">
+        Public projects include site captures and direct links. Private projects use clearly labeled
+        overviews or written notes.
+      </p>
     </section>
   );
 }

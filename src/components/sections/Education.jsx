@@ -3,32 +3,37 @@ import { portfolioData } from '../../data/portfolio';
 
 export default function Education() {
   return (
-    <section className="education-section section container">
+    <section className="v5-education section container" aria-labelledby="education-title">
       <div className="section-heading">
-        <h2>Where it started.</h2>
-        <GraduationCap size={32} strokeWidth={1.2} aria-hidden="true" />
+        <h2 id="education-title">A foundation to build on.</h2>
+        <GraduationCap size={32} strokeWidth={1.3} aria-hidden="true" />
       </div>
-      <div className="education-grid">
+      <div className="v5-degree-list">
         {portfolioData.education.degrees.map((degree) => (
-          <article key={degree.id} className="education-card">
-            <h3>{degree.degree}</h3>
-            <span className="education-period">{degree.period}</span>
-            <p>{degree.institution}</p>
-            <span className="education-location">{degree.location}</span>
-            <p className="education-description">{degree.description}</p>
+          <article key={degree.id} className="v5-degree">
+            <p className="v5-degree-period">{degree.period}</p>
+            <div>
+              <h3>{degree.degree}</h3>
+              <p className="v5-degree-institution">{degree.institution}</p>
+              <p className="v5-degree-location">{degree.location}</p>
+            </div>
+            <p className="v5-degree-description">{degree.description}</p>
           </article>
         ))}
       </div>
-      <div className="learning-list">
-        {portfolioData.education.additionalLearning.map((course) => (
-          <div key={course.title}>
-            <span>{course.title}</span>
-            <span className="learning-meta">
-              <span>{course.platform}</span>
-              <time dateTime={course.year}>{course.year}</time>
-            </span>
-          </div>
-        ))}
+      <div className="v5-learning">
+        <h3>Along the way.</h3>
+        <ul>
+          {portfolioData.education.additionalLearning.map((course) => (
+            <li key={course.title}>
+              <span>{course.title}</span>
+              <span className="v5-learning-meta">
+                <span>{course.platform}</span>
+                <time dateTime={course.year}>{course.year}</time>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

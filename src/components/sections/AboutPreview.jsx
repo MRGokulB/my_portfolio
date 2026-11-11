@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function AboutPreview() {
   return (
-    <section className="about-preview container">
+    <section className="about-preview section container">
       <div className="about-preview-portrait">
         <img
           src={`${import.meta.env.BASE_URL}profile.jpg`}
@@ -12,29 +12,23 @@ export default function AboutPreview() {
           height="1200"
           loading="lazy"
         />
-        <span>
-          <MapPin size={15} aria-hidden="true" />
-          Nanded, India
-        </span>
       </div>
       <div className="about-preview-copy">
         <h2>
-          The human
+          Curious about
           <br />
-          in the loop.
+          the whole thing.
         </h2>
         <p>
-          I’m Gangaprasad. I enjoy the space between how something feels and how it works, whether
-          that’s an AI platform or a tool for everyday life.
+          I’m an engineer based in Nanded, India. I like following a problem from the first
+          interaction to the services and infrastructure behind it.
         </p>
-        <div className="about-tools">
-          <span>Interfaces</span>
-          <span>AI systems</span>
-          <span>Cloud engineering</span>
-        </div>
+        <p>
+          That curiosity takes me from enterprise AI to interactive learning tools and a tiffin
+          service closer to home.
+        </p>
         <Link className="text-link" to="/about">
-          A little more about me
-          <ArrowUpRight size={18} aria-hidden="true" />
+          More about me <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </section>

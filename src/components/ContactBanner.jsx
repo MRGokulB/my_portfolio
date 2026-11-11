@@ -1,30 +1,19 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { portfolioData } from '../data/portfolio';
 
 export default function ContactBanner() {
   return (
-    <section className="contact-banner">
-      <div className="container">
+    <section className="contact-banner container">
+      <div>
         <h2>
           A product to build.
           <br />A team to join.
         </h2>
-        <div className="contact-banner-content">
-          <p>I’m open to full stack and AI work. Let’s talk about what you’re building.</p>
-          <Link
-            to="/contact"
-            className="button button-primary"
-            aria-label="Let’s talk about your project"
-          >
-            Let’s talk
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-          <a className="text-link" href={`mailto:${portfolioData.personal.email}`}>
-            Email me
-          </a>
-        </div>
+        <p>Considering a full stack or AI engineer for your team?</p>
       </div>
+      <Link to="/contact" className="button button-primary">
+        Let’s talk <ArrowUpRight size={20} aria-hidden="true" />
+      </Link>
     </section>
   );
 }

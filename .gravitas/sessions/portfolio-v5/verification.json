@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-11",
+  "branch": "feat/portfolio-v5-full-picture",
+  "baseline": "a64df61",
+  "palette": "User-selected light porcelain, graphite and cobalt blue",
+  "paletteContrastPairs": 10,
+  "runtime": {
+    "checks": 74,
+    "passed": 74,
+    "failed": 0,
+    "axeScans": 14,
+    "axeViolations": 0
+  },
+  "hallmark": {
+    "floorFailures": 0,
+    "openReflex": 0,
+    "warnings": 17,
+    "waivedInstances": 17,
+    "documentedExceptions": 6
+  },
+  "artifacts": [
+    {
+      "name": "index-CLg6o7iX.js",
+      "bytes": 423587,
+      "sha256": "da6de9a47b59c6084d19fa2c4389613b29391ed88bce683e60cc0529bfad5c5b"
+    },
+    {
+      "name": "index-DcIeyMJn.css",
+      "bytes": 49409,
+      "sha256": "9edfc6c8d1c756e7bea7d055c9de7ebcf9ecf0f421ee37ef7092c02a88cfefaa"
+    },
+    {
+      "name": "ProductGalleryScene-L8hu9506.js",
+      "bytes": 870188,
+      "sha256": "ab263a5dc2dc6c8ab1284d00452669d02db33de3eea97e2e0e7936ebb50c3535"
+    }
+  ],
+  "distPreserved": true,
+  "independentReview": "ship, four findings resolved; final user-selected palette reviewed separately",
+  "verdict": "PASS"
+}

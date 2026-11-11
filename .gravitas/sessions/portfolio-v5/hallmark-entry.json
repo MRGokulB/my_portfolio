@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-11",
+  "mode": "redesign",
+  "depth": "full",
+  "shape": "Product exhibition and project documents",
+  "theme": "custom",
+  "axes": "light/grotesk-heavy/cool",
+  "hero": "Panoramic real-product triptych beneath an oversized typographic register",
+  "nav": "Personal identity, plain route index and resume",
+  "footer": "Personal signature and direct contact",
+  "imagery": "Six public product captures, one labeled private overview, two written notes and the supplied portrait",
+  "photos": [],
+  "entry": "Identity and fit, actual products, contribution and engineering choices",
+  "fingerprint": {"opening":"large two-line proposition above a genuine 3D product gallery", "flow":"native scroll and nine readable study routes", "proof":"three generous asymmetric public product studies", "rhythm":"porcelain, graphite and restrained cobalt with silver frames, by request", "person":"career record followed by a sculpted portrait", "close":"direct product and team hiring invitation"},
+  "sections": ["Identity and product gallery", "Public project studies", "Private engineering workflow", "Career record", "Portrait and working context", "Hiring invitation", "Personal footer"],
+  "signature": "Rounded solid project triptych displaying the actual products, with restrained pointer and scroll response",
+  "waived": ["44c", "79", "77", "59", "78", "39b"],
+  "prompt": "A genuinely different refined 3D portfolio suited to the owner's work and recruiters, with a complete idea before implementation and an independent full UI/color audit",
+  "hero_review": "fix: two findings resolved and recaptured",
+  "finish_review": "ship: four of four findings resolved; separate final user-selected porcelain/graphite/cobalt palette review passed",
+  "sweep": "0 FAIL, 0 open REFLEX; 17 WARN reviewed, 17 instances of six documented exceptions, one answered Finish and nine notes"
+}

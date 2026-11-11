@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
+import { projectStudies } from '../data/projectStudies';
 
 const navigation = [
   { name: 'Home', path: '/' },
@@ -13,28 +13,27 @@ const navigation = [
 
 export default function Layout() {
   const { pathname } = useLocation();
-  const reducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 32 });
   const previousPath = useRef(pathname);
   const mainRef = useRef(null);
   const { personal } = portfolioData;
-
   useEffect(() => {
-    const page = navigation.find((item) => item.path === pathname)?.name || 'Home';
-    document.title = `${page === 'Home' ? 'Full Stack & AI Engineer' : page} — ${personal.name}`;
+    const page =
+      navigation.find(
+        (item) =>
+          item.path === pathname || (item.path !== '/' && pathname.startsWith(item.path + '/'))
+      )?.name || 'Home';
+    const study = Object.values(projectStudies).find(
+      (entry) => pathname === `/works/${entry.slug}`
+    );
+    document.title = `${study?.title || (page === 'Home' ? 'Full Stack & AI Engineer' : page)} | ${personal.name}`;
     if (previousPath.current !== pathname) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       mainRef.current?.focus({ preventScroll: true });
       previousPath.current = pathname;
     }
   }, [pathname, personal.name]);
-
   return (
     <div className="site-shell">
-      {!reducedMotion && (
-        <motion.div className="reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      )}
       <a
         href="#main-content"
         className="skip-link"
@@ -47,13 +46,11 @@ export default function Layout() {
       </a>
       <header className="site-header container">
         <Link className="brand" to="/" aria-label="Gangaprasad Boddawar, home">
-          <span className="brand-mark">
-            gb<span>.</span>
+          <span className="brand-mark" aria-hidden="true">
+            gb.
           </span>
           <span className="brand-name">
-            Gangaprasad
-            <br />
-            Boddawar
+            Gangaprasad Boddawar<span>Full stack & AI engineer</span>
           </span>
         </Link>
         <nav className="navigation" aria-label="Primary navigation">
@@ -61,57 +58,50 @@ export default function Layout() {
             <NavLink
               key={item.path}
               to={item.path}
-              end
+              end={item.path === '/'}
               className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
             >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      className="nav-active"
-                      layoutId="navigation-pill"
-                      transition={
-                        reducedMotion
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 360, damping: 32 }
-                      }
-                    />
-                  )}
-                  <span>{item.name}</span>
-                </>
-              )}
+              {item.name}
             </NavLink>
           ))}
         </nav>
-        <Link to="/contact" className="header-contact">
-          Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        <a className="header-resume" href={personal.resume} target="_blank" rel="noreferrer">
+          Résumé <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
       </header>
       <main id="main-content" ref={mainRef} tabIndex={-1}>
-        <motion.div
-          key={pathname}
-          initial={{ y: reducedMotion ? 0 : 10 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Outlet />
-        </motion.div>
+        <Outlet />
       </main>
-      <footer className="site-footer container">
-        <Link to="/" className="footer-name">
-          Gangaprasad Boddawar<span>Interfaces, intelligence, and the systems underneath.</span>
-        </Link>
-        <div className="footer-socials">
-          <a href={personal.social.github} target="_blank" rel="noreferrer">
-            <Github size={16} aria-hidden="true" /> GitHub{' '}
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-          <a href={personal.social.linkedin} target="_blank" rel="noreferrer">
-            <Linkedin size={16} aria-hidden="true" /> LinkedIn{' '}
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
+      <footer className="site-footer">
+        <div className="container footer-top">
+          <Link to="/" className="footer-name">
+            Gangaprasad
+            <br />
+            Boddawar<span>Full stack. Full picture.</span>
+          </Link>
+          <div className="footer-contact">
+            <p>Have a role or a product in mind?</p>
+            <a className="text-link" href={`mailto:${personal.email}`}>
+              {personal.email}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <div className="footer-socials">
+              <a href={personal.social.github} target="_blank" rel="noreferrer">
+                <Github size={16} aria-hidden="true" /> GitHub
+              </a>
+              <a href={personal.social.linkedin} target="_blank" rel="noreferrer">
+                <Linkedin size={16} aria-hidden="true" /> LinkedIn
+              </a>
+              <a href={personal.resume} target="_blank" rel="noreferrer">
+                Résumé
+              </a>
+            </div>
+          </div>
         </div>
-        <span className="copyright">© {new Date().getFullYear()} Gangaprasad Boddawar</span>
+        <div className="container footer-bottom">
+          <span>Based in Nanded, India. Working across the web.</span>
+          <span>© {new Date().getFullYear()} Gangaprasad Boddawar</span>
+        </div>
       </footer>
     </div>
   );

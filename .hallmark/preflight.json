@@ -1,19 +1,15 @@
 {
-  "scope": "Replace the generic hero stack with three project-specific spatial explanations; preserve four existing routes",
-  "date": "2026-11-10",
-  "baseline": "9b18217",
-  "inputs": [
-    "package.json:1 — React 19, Vite, Framer Motion, existing Three.js dependencies",
-    "src/data/portfolio.js:1 — supplied identity, career, projects and links",
-    "src/components/Layout.jsx:7 — existing Home, Work, About and Contact routes",
-    "public/assets/ — supplied portrait, résumé, Enclavia and proposal images",
-    ".gravitas/sessions/portfolio-v3/references/sources.json — primary design references"
-  ],
-  "preserved": ["Existing route destinations", "Portfolio data and résumé", "Contact form field names, validation and email-draft behavior", "All nine projects", "Existing typography and color system", "Version 3 snapshot branch"],
-  "introduced": ["Enclavia system map", "Proposal Capture workflow", "JavaScript closure walkthrough", "Per-project screenshot and explanation", "Flat view and native node controls", "Responsive spatial layouts"],
-  "material": "Actual project screenshots, existing portrait, résumé and career content; no invented metrics or endorsements",
-  "job": "Hire or start a project conversation",
-  "audience": "Hiring managers, technical leads and clients",
-  "direction": "Project Stories: distinct system, document-flow and closure models with actual screenshots, native controls and restrained depth",
-  "before_capture": ".gravitas/sessions/portfolio-v3/screenshots/stack-refined/"
+  "scope": "Custom recruiter-first portfolio exhibition and readable studies on a new local branch",
+  "date": "2026-11-11",
+  "baseline": "a64df61",
+  "branch": "feat/portfolio-v5-full-picture",
+  "inputs": ["package.json:1: React 19, Framer Motion 12, installed Three.js/R3F", "src/data/portfolio.js:1: supplied identity, nine projects and career data", "src/components/Layout.jsx:1: original four routes and contact destinations", "public/assets: six public captures and one supplied private overview", ".gravitas/sessions/portfolio-v3/references/sources.json: previously discussed skill provenance"],
+  "preserved": ["V4 and all snapshot branches", "All nine projects and four original routes", "Original portfolio data and resume", "Contact validation, field names, mailto draft and clipboard recovery", "All real external destinations", "Tracked dist deployment snapshot"],
+  "introduced": ["Full stack. Full picture. custom identity", "Real rounded solid WebGL product gallery", "Nine readable project study routes", "User-selected porcelain, graphite and cobalt role palette with silver frames", "Capability preflight, demand rendering and static fallback", "Refined responsive supporting pages"],
+  "material": "Supplied portrait, resume, six public project captures, a clearly labeled private overview and written private-project notes. No invented outcome metrics, credentials or endorsements.",
+  "job": "Assess fit, inspect evidence, reach resume or contact",
+  "audience": "Recruiters and engineering leads",
+  "direction": "Proof in perspective: the products lead, the contribution is readable, and the full site shares an exhibition identity",
+  "before_capture": ".gravitas/sessions/portfolio-v5/screenshots/before-*.png",
+  "review_result": "Two hero findings and four finish findings resolved. Final scoring: ship. User subsequently selected porcelain/graphite/cobalt; its separate visual review and ten computed contrast pairs passed."
 }

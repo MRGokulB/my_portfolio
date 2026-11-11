@@ -1,0 +1,906 @@
+{
+  "started": "2026-11-11T17:34:41.653Z",
+  "completed": "2026-11-11T17:36:07.743Z",
+  "base": "http://127.0.0.1:4184/my_portfolio/",
+  "environment": {
+    "browser": "installed Chrome, headless, SwiftShader permitted",
+    "reducedMotion": "explicit no-preference except dedicated reduced-motion case",
+    "previewPort": 4184,
+    "buildDirectory": ".gravitas/sessions/portfolio-v5/build"
+  },
+  "totals": {
+    "checks": 74,
+    "passed": 74,
+    "failed": 0,
+    "axeScans": 14,
+    "axeViolations": 0
+  },
+  "checks": [
+    {
+      "name": "Native keyboard skip link and route focus",
+      "passed": true,
+      "durationMs": 937
+    },
+    {
+      "name": "True 3D gallery: native selection, changed pixels, labels and project links",
+      "passed": true,
+      "durationMs": 8257,
+      "detail": {
+        "distinctRenders": 3
+      }
+    },
+    {
+      "name": "Demand rendering settles to idle after selection and pointer motion",
+      "passed": true,
+      "durationMs": 3588,
+      "detail": {
+        "rafCallbacksOver700ms": 0
+      }
+    },
+    {
+      "name": "Static view, return to 3D, and reset preserve meaningful selection",
+      "passed": true,
+      "durationMs": 1757
+    },
+    {
+      "name": "Home at 1920px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 1091,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "headings": [
+          "Full stack.Full picture."
+        ]
+      }
+    },
+    {
+      "name": "Work at 1920px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 821,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "headings": [
+          "The work.The thinking behind it."
+        ]
+      }
+    },
+    {
+      "name": "About at 1920px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 772,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "headings": [
+          "The person behindthe products."
+        ]
+      }
+    },
+    {
+      "name": "Contact at 1920px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 535,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "headings": [
+          "Let’s makesomething useful."
+        ]
+      }
+    },
+    {
+      "name": "Home at 1440px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 1098,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "Full stack.Full picture."
+        ]
+      }
+    },
+    {
+      "name": "Work at 1440px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 732,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "The work.The thinking behind it."
+        ]
+      }
+    },
+    {
+      "name": "About at 1440px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 727,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "The person behindthe products."
+        ]
+      }
+    },
+    {
+      "name": "Contact at 1440px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 545,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "Let’s makesomething useful."
+        ]
+      }
+    },
+    {
+      "name": "Home at 1280px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 1177,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "headings": [
+          "Full stack.Full picture."
+        ]
+      }
+    },
+    {
+      "name": "Work at 1280px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 706,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "headings": [
+          "The work.The thinking behind it."
+        ]
+      }
+    },
+    {
+      "name": "About at 1280px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 734,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "headings": [
+          "The person behindthe products."
+        ]
+      }
+    },
+    {
+      "name": "Contact at 1280px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 515,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "headings": [
+          "Let’s makesomething useful."
+        ]
+      }
+    },
+    {
+      "name": "Home at 1024px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 883,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "headings": [
+          "Full stack.Full picture."
+        ]
+      }
+    },
+    {
+      "name": "Work at 1024px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 702,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "headings": [
+          "The work.The thinking behind it."
+        ]
+      }
+    },
+    {
+      "name": "About at 1024px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 749,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "headings": [
+          "The person behindthe products."
+        ]
+      }
+    },
+    {
+      "name": "Contact at 1024px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 501,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "headings": [
+          "Let’s makesomething useful."
+        ]
+      }
+    },
+    {
+      "name": "Home at 768px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 1009,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "headings": [
+          "Full stack.Full picture."
+        ]
+      }
+    },
+    {
+      "name": "Work at 768px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 707,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "headings": [
+          "The work.The thinking behind it."
+        ]
+      }
+    },
+    {
+      "name": "About at 768px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 749,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "headings": [
+          "The person behindthe products."
+        ]
+      }
+    },
+    {
+      "name": "Contact at 768px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 517,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "headings": [
+          "Let’s makesomething useful."
+        ]
+      }
+    },
+    {
+      "name": "Home at 390px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 1130,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "Full stack.Full picture."
+        ]
+      }
+    },
+    {
+      "name": "Work at 390px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 931,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "The work.The thinking behind it."
+        ]
+      }
+    },
+    {
+      "name": "About at 390px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 858,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "The person behindthe products."
+        ]
+      }
+    },
+    {
+      "name": "Contact at 390px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 563,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "Let’s makesomething useful."
+        ]
+      }
+    },
+    {
+      "name": "Home at 320px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 1112,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "headings": [
+          "Full stack.Full picture."
+        ]
+      }
+    },
+    {
+      "name": "Work at 320px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 882,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "headings": [
+          "The work.The thinking behind it."
+        ]
+      }
+    },
+    {
+      "name": "About at 320px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 850,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "headings": [
+          "The person behindthe products."
+        ]
+      }
+    },
+    {
+      "name": "Contact at 320px: page heading, all images, no horizontal overflow",
+      "passed": true,
+      "durationMs": 590,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "headings": [
+          "Let’s makesomething useful."
+        ]
+      }
+    },
+    {
+      "name": "Enclavia.ai study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 642,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "Enclavia.ai"
+        ]
+      }
+    },
+    {
+      "name": "JavaScript Universe study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 654,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "JavaScript Universe"
+        ]
+      }
+    },
+    {
+      "name": "DSA Universe study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 636,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "DSA Universe"
+        ]
+      }
+    },
+    {
+      "name": "Proposal Capture study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 634,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "Proposal Capture"
+        ]
+      }
+    },
+    {
+      "name": "Advertisement Compliance study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 598,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "Advertisement Compliance"
+        ]
+      }
+    },
+    {
+      "name": "GPS Management study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 574,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "GPS Management"
+        ]
+      }
+    },
+    {
+      "name": "Herbs Magic study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 611,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "Herbs Magic"
+        ]
+      }
+    },
+    {
+      "name": "Mane Mess study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 646,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "Mane Mess"
+        ]
+      }
+    },
+    {
+      "name": "GCON Nanded study at 1440px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 643,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "headings": [
+          "GCON Nanded"
+        ]
+      }
+    },
+    {
+      "name": "Enclavia.ai study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 596,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "Enclavia.ai"
+        ]
+      }
+    },
+    {
+      "name": "JavaScript Universe study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 674,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "JavaScript Universe"
+        ]
+      }
+    },
+    {
+      "name": "DSA Universe study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 612,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "DSA Universe"
+        ]
+      }
+    },
+    {
+      "name": "Proposal Capture study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 617,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "Proposal Capture"
+        ]
+      }
+    },
+    {
+      "name": "Advertisement Compliance study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 628,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "Advertisement Compliance"
+        ]
+      }
+    },
+    {
+      "name": "GPS Management study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 631,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "GPS Management"
+        ]
+      }
+    },
+    {
+      "name": "Herbs Magic study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 633,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "Herbs Magic"
+        ]
+      }
+    },
+    {
+      "name": "Mane Mess study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 630,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "Mane Mess"
+        ]
+      }
+    },
+    {
+      "name": "GCON Nanded study at 390px: complete content, real links and evidence",
+      "passed": true,
+      "durationMs": 646,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "headings": [
+          "GCON Nanded"
+        ]
+      }
+    },
+    {
+      "name": "Unknown project gives a useful path back to Work",
+      "passed": true,
+      "durationMs": 216
+    },
+    {
+      "name": "Work filtering and list/grid layouts retain all nine studies",
+      "passed": true,
+      "durationMs": 688
+    },
+    {
+      "name": "Contact validates required fields and email, then composes an encoded draft",
+      "passed": true,
+      "durationMs": 434
+    },
+    {
+      "name": "Clipboard denial explains recovery and leaves direct contact available",
+      "passed": true,
+      "durationMs": 194
+    },
+    {
+      "name": "Résumé endpoint serves a nonempty real PDF",
+      "passed": true,
+      "durationMs": 21,
+      "detail": {
+        "status": 200,
+        "bytes": 316943
+      }
+    },
+    {
+      "name": "WebGL context loss retains a real capture and functioning project controls",
+      "passed": true,
+      "durationMs": 2451
+    },
+    {
+      "name": "WebGL unavailable at initialization gives a useful static fallback",
+      "passed": true,
+      "durationMs": 3021
+    },
+    {
+      "name": "Reduced motion avoids Canvas and retains all three project selections",
+      "passed": true,
+      "durationMs": 2270
+    },
+    {
+      "name": "Native CDP touch scroll crosses Canvas and project tap remains accurate",
+      "passed": true,
+      "durationMs": 4948,
+      "detail": {
+        "scrollDelta": 255,
+        "nativeProjectTaps": 3
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Home at 1440px",
+      "passed": true,
+      "durationMs": 2171,
+      "detail": {
+        "rulesPassed": 37
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Work at 1440px",
+      "passed": true,
+      "durationMs": 1529,
+      "detail": {
+        "rulesPassed": 40
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: About at 1440px",
+      "passed": true,
+      "durationMs": 1397,
+      "detail": {
+        "rulesPassed": 40
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Contact at 1440px",
+      "passed": true,
+      "durationMs": 889,
+      "detail": {
+        "rulesPassed": 41
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Enclavia study at 1440px",
+      "passed": true,
+      "durationMs": 951,
+      "detail": {
+        "rulesPassed": 38
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Private study at 1440px",
+      "passed": true,
+      "durationMs": 1033,
+      "detail": {
+        "rulesPassed": 38
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Source-backed study at 1440px",
+      "passed": true,
+      "durationMs": 958,
+      "detail": {
+        "rulesPassed": 38
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Home at 390px",
+      "passed": true,
+      "durationMs": 1995,
+      "detail": {
+        "rulesPassed": 37
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Work at 390px",
+      "passed": true,
+      "durationMs": 1534,
+      "detail": {
+        "rulesPassed": 40
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: About at 390px",
+      "passed": true,
+      "durationMs": 1405,
+      "detail": {
+        "rulesPassed": 40
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Contact at 390px",
+      "passed": true,
+      "durationMs": 813,
+      "detail": {
+        "rulesPassed": 41
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Enclavia study at 390px",
+      "passed": true,
+      "durationMs": 899,
+      "detail": {
+        "rulesPassed": 38
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Private study at 390px",
+      "passed": true,
+      "durationMs": 949,
+      "detail": {
+        "rulesPassed": 38
+      }
+    },
+    {
+      "name": "axe-core 4.10.3: Source-backed study at 390px",
+      "passed": true,
+      "durationMs": 1026,
+      "detail": {
+        "rulesPassed": 38
+      }
+    },
+    {
+      "name": "No uncaught application browser errors",
+      "passed": true,
+      "durationMs": 0
+    }
+  ],
+  "accessibility": [
+    {
+      "label": "Home 1440px",
+      "rulesPassed": 37,
+      "violations": []
+    },
+    {
+      "label": "Work 1440px",
+      "rulesPassed": 40,
+      "violations": []
+    },
+    {
+      "label": "About 1440px",
+      "rulesPassed": 40,
+      "violations": []
+    },
+    {
+      "label": "Contact 1440px",
+      "rulesPassed": 41,
+      "violations": []
+    },
+    {
+      "label": "Enclavia study 1440px",
+      "rulesPassed": 38,
+      "violations": []
+    },
+    {
+      "label": "Private study 1440px",
+      "rulesPassed": 38,
+      "violations": []
+    },
+    {
+      "label": "Source-backed study 1440px",
+      "rulesPassed": 38,
+      "violations": []
+    },
+    {
+      "label": "Home 390px",
+      "rulesPassed": 37,
+      "violations": []
+    },
+    {
+      "label": "Work 390px",
+      "rulesPassed": 40,
+      "violations": []
+    },
+    {
+      "label": "About 390px",
+      "rulesPassed": 40,
+      "violations": []
+    },
+    {
+      "label": "Contact 390px",
+      "rulesPassed": 41,
+      "violations": []
+    },
+    {
+      "label": "Enclavia study 390px",
+      "rulesPassed": 38,
+      "violations": []
+    },
+    {
+      "label": "Private study 390px",
+      "rulesPassed": 38,
+      "violations": []
+    },
+    {
+      "label": "Source-backed study 390px",
+      "rulesPassed": 38,
+      "violations": []
+    }
+  ],
+  "measurements": {
+    "galleryCanvasHashes": [
+      "dbbdc691fed3d84077dea495b07d5e3904a3fbbfc81266de6aafaf637fff9a0c",
+      "713d611dc3b0e7615a40a39ed59ba180033ce663729a7a429d2156be65ae7a40",
+      "84e2dc4c0386b3614345acc81ce1398ab3f9bcf7c952e0703fe3029023f6736e"
+    ],
+    "idleRafCallbacksOver700ms": 0,
+    "contactDraft": {
+      "scheme": "mailto:",
+      "recipient": "boddawargokul@gmail.com",
+      "encodedRoundtripPassed": true
+    }
+  },
+  "browserErrors": [],
+  "limitations": [
+    "Automated Chromium checks do not establish physical-device GPU performance or a comprehensive manual accessibility conformance assessment.",
+    "Actual email sending is intentionally not exercised; only the browser-requested mailto draft is inspected.",
+    "External project availability is not asserted by checking portfolio links."
+  ],
+  "verdict": "PASS"
+}
