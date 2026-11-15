@@ -25,7 +25,13 @@ export default function Layout() {
     const study = Object.values(projectStudies).find(
       (entry) => pathname === `/works/${entry.slug}`
     );
-    document.title = `${study?.title || (page === 'Home' ? 'Full Stack & AI Engineer' : page)} | ${personal.name}`;
+    if (study?.title) {
+      document.title = `${study.title} · ${personal.name}`;
+    } else if (page === 'Home') {
+      document.title = `${personal.name} · Full Stack & AI Systems Engineer`;
+    } else {
+      document.title = `${page} · ${personal.name}`;
+    }
     if (previousPath.current !== pathname) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       mainRef.current?.focus({ preventScroll: true });
