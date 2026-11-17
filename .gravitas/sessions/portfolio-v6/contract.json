@@ -1,0 +1,18 @@
+{
+  "mode": "implement",
+  "objective": "Build a complete distinctive immersive portfolio based on real engineering work, with a sculptural Proposal Capture trace, varied editorial layouts, working project journeys and audited responsive motion on a new local branch.",
+  "planning_policy": {"planning":"deep","context_depth":"dependency","verification_depth":"impact","delegation":"Bounded native art-direction review; Gemini 3.8 Flash High implementation through the bridge if authenticated; independent visual review","reason_codes":["full-website-redesign","real-3d-and-accessible-fallback","multi-route","requested-gemini-worker"]},
+  "allowed_write_scope": ["D:/FreeLance/Portfolio-Signal/", "D:/FreeLance/Portfolio-Signal-Gemini/", "D:/FreeLance/Portfolio/.agent-bridge/local/"],
+  "acceptance_criteria": [
+    "A new local branch preserves earlier UI versions and user work.",
+    "The design derives its visual identity and interactions from actual portfolio projects, with recruiter identity, work and resume access immediately clear.",
+    "A real smoothly beveled WebGL process sculpture responds materially to stage selection, with native controls and a static meaningful fallback.",
+    "All existing routes and nine project studies remain usable; contact does not falsely claim transmission.",
+    "No fake credentials, skill percentages, outcome metrics or live telemetry are introduced.",
+    "Native scrolling, phone recomposition, keyboard access, reduced motion and failed/unavailable WebGL work.",
+    "Scoped lint/build and real browser/interaction/accessibility verification pass after implementation, with actual captures inspected.",
+    "Use Gemini 3.8 Flash High for bounded implementation if the supported CLI/account is available; accurately report any worker limitation without substituting a model or claiming use."
+  ],
+  "verification": "ESLint, isolated Vite build, production Playwright/axe routes and interactions, geometry checks, decoded desktop/mobile capture review",
+  "non_goals": ["Public deployment", "Change the existing subscription funding route", "Expose private client data", "Rewrite resume source facts"]
+}
