@@ -6,6 +6,7 @@ import WorksPage from './pages/WorksPage';
 import ContactPage from './pages/ContactPage';
 import ProjectPage from './pages/ProjectPage';
 import './styles/globals.css';
+import './styles/signal.css';
 import { MotionConfig } from 'framer-motion';
 
 function App() {
