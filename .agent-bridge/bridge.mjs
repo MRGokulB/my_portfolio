@@ -14,6 +14,7 @@ const git = (cwd, ...args) => {
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const save = (file, value) => writeFile(file, JSON.stringify(value, null, 2) + '\n');
 const idPattern = /^[a-z][a-z0-9-]{1,47}$/;
+const workerModel = 'gemini-3.8-flash-high';
 const validPath = value => typeof value === 'string' && value.length > 0 && !path.isAbsolute(value) && !value.includes('\\') && !value.split('/').some(part => ['..', '.git'].includes(part));
 
 export function validateSpec(spec) {
@@ -54,6 +55,11 @@ export function createBridge(root, { invoke = invokeCli } = {}) {
   root = path.resolve(root);
   const local = path.join(root, '.agent-bridge', 'local');
   const lock = path.join(local, 'worker.lock');
+  const configFile = path.join(local, 'config.json');
+  const configuration = async () => {
+    try { return await json(configFile); }
+    catch (error) { if (error.code === 'ENOENT') return { cli: 'agy', enabled: false, model: workerModel, subscriptionConfirmed: false, overagesDisabledConfirmed: false, timeoutSeconds: 900 }; throw error; }
+  };
   const dir = id => { if (!idPattern.test(id)) throw new Error('Invalid task ID.'); return path.join(local, id); };
   const load = async id => {
     const folder = dir(id), state = await json(path.join(folder, 'state.json'));
@@ -91,6 +97,9 @@ export function createBridge(root, { invoke = invokeCli } = {}) {
     return { files, fingerprint: digest.digest('hex') };
   };
   async function claim(id, worker) {
+    const config = await configuration();
+    if (config.enabled !== true) throw new Error('Normal mode: bridge dispatch is off. Use mode bridge explicitly for delegated work.');
+    if (config.model !== workerModel) throw new Error('This bridge requires Gemini 3.8 Flash High. No fallback is allowed.');
     await mkdir(local, { recursive: true });
     const handle = await open(lock, 'wx').catch(error => { if (error.code === 'EEXIST') throw new Error('A worker is already claimed. Use status; do not steal its lock.'); throw error; });
     await handle.writeFile(JSON.stringify({ id, worker, pid: process.pid, startedAt: new Date().toISOString() }));
@@ -108,6 +117,7 @@ export function createBridge(root, { invoke = invokeCli } = {}) {
     const tool = path.join(root, '.agent-bridge', 'bridge.mjs').replaceAll('\\', '/');
     return [
       'You are the bounded Antigravity worker. Your workspace is exactly: ' + task.workspace,
+      'Required worker model: Gemini 3.8 Flash High (' + workerModel + '). Do not substitute another model. Bridge mode must be on; independent normal work has no task-ticket requirement.',
       'Read applicable AGENTS.md/GEMINI.md, .agent-bridge/PROTOCOL.md and the named files. Do not read the whole repo or transcript.',
       'The coordinator owns task/state/review files. Do not change them directly. Do not commit, merge, publish, install dependencies or spawn agents unless the task explicitly authorizes it.',
       'Implement only the scope below. Stop and report a blocker if a scope change or unavailable permission is needed. Never invent passing evidence.',
@@ -124,6 +134,21 @@ export function createBridge(root, { invoke = invokeCli } = {}) {
     await update(job, { status: 'ready_for_review', ...source });
   }
   return {
+    async mode(value) {
+      const config = await configuration();
+      if (value !== undefined) {
+        if (!['normal', 'bridge'].includes(value)) throw new Error('Use mode normal or mode bridge.');
+        if (value === 'normal') {
+          try { await readFile(lock); throw new Error('Finish, block or recover the active worker before switching bridge off.'); }
+          catch (error) { if (error.code !== 'ENOENT') throw error; }
+        }
+        config.enabled = value === 'bridge';
+        config.model = workerModel;
+        await mkdir(local, { recursive: true });
+        await save(configFile, config);
+      }
+      return { mode: config.enabled === true ? 'bridge' : 'normal', model: workerModel, modelPolicy: 'Required for bridge runs; ordinary IDE selection is separate.' };
+    },
     async prepare(spec) {
       validateSpec(spec);
       const workspace = await realpath(path.resolve(root, spec.workspace || '.'));
@@ -155,8 +180,10 @@ export function createBridge(root, { invoke = invokeCli } = {}) {
       try { await finish(job, report); } catch (error) { await update(job, { status: 'blocked', blocker: error.message }); throw error; } finally { await release(id); }
     },
     async run(id, configOverride) {
-      const config = configOverride || await json(path.join(local, 'config.json'));
-      if (config.subscriptionConfirmed !== true || config.overagesDisabledConfirmed !== true || !/^[a-z0-9][a-z0-9._-]{1,127}$/.test(config.model || '')) throw new Error('Confirm personal subscription sign-in, disabled overages and an exact model slug in local/config.json.');
+      const config = configOverride || await configuration();
+      if (config.enabled !== true) throw new Error('Normal mode: bridge dispatch is off. Use mode bridge explicitly.');
+      if (config.model !== workerModel) throw new Error('This bridge requires Gemini 3.8 Flash High: ' + workerModel + '. No fallback is allowed.');
+      if (config.subscriptionConfirmed !== true || config.overagesDisabledConfirmed !== true) throw new Error('Confirm personal subscription sign-in and disabled overages in local/config.json.');
       const timeoutSeconds = config.timeoutSeconds ?? 900;
       if (!Number.isInteger(timeoutSeconds) || timeoutSeconds < 10 || timeoutSeconds > 1800) throw new Error('Set a timeout from 10 to 1800 seconds.');
       const job = await claim(id, 'antigravity-cli');
@@ -226,7 +253,7 @@ export function createBridge(root, { invoke = invokeCli } = {}) {
       }
       let owner = null;
       try { owner = await json(lock); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-      return { tasks: rows, lock: owner };
+      return { mode: (await configuration()).enabled === true ? 'bridge' : 'normal', model: workerModel, tasks: rows, lock: owner };
     },
     async doctor() {
       const defaultExe = process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA || '', 'agy', 'bin', 'agy.exe') : 'agy';
@@ -236,7 +263,7 @@ export function createBridge(root, { invoke = invokeCli } = {}) {
         const result = spawnSync(cli, ['--version'], { encoding: 'utf8', windowsHide: true, timeout: 10000 });
         if (!result.error && result.status === 0) { detected = { executable: cli, version: result.stdout.trim() }; break; }
       }
-      return { node: process.version, repository: git(root, 'rev-parse', '--show-toplevel'), branch: git(root, 'branch', '--show-current'), antigravityCli: detected || 'not found', authAndQuota: 'Not checked. No model request or credential read was made.', next: detected ? 'Sign in personally, disable overages, list models and configure local/config.json.' : 'Manual IDE handoff works; install the official agy CLI for automatic dispatch.' };
+      return { node: process.version, repository: git(root, 'rev-parse', '--show-toplevel'), branch: git(root, 'branch', '--show-current'), mode: (await configuration()).enabled === true ? 'bridge' : 'normal', requiredWorkerModel: workerModel, antigravityCli: detected || 'not found', authAndQuota: 'Not checked. No model request or credential read was made.', next: detected ? 'Sign in personally, disable overages and confirm the required High model in agy models.' : 'Manual IDE handoff is available; install the official agy CLI for automatic dispatch.' };
     },
   };
 }
@@ -246,12 +273,13 @@ if (process.argv[1] && same(path.resolve(process.argv[1]), fileURLToPath(import.
   const [command, id, extra] = process.argv.slice(2);
   try {
     let result;
-    if (command === 'prepare') result = await bridge.prepare(await json(id));
+    if (command === 'mode') result = await bridge.mode(id);
+    else if (command === 'prepare') result = await bridge.prepare(await json(id));
     else if (command === 'prompt') result = await bridge.prompt(id);
     else if (['claim', 'run', 'verify'].includes(command)) result = await bridge[command](id);
     else if (['submit', 'accept', 'block', 'recover'].includes(command)) result = await bridge[command](id, extra);
     else if (['status', 'doctor'].includes(command)) result = await bridge[command]();
-    else throw new Error('Commands: doctor | prepare <spec.json> | status | prompt <id> | claim <id> | submit <id> <report.md> | block <id> <reason> | recover <id> <worker-stopped: reason> | run <id> | verify <id> | accept <id> <review.md>');
+    else throw new Error('Commands: mode [normal|bridge] | doctor | prepare <spec.json> | status | prompt <id> | claim <id> | submit <id> <report.md> | block <id> <reason> | recover <id> <worker-stopped: reason> | run <id> | verify <id> | accept <id> <review.md>');
     console.log(typeof result === 'string' ? result : JSON.stringify(result ?? { status: 'ok' }, null, 2));
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
