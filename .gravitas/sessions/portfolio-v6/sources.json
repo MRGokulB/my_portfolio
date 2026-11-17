@@ -1,0 +1,38 @@
+{
+  "review_date": "2026-11-18",
+  "design_system": "Shrut UI/UX, Immersive, with the user's porcelain/graphite/cobalt choice; Pro Max accessibility/performance and Hallmark custom review supplement it.",
+  "local_skills": [
+    "D:/FreeLance/.agents/skills/gravitas/SKILL.md",
+    "D:/FreeLance/.agents/skills/shrut-uiux/SKILL.md",
+    "D:/FreeLance/.agents/skills/hallmark/SKILL.md",
+    "C:/Users/Lenovo/.gemini/config/skills/ui-ux-pro-max/SKILL.md"
+  ],
+  "visual_references": [
+    {"url":"https://www.awwwards.com/sites/dennis-snellenberg","observed":"SOTD, April 4, 2022","application":"Editorial scale and a direct contact ending. Local reference image inspected; no artwork copied."},
+    {"url":"https://www.awwwards.com/sites/lusion","observed":"SOTD, May 20, 2019","application":"One crafted spatial focal point and material quality. Local reference image inspected."},
+    {"url":"https://www.awwwards.com/sites/bruno-simon-portfolio","observed":"SOTD, November 11, 2019","application":"Subject-specific memorable interaction. Game-based navigation rejected because the recruiter journey needs ordinary links."},
+    {"url":"https://threeui.com/landing-pages/otherspace-landing-page","application":"A single spatial focal point rather than distributing 3D everywhere. Public preview loading was limited; no paid source used."},
+    {"url":"https://reactbits.dev/components/flowing-menu","application":"Responsive project-row emphasis, implemented originally with native buttons and Motion."},
+    {"url":"https://reactbits.dev/text-animations/scroll-reveal","application":"Restrained movement without hiding essential text."},
+    {"url":"https://reactbits.dev/components/circular-gallery","application":"Considered and rejected because it repeated the previous gallery concept."},
+    {"url":"https://annnimate.com/animations/process-list","application":"Process disclosure principles only; paid source was not accessed. Literal annimate.com was inaccessible, so the likely intended Annnimate was used."}
+  ],
+  "licensing": {
+    "react_bits":"https://raw.githubusercontent.com/DavidHDev/react-bits/main/LICENSE.md",
+    "note":"React Bits uses MIT plus Commons Clause. No React Bits component source, paid template or reference-site artwork is included in the website. All UI and geometry are original project implementations."
+  },
+  "technical_sources": [
+    {"url":"https://motion.dev/docs/react-use-scroll","application":"Native-scroll Motion values and bounded parallax"},
+    {"url":"https://motion.dev/docs/react-accessibility","application":"Reduced-motion behavior and content-independent controls"},
+    {"url":"https://r3f.docs.pmnd.rs/advanced/scaling-performance","application":"Demand rendering, invalidation and capped DPR"},
+    {"url":"https://r3f.docs.pmnd.rs/advanced/pitfalls","application":"Delta-based ref updates without per-frame React state"}
+  ],
+  "website_assets": [
+    {"path":"public/profile.jpg","source":"Previously supplied owner portrait"},
+    {"path":"public/assets/js-universe-module-v6.png","source":"https://variables-pi.vercel.app/","captured":"2026-11-18","note":"Actual public module reached from the JS Universe hub. Tour dismissed and conceptual stack/heap section captured. Simulation labels and timings are not independent telemetry evidence."},
+    {"path":"public/assets/enclavia-showcase.jpg","source":"Previously captured public Enclavia website, retained"},
+    {"path":"public/assets/proposal-compliance-engine.jpg","source":"Supplied system overview, labelled as an overview rather than an application screenshot"},
+    {"path":"Other project captures","source":"Preserved V5 assets; provenance in ../portfolio-v5/sources.json and earlier audit records"}
+  ],
+  "limits":"Reference principles informed an original subject-specific design; no claim of winning or nomination applies to this portfolio. No new dependency, model provider or paid visual asset was needed."
+}

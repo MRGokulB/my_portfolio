@@ -1,19 +1,5 @@
-import Hero from '../components/sections/Hero';
-import Introduction from '../components/sections/Introduction';
-import Projects from '../components/sections/Projects';
-import AboutPreview from '../components/sections/AboutPreview';
-import Experience from '../components/sections/Experience';
-import ContactBanner from '../components/ContactBanner';
+import SignalHome from '../components/signal/SignalHome';
 
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <Projects />
-      <Introduction />
-      <Experience />
-      <AboutPreview />
-      <ContactBanner />
-    </>
-  );
+  return <SignalHome />;
 }

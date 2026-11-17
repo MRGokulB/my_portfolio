@@ -1,0 +1,216 @@
+.signal-about-page .about-cover {
+  padding-top: clamp(48px, 6vw, 96px);
+  padding-bottom: 112px;
+}
+.about-intro-label {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin-bottom: 32px;
+}
+.about-cover h1 {
+  font-size: clamp(54px, 8vw, 116px);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  max-width: 13ch;
+  margin-bottom: 72px;
+}
+.about-cover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 7vw, 112px);
+  align-items: center;
+}
+.about-portrait {
+  margin: 0;
+  position: relative;
+  max-width: 540px;
+}
+.about-portrait img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 2px;
+}
+.about-portrait figcaption {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 20px;
+  color: var(--color-muted);
+}
+.about-letter h2 {
+  font-size: clamp(30px, 3.3vw, 46px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-bottom: 28px;
+}
+.about-letter > p {
+  font-size: 18px;
+  line-height: 1.75;
+  max-width: 43ch;
+  margin-bottom: 22px;
+  color: var(--color-ink-2);
+}
+.about-letter .button {
+  margin-top: 12px;
+}
+.about-working-note {
+  display: grid;
+  gap: 3px;
+  padding-top: 32px;
+  margin-top: 32px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.about-practice {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding-block: 100px;
+}
+.about-practice-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+.about-practice-title h2 {
+  font-size: clamp(34px, 4.5vw, 64px);
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  max-width: 18ch;
+}
+.about-practice-title > p {
+  max-width: 24ch;
+  color: var(--signal-about-aside);
+  font-size: 16px;
+}
+.about-practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 7vw, 112px);
+}
+.practice-selectors {
+  display: grid;
+  align-content: start;
+}
+.practice-selectors button {
+  min-height: 90px;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--signal-reading-rule-dark);
+  background: transparent;
+  color: var(--signal-about-inactive);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  font-size: clamp(24px, 2.7vw, 38px);
+  letter-spacing: -0.03em;
+  text-align: left;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+.practice-selectors button[aria-pressed='true'] {
+  color: var(--signal-surface);
+  transform: translateX(10px);
+}
+.practice-selectors button[aria-pressed='true'] svg {
+  color: var(--signal-about-active-icon);
+}
+.practice-selectors :focus-visible,
+.practice-detail :focus-visible {
+  outline-color: var(--signal-focus-on-graphite);
+}
+.practice-detail {
+  padding-top: 18px;
+  min-height: 340px;
+}
+.practice-detail h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  max-width: 24ch;
+}
+.practice-detail p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--signal-about-prose);
+  margin-top: 24px;
+  max-width: 45ch;
+}
+.practice-detail ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--signal-about-prose);
+  margin-block: 24px;
+}
+.practice-detail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@media (max-width: 760px) {
+  .signal-about-page .about-cover {
+    padding-block: 40px 64px;
+  }
+  .about-cover h1 {
+    margin-bottom: 40px;
+  }
+  .about-cover-grid,
+  .about-practice-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-portrait {
+    max-width: none;
+  }
+  .about-portrait img {
+    max-height: 600px;
+  }
+  .about-letter > p {
+    font-size: 16px;
+  }
+  .about-letter h2 {
+    font-size: 34px;
+  }
+  .about-practice {
+    padding-block: 64px;
+  }
+  .about-practice-title {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .about-practice-title > p {
+    margin-top: 24px;
+  }
+  .practice-selectors button {
+    min-height: 76px;
+  }
+  .practice-detail {
+    min-height: 0;
+  }
+  .practice-detail p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-selectors button {
+    transition: none;
+  }
+  .practice-selectors button[aria-pressed='true'] {
+    transform: none;
+  }
+}

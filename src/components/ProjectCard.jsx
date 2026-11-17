@@ -14,7 +14,9 @@ export default function ProjectCard({ project, featured = false }) {
       <Link
         to={`/works/${study.slug}`}
         className={`project-art-frame${study.image ? '' : ' project-art-notes'}`}
-        aria-label={`Read the ${study.title} project study`}
+        aria-label={
+          study.image ? `Read the ${study.title} project study` : undefined
+        }
       >
         {study.image ? (
           <img
@@ -34,6 +36,9 @@ export default function ProjectCard({ project, featured = false }) {
               ))}
             </ul>
             <span>Private project notes</span>
+            <span className="sr-only">
+              Read the {study.title} project study
+            </span>
           </div>
         )}
         <span className="project-art-action" aria-hidden="true">
@@ -54,7 +59,10 @@ export default function ProjectCard({ project, featured = false }) {
           ))}
         </ul>
         <div className="project-links">
-          <Link className="text-link project-study-link" to={`/works/${study.slug}`}>
+          <Link
+            className="text-link project-study-link"
+            to={`/works/${study.slug}`}
+          >
             Read project study
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
@@ -65,7 +73,7 @@ export default function ProjectCard({ project, featured = false }) {
                 href={study.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`View ${study.title} live`}
+                aria-label={`Live site: ${study.title}`}
               >
                 Live site <ArrowUpRight size={15} aria-hidden="true" />
               </a>
@@ -85,7 +93,9 @@ export default function ProjectCard({ project, featured = false }) {
           </div>
         </div>
         {!study.liveUrl && (
-          <p className="project-private-note">Private project. Read the engineering notes.</p>
+          <p className="project-private-note">
+            Private project. Read the engineering notes.
+          </p>
         )}
       </div>
     </article>

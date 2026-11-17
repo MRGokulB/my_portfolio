@@ -34,50 +34,53 @@ const studies = {
     slug: 'javascript-universe',
     title: 'JavaScript Universe',
     intro:
-      'An engine-level, hardware-conscious interactive learning platform modeling V8 runtime internals, execution context stacks, heap memory allocations, and closures with cinematic scroll storytelling.',
-    role: 'Interactive web development & V8 systems',
+      'An interactive learning platform for JavaScript execution contexts, memory and lexical closures.',
+    role: 'Interactive web development',
     problem:
-      'Execution contexts, heap memory, and closures are difficult to understand from definitions alone. This learning platform makes V8 runtime mechanics visible through interactive visual instruments and real-time execution telemetry.',
+      'Execution contexts, memory and closures are difficult to understand from definitions alone. This learning platform uses conceptual simulations to connect explanations with visual states.',
     contribution: [
       'Architected Next.js 16 and TypeScript micro-frontends centered on JavaScript runtime internals and memory stages.',
       'Engineered interactive instruments for execution context stacks, heap allocations, the Temporal Dead Zone, and garbage collection simulation.',
-      'Integrated GSAP ScrollTrigger and Framer Motion to drive kinetic educational visualizations with 60 FPS performance.',
+      'Integrated GSAP ScrollTrigger and Framer Motion for scroll storytelling and educational visualizations.',
     ],
     decisions: [
-      'Pair runtime explanations with live execution states and memory observatory stages so users connect syntax to V8 internals.',
-      'Adopt an Awwwards-caliber editorial storytelling layout over standard dashboard cards.',
+      'Pair runtime explanations with simulated execution and memory states so users can connect syntax to the concepts.',
+      'Organize the learning experience around editorial storytelling and interactive instruments.',
       'Decouple deep-dive topics (Variables, Scope, Event Loop) into dedicated micro-frontends with unified brand identity.',
     ],
-    image: asset('js-universe-v3.png'),
-    imageAlt: 'JavaScript Universe public learning interface capture',
+    image: asset('js-universe-module-v6.png'),
+    imageAlt:
+      'JavaScript Universe variables module showing a conceptual stack and heap simulation',
     evidenceLabel: 'Live experience and source',
-    captureNote: publicCaptureNote,
-    delivery: 'An interactive learning environment for execution contexts, memory, TDZ, and closures.',
+    captureNote:
+      'Public Variables module capture, 18 November 2026. Memory addresses, timing and engine labels belong to the conceptual simulation; they are not measured telemetry.',
+    delivery:
+      'An interactive learning environment for execution contexts, memory, TDZ, and closures.',
   },
   10: {
     slug: 'dsa-universe',
     title: 'DSA Universe',
     intro:
-      'A decoupled micro-frontend monorepo presenting algorithmic mechanics through reactive animations, silicon-level contiguous memory allocation, pointer arithmetic, and cycle detection.',
+      'An algorithm learning platform with step-by-step visual models of data structures, references and cycle detection.',
     role: 'Interactive web development & algorithmic engineering',
     problem:
-      'An algorithm’s final output does not explain its internal mechanics. DSA Universe connects data structure operations to physical contiguous memory, pointer chains, and step-by-step state transitions.',
+      'An algorithm’s final output does not explain its internal mechanics. DSA Universe connects data structure operations to conceptual memory layouts, pointer chains and step-by-step state transitions.',
     contribution: [
       'Built a Next.js 16 and TypeScript algorithm learning platform spanning 7 interactive micro-frontends in a monorepo.',
       'Developed reactive visualizers for contiguous memory allocation, pointer arithmetic, binary tree traversals, and Floyd cycle detection.',
-      'Engineered hardware-level memory block inspectors and kinetic execution step controllers with GSAP.',
+      'Built visual memory models and execution step controllers with GSAP.',
     ],
     decisions: [
-      'Visualize physical memory layout and pointer references rather than reducing algorithms to abstract arrays.',
+      'Visualize conceptual memory layouts and pointer references alongside algorithm operations.',
       'Structure each algorithm category as an independent micro-frontend for modular scalability.',
-      'Maintain hardware-level accuracy in visual state representations.',
+      'Keep visual state changes connected to the operation being explained.',
     ],
     image: asset('dsa-universe-v3.png'),
     imageAlt: 'DSA Universe public algorithm learning interface capture',
     evidenceLabel: 'Live experience and source',
     captureNote: publicCaptureNote,
     delivery:
-      'A visual learning platform connecting algorithms with their underlying silicon memory behavior.',
+      'A visual learning platform connecting algorithms with conceptual memory models and execution steps.',
   },
   11: {
     slug: 'proposal-capture',
@@ -107,7 +110,8 @@ const studies = {
   2: {
     slug: 'advertisement-compliance',
     title: 'Advertisement Compliance',
-    intro: 'Shared task management, with clear permissions and real-time coordination.',
+    intro:
+      'Shared task management, with clear permissions and real-time coordination.',
     role: 'Full-stack developer',
     problem:
       'A compliance workspace needs to support people with different responsibilities while keeping tasks, files, and collaboration in sync. Access control and shared state are central to that workflow.',
@@ -127,12 +131,14 @@ const studies = {
     evidenceLabel: 'Private project notes',
     captureNote:
       'Text-based project notes. No application screenshot or client data is shown for this private project.',
-    delivery: 'A collaboration and compliance platform with permission-aware workflows.',
+    delivery:
+      'A collaboration and compliance platform with permission-aware workflows.',
   },
   3: {
     slug: 'gps-management',
     title: 'GPS Management',
-    intro: 'AI-assisted document processing for tender and candidate workflows.',
+    intro:
+      'AI-assisted document processing for tender and candidate workflows.',
     role: 'Full-stack development',
     problem:
       'Tender and candidate workflows require useful information to be found inside documents. This project combines a web interface with extraction and matching capabilities.',
@@ -147,7 +153,11 @@ const studies = {
     ],
     image: null,
     coverTitle: 'Documents in.\nUseful context out.',
-    coverTerms: ['Document processing', 'Keyword extraction', 'Candidate matching'],
+    coverTerms: [
+      'Document processing',
+      'Keyword extraction',
+      'Candidate matching',
+    ],
     evidenceLabel: 'Private project notes',
     captureNote:
       'Text-based project notes. The project’s supplied title is retained; it describes a document and candidate workflow, not a location-tracking demonstration.',
@@ -179,7 +189,8 @@ const studies = {
   7: {
     slug: 'mane-mess',
     title: 'Mane Mess',
-    intro: 'A local tiffin service, connected from subscription to daily tracking.',
+    intro:
+      'A local tiffin service, connected from subscription to daily tracking.',
     role: 'Full-stack developer',
     problem:
       'A tiffin service needs customer access, subscription management, and day-to-day operational tools. Mane Mess brings those parts into one customer and administrative experience.',
@@ -197,12 +208,14 @@ const studies = {
     imageAlt: 'Mane Mess public tiffin-service website capture',
     evidenceLabel: 'Public service website',
     captureNote: publicCaptureNote,
-    delivery: 'A connected service with customer access, administrative tools, and daily tracking.',
+    delivery:
+      'A connected service with customer access, administrative tools, and daily tracking.',
   },
   8: {
     slug: 'gcon-nanded',
     title: 'GCON Nanded',
-    intro: 'An official college website built for information that people need to find.',
+    intro:
+      'An official college website built for information that people need to find.',
     role: 'Full-stack developer',
     problem:
       'Government College of Nursing, Nanded needed an official web presence for college information, administrative notices, and student updates, accessible across screen sizes.',
@@ -238,11 +251,12 @@ export const projectStudies = Object.fromEntries(
       technologies: project.tags,
       liveUrl: project.liveUrl || null,
       sourceUrl:
-        project.githubUrl && project.githubUrl !== portfolioData.personal.social.github
+        project.githubUrl &&
+        project.githubUrl !== portfolioData.personal.social.github
           ? project.githubUrl
           : null,
     },
-  ])
+  ]),
 );
 
 export const getProjectStudy = (id) => projectStudies[id];
