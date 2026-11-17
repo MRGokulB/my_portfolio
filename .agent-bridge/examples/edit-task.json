@@ -1,0 +1,11 @@
+{
+  "id": "p002",
+  "title": "Replace this with one concrete portfolio improvement",
+  "workspace": "../Portfolio-Gemini",
+  "mode": "edit",
+  "readPaths": ["README.md", "src/styles/tokens.css"],
+  "allowedPaths": ["src/styles/REPLACE-WITH-EXACT-FILE.css"],
+  "objective": "REPLACE: describe a concrete before/after behavior, relevant design constraints and a bounded implementation. Use the coordinator-approved screenshot or specification; do not choose a new overall direction.",
+  "acceptance": ["REPLACE: observable result at desktop and phone widths", "No changes outside the named files", "Preserve reduced motion, native navigation and source facts"],
+  "checks": [["node_modules/eslint/bin/eslint.js", "src/"], ["node_modules/vite/bin/vite.js", "build", "--outDir", ".gravitas/sessions/agent-bridge/build"]]
+}

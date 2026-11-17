@@ -1,0 +1,11 @@
+{
+  "id": "p001",
+  "title": "Map portfolio files for a future bounded UI task",
+  "workspace": ".",
+  "mode": "inspect",
+  "readPaths": ["README.md", "package.json", "src/data/portfolio.js", "src/styles/tokens.css"],
+  "allowedPaths": [],
+  "objective": "Inspect the listed files and report the current framework, routes, content source and design tokens. Suggest three small independent UI tasks, each with exact target paths and observable acceptance criteria. Do not implement, rewrite copy, change files or infer that the current branch is the latest portfolio design.",
+  "acceptance": ["No source changes", "Report file-backed facts and three bounded task suggestions", "Identify any missing context rather than inventing project details"],
+  "checks": [["--check", "src/data/portfolio.js"]]
+}

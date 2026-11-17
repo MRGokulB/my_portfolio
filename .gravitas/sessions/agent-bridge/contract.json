@@ -1,0 +1,15 @@
+{
+  "mode": "implement",
+  "objective": "Provide a project-local, subscription-aware Codex/Antigravity task handoff with an optional official CLI adapter, exact scopes and independently verified results.",
+  "planning_policy": {"planning":"compact","context_depth":"dependency","verification_depth":"impact","delegation":"One bounded official-documentation researcher","reason_codes":["two-agent-coordination","quota-efficiency","concurrent-writes","external-cli-unavailable"]},
+  "allowed_write_scope": [".agent-bridge/", "AGENTS.md", "GEMINI.md", ".gitignore", ".gravitas/sessions/agent-bridge/"],
+  "acceptance_criteria": [
+    "Document a manual IDE workflow and supported headless CLI route without claiming that Markdown automatically wakes either application.",
+    "Use a pinned account-available model and personal Google sign-in with overages disabled; do not substitute API billing or private IDE endpoints.",
+    "Isolate editing tasks in a separate Git worktree, preserve changes, serialize workers and detect out-of-scope changes.",
+    "Store bounded task context and separate worker reports; require deterministic verification before coordinator acceptance.",
+    "Run meaningful local tests covering state, locking, scope and CLI failure cases, explicitly distinguish them from unperformed live model verification."
+  ],
+  "non_goals": ["Redesign the portfolio", "Change subscriptions or global authentication", "Publish or push code", "Bypass quota or permission controls"],
+  "verification": "Node built-in test runner, syntax checks, offline doctor, working-tree scope review"
+}
