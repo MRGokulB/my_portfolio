@@ -1,12 +1,11 @@
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import Layout from './components/Layout';
-import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import WorksPage from './pages/WorksPage';
-import ContactPage from './pages/ContactPage';
-import ProjectPage from './pages/ProjectPage';
-import './styles/globals.css';
-import './styles/signal.css';
+import Layout from './components/archive/ArchiveLayout';
+import HomePage from './components/archive/ArchiveHome';
+import AboutPage from './pages/archive/ArchiveAbout';
+import WorksPage from './pages/archive/ArchiveWork';
+import ContactPage from './pages/archive/ArchiveContact';
+import ProjectPage from './pages/archive/ArchiveStudy';
+import './styles/archive-pages.css';
 import { MotionConfig } from 'framer-motion';
 
 function App() {

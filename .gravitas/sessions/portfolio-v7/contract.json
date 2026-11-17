@@ -1,0 +1,18 @@
+{
+  "mode":"implement",
+  "objective":"Build a new full creative layered scroll-story portfolio, Open Archive, with actual project surfaces that reveal engineering contributions and a bespoke original monogram art direction.",
+  "planning_policy":{"planning":"deep","context_depth":"dependency","verification_depth":"impact","delegation":"Gemini 3.8 Flash High on five supporting page files; separate design review; coordinator owns concept, shared infrastructure, home and 3D","reason_codes":["user-rejected-prior-composition","new-scroll-narrative","full-site-redesign","layered-art-and-real-project-evidence"]},
+  "allowed_write_scope":["D:/FreeLance/Portfolio-Archive/","D:/FreeLance/Portfolio-Archive-Gemini/","D:/FreeLance/Portfolio/.agent-bridge/local/"],
+  "acceptance_criteria":[
+    "New branch preserves V6 and other worktrees; no business-site changes or public deployment.",
+    "An original layered scroll introduction reveals an actual project and the portfolio identity, with native skip/navigation and responsive reduced-motion alternatives.",
+    "The Experience/Engineering work lens recomposes actual project surfaces, persists across work routes and retains role/contribution essentials.",
+    "Home, Work, About, Contact and nine studies form one designed whole with actual data, screenshots and source/live links.",
+    "Real lightweight WebGL depth enhances the featured artifact without blocking keyboard, touch, static view or no-WebGL use.",
+    "Route and project transitions, native scrolling and layered foreground/background choreography work on desktop and phone without obscuring essential actions.",
+    "Final lint/build, meaningful browser/axe/interactions and fresh rendered review supply observed evidence; no award or performance guarantees are invented.",
+    "Use only Gemini 3.8 Flash High for the requested external worker, with honest independent verification."
+  ],
+  "non_goals":["Guaranteed nomination/award","Public deployment","Rewrite resume facts","Paid animation/template source","Change global model or permission settings"],
+  "verification":"Isolated production build; primary pages at320/390/768/1280/1440; nine project studies; lens/scroll/route/menu/form/WebGL/reduced-motion checks; axe and decoded rendered captures."
+}
