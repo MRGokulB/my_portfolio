@@ -1,6 +1,7 @@
 {
   "cli": "agy",
-  "model": "",
+  "enabled": false,
+  "model": "gemini-3.8-flash-high",
   "subscriptionConfirmed": false,
   "overagesDisabledConfirmed": false,
   "timeoutSeconds": 900

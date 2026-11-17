@@ -12,7 +12,7 @@ const execute = (cwd, ...args) => {
   assert.equal(result.status, 0, result.stderr);
   return result.stdout.trim();
 };
-async function fixture(t, { worker = false, invoke } = {}) {
+async function fixture(t, { worker = false, invoke, enabled = true } = {}) {
   const container = await mkdtemp(path.join(tempRoot, 'portfolio-bridge-test-'));
   t.after(async () => {
     const resolved = path.resolve(container);
@@ -38,10 +38,12 @@ async function fixture(t, { worker = false, invoke } = {}) {
     workspace = path.join(container, 'worker');
     execute(root, 'worktree', 'add', '-b', 'worker/task', workspace);
   }
-  return { root: await realpath(root), workspace: await realpath(workspace), bridge: createBridge(root, { invoke }) };
+  const bridge = createBridge(root, { invoke });
+  if (enabled) await bridge.mode('bridge');
+  return { root: await realpath(root), workspace: await realpath(workspace), bridge };
 }
 const spec = (id, workspace = '.', mode = 'inspect') => ({ id, title: 'Bounded fixture', workspace, mode, readPaths: ['src/work.mjs'], allowedPaths: mode === 'edit' ? ['src/work.mjs'] : [], objective: 'Inspect the supplied fixture or make the scoped change.', acceptance: ['Report executable evidence'], checks: [['--check', 'src/work.mjs']] });
-const config = { cli: 'fake-agy', model: 'gemini-3.8-flash-medium', subscriptionConfirmed: true, overagesDisabledConfirmed: true, timeoutSeconds: 30 };
+const config = { cli: 'fake-agy', enabled: true, model: 'gemini-3.8-flash-high', subscriptionConfirmed: true, overagesDisabledConfirmed: true, timeoutSeconds: 30 };
 const success = response => ({ code: 0, stdout: JSON.stringify({ status: 'SUCCESS', response }), stderr: '' });
 
 test('task validation rejects traversal, empty scopes and unfilled templates', () => {
@@ -141,15 +143,38 @@ test('failed deterministic checks cannot produce an accepted task', async t => {
   await writeFile(review, 'A reviewer cannot override a failed required executable check.');
   await assert.rejects(bridge.accept('p011', review), /verification/);
 });
-test('unconfirmed billing or an empty model never invokes the worker', async t => {
+test('unconfirmed billing or a different model never invokes the worker', async t => {
   let calls = 0;
   const { bridge } = await fixture(t, { invoke: async () => { calls++; return success('No'); } });
   await bridge.prepare(spec('p012'));
   await assert.rejects(bridge.run('p012', { ...config, subscriptionConfirmed: false }), /Confirm/);
   await assert.rejects(bridge.run('p012', { ...config, overagesDisabledConfirmed: 'false' }), /Confirm/);
-  await assert.rejects(bridge.run('p012', { ...config, model: '' }), /Confirm/);
+  await assert.rejects(bridge.run('p012', { ...config, model: '' }), /requires Gemini 3.8 Flash High/);
+  await assert.rejects(bridge.run('p012', { ...config, model: 'gemini-3.8-flash-medium' }), /No fallback/);
   assert.equal(calls, 0);
   assert.equal((await bridge.status()).tasks[0].attempts, 0);
+});
+test('normal mode is the default and switching off preserves config without dispatching', async t => {
+  let calls = 0;
+  const { root, bridge } = await fixture(t, { enabled: false, invoke: async () => { calls++; return success('No'); } });
+  assert.equal((await bridge.mode()).mode, 'normal');
+  await bridge.prepare(spec('p016'));
+  await assert.rejects(bridge.claim('p016'), /dispatch is off/);
+  await assert.rejects(bridge.run('p016', { ...config, enabled: false }), /dispatch is off/);
+  await bridge.mode('bridge');
+  const localConfig = path.join(root, '.agent-bridge/local/config.json');
+  const existing = JSON.parse(await readFile(localConfig, 'utf8'));
+  await writeFile(localConfig, JSON.stringify({ ...existing, cli: 'kept-executable', subscriptionConfirmed: true }));
+  await bridge.claim('p016');
+  await assert.rejects(bridge.mode('normal'), /active worker/);
+  await bridge.block('p016', 'Fixture worker finished');
+  await bridge.mode('normal');
+  const after = JSON.parse(await readFile(localConfig, 'utf8'));
+  assert.equal(after.enabled, false);
+  assert.equal(after.cli, 'kept-executable');
+  assert.equal(after.subscriptionConfirmed, true);
+  assert.equal(after.model, 'gemini-3.8-flash-high');
+  assert.equal(calls, 0);
 });
 
 test('a branch switch at the same commit is rejected', async t => {

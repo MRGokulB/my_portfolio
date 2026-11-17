@@ -6,6 +6,7 @@
   "acceptance_criteria": [
     "Document a manual IDE workflow and supported headless CLI route without claiming that Markdown automatically wakes either application.",
     "Use a pinned account-available model and personal Google sign-in with overages disabled; do not substitute API billing or private IDE endpoints.",
+    "Always require gemini-3.8-flash-high for bridge work, with no fallback; normal independent use is the default and explicit mode switching does not alter global client settings.",
     "Isolate editing tasks in a separate Git worktree, preserve changes, serialize workers and detect out-of-scope changes.",
     "Store bounded task context and separate worker reports; require deterministic verification before coordinator acceptance.",
     "Run meaningful local tests covering state, locking, scope and CLI failure cases, explicitly distinguish them from unperformed live model verification."

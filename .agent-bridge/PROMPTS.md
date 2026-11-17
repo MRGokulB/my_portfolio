@@ -6,12 +6,14 @@ These instructions do not change a model subscription, permissions, account quot
 
 ```text
 Use D:/FreeLance/Portfolio/.agent-bridge as our Codex/Antigravity handoff.
-Read AGENTS.md, .agent-bridge/PROJECT.md and PROTOCOL.md once. Inspect the current
+For this request, explicitly use bridge mode (normal independent work stays available).
+Run node .agent-bridge/bridge.mjs mode bridge. Read AGENTS.md, PROJECT.md and
+PROTOCOL.md under .agent-bridge once. Inspect the current
 branch and relevant source before choosing the actual portfolio version.
 
 You are the coordinator and reviewer. Reserve your work for requirements,
 design/architecture decisions, difficult debugging and focused final review.
-Delegate bounded implementation batches to the configured Gemini Flash worker
+Delegate bounded implementation batches to Gemini 3.8 Flash High only
 when dispatch plus review costs less than doing the task directly. Tiny edits
 can remain direct. Do not use additional expensive native subagents for ordinary
 worker tasks or duplicate implementation that has already been delegated.
@@ -23,7 +25,7 @@ Use a clean separate Git worktree for edits. One worker runs at a time.
 If the official agy CLI is configured, invoke bridge.mjs run <id> through your
 terminal, await the process and continue with verification. If it is unavailable,
 give me the generated prompt for Antigravity and end with the pending task ID.
-Do not pretend an idle IDE has been notified. I can return with 'Review p001'.
+Do not pretend an idle IDE has been notified. I can return with 'Review p001-high'.
 
 Review the short worker report and actual diff. Run bridge.mjs verify <id>, inspect
 the relevant browser states for visual changes, and record a factual coordinator
@@ -42,15 +44,15 @@ The coordinator folder is D:/FreeLance/Portfolio.
 Read its .agent-bridge/PROTOCOL.md and PROJECT.md, plus the AGENTS.md/GEMINI.md
 instructions that apply to the assigned worktree.
 
-Use the Gemini Flash model selected in my account. Confirm the exact model label
-in the picker; do not assume '2.8' or another guessed name is valid. Use my personal
+Use Gemini 3.8 Flash High only (gemini-3.8-flash-high). Confirm the exact model label
+in the picker; if unavailable, report a blocker instead of substituting. Use my personal
 Google subscription, keep AI Credit Overages set to Never, and do not configure
 API-key/Cloud billing or silently change models. Tell me if those settings need
 my account interaction; do not claim they were changed without checking.
 
-Your assigned task is p001. Read:
-D:/FreeLance/Portfolio/.agent-bridge/local/p001/task.json
-D:/FreeLance/Portfolio/.agent-bridge/local/p001/prompt.md
+Your assigned task is p001-high. Read:
+D:/FreeLance/Portfolio/.agent-bridge/local/p001-high/task.json
+D:/FreeLance/Portfolio/.agent-bridge/local/p001-high/prompt.md
 
 Open and operate only in the exact workspace named there. For an editing task,
 this will be a separate Git worktree, not the coordinator checkout. Run the
@@ -72,7 +74,7 @@ the generated absolute helper command, and stop. Codex will review and accept it
 Do not keep polling or rereading the entire repository while waiting.
 ```
 
-For subsequent tasks replace p001 with the assigned ID, or simply paste the generated `prompt.md`; it carries the exact workspace, scope and helper commands. Never run the IDE worker and the CLI worker for the same task simultaneously.
+For subsequent tasks replace p001-high with the assigned ID, or simply paste the generated `prompt.md`; it carries the exact workspace, scope and helper commands. Never run the IDE worker and the CLI worker for the same task simultaneously.
 
 ## One-time automatic-route setup prompt for Antigravity
 
@@ -87,8 +89,8 @@ personal Google Account sign-in through the supported interactive flow, letting
 me handle any account interaction. Keep credit overages disabled (Never;
 useG1Credits false). Do not use a Gemini API key, ADC or pay-as-you-go funding.
 
-Run agy models and help me select the exact available Flash slug. Copy the bridge
-config example into local/config.json with that slug and the actual agy.exe path.
+Run agy models and confirm gemini-3.8-flash-high is available. Do not substitute.
+Copy the bridge config example into local/config.json with that model and the actual agy.exe path.
 Set its confirmation booleans only after verifying the corresponding settings.
 Configure narrowly scoped worker permissions using the current /permissions UI;
 do not globally disable permission checks. Explain any unavailable Windows mode.

@@ -2,7 +2,9 @@
 
 ## Ownership and routing
 
-The user owns goals. Codex coordinates: clarify the desired result, inspect necessary source, choose the design/architecture, write bounded task specs, investigate difficult failures, review changes and integrate accepted work. Antigravity implements the selected task using the pinned account-available Gemini Flash model. The runner executes checks and manages files without model inference.
+Normal independent use is the default. This protocol only applies to explicitly assigned bridge work with `mode bridge` enabled. Turning the bridge on does not force every future normal conversation through a mailbox. `mode normal` disables new claims/dispatch; finish or block an active worker before switching off. Neither switch changes global Codex/Antigravity settings, subscriptions or ordinary IDE conversations.
+
+The user owns goals. In bridge mode Codex coordinates: clarify the desired result, inspect necessary source, choose the design/architecture, write bounded task specs, investigate difficult failures, review changes and integrate accepted work. Antigravity always uses **Gemini 3.8 Flash High**, exact slug `gemini-3.8-flash-high`. The runner rejects another configured model and never falls back if High is unavailable. The runner executes checks and manages files without model inference.
 
 Good worker tasks: implement one already-specified section; apply established tokens across named components; port an approved component while preserving behavior; correct a reproduced responsive issue; update supplied content; add a focused test for an agreed behavior; summarize named files. Tasks may be substantial when their inputs, boundaries and acceptance are clear.
 
