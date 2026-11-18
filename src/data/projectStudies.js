@@ -2,8 +2,6 @@ import { portfolioData } from './portfolio';
 import { projectGroups } from './projectGroups';
 
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}`;
-const publicCaptureNote =
-  'Capture of the public project site. The live site may have changed since this image was taken.';
 
 const studies = {
   1: {
@@ -24,9 +22,9 @@ const studies = {
       'Use a modular product suite, with interfaces, AI services, and data as distinct parts of the system.',
     ],
     image: asset('enclavia-showcase.jpg'),
-    imageAlt: 'Enclavia.ai public website capture',
+    imageAlt: 'Enclavia’s Intelligence OS product page with an overview diagram and links by sector',
     evidenceLabel: 'Public website',
-    captureNote: publicCaptureNote,
+    captureNote: 'The public Intelligence OS overview introduces the product by sector. The deployment work described below happens behind this page.',
     delivery:
       'An enterprise product spanning the interface, AI services, data, and cloud delivery.',
   },
@@ -48,12 +46,16 @@ const studies = {
       'Organize the learning experience around editorial storytelling and interactive instruments.',
       'Decouple deep-dive topics (Variables, Scope, Event Loop) into dedicated micro-frontends with unified brand identity.',
     ],
-    image: asset('js-universe-module-v6.png'),
+    image: asset('cinema/js-light-lesson.webp'),
+    indexImage: asset('cinema/js-light-hub.webp'),
+    indexImageAlt: 'JavaScript Universe homepage in light mode with Variables & Memory selected above a paired code and memory view',
     imageAlt:
       'JavaScript Universe variables module showing a conceptual stack and heap simulation',
     evidenceLabel: 'Live experience and source',
     captureNote:
-      'Public Variables module capture, 18 November 2026. Memory addresses, timing and engine labels belong to the conceptual simulation; they are not measured telemetry.',
+      'Variables, step 3 of 5: let alias = user. Two names point to one object. The addresses illustrate the lesson; they are not measured runtime data.',
+    artifactUrl: 'https://variables-pi.vercel.app/#scene-memory',
+    artifactLinkLabel: 'Explore the memory lesson',
     delivery:
       'An interactive learning environment for execution contexts, memory, TDZ, and closures.',
   },
@@ -75,10 +77,12 @@ const studies = {
       'Structure each algorithm category as an independent micro-frontend for modular scalability.',
       'Keep visual state changes connected to the operation being explained.',
     ],
-    image: asset('dsa-universe-v3.png'),
-    imageAlt: 'DSA Universe public algorithm learning interface capture',
+    image: asset('cinema/dsa-light-lesson.webp'),
+    imageAlt: 'DSA Universe Trees lesson in light mode, with node 30 highlighted during a search for 40',
+    artifactUrl: 'https://home-two-rust.vercel.app/',
+    artifactLinkLabel: 'Open DSA Universe',
     evidenceLabel: 'Live experience and source',
-    captureNote: publicCaptureNote,
+    captureNote: 'Choose Trees, then Next Search Step. On step 2 of 3 the search reaches 30. Because 40 is larger, the next branch is on the right.',
     delivery:
       'A visual learning platform connecting algorithms with conceptual memory models and execution steps.',
   },
@@ -180,9 +184,9 @@ const studies = {
       'Treat responsive behavior, image delivery, and cross-browser rendering as part of the storefront implementation.',
     ],
     image: asset('herbs-magic-v3.png'),
-    imageAlt: 'Herbs Magic public e-commerce website capture',
+    imageAlt: 'Herbs Magic storefront with a seasonal campaign above the Best Sellers shelf',
     evidenceLabel: 'Public storefront',
-    captureNote: publicCaptureNote,
+    captureNote: 'The campaign leads directly into Best Sellers. Product search and category navigation stay above the photography.',
     delivery:
       'A production e-commerce frontend supported by responsive components and API-driven data.',
   },
@@ -205,9 +209,9 @@ const studies = {
       'Provide multilingual support for the service’s local customer base.',
     ],
     image: asset('mane-mess-v3.png'),
-    imageAlt: 'Mane Mess public tiffin-service website capture',
+    imageAlt: 'Mane Mess shows a Royal Thali beside links to the menu and meal plans',
     evidenceLabel: 'Public service website',
-    captureNote: publicCaptureNote,
+    captureNote: 'The Royal Thali gives “View Menu” and “Our Plans” a concrete meal to refer to. QR attendance is part of the service, outside this public view.',
     delivery:
       'A connected service with customer access, administrative tools, and daily tracking.',
   },
@@ -230,9 +234,9 @@ const studies = {
       'Carry the implementation through deployment and hosting maintenance.',
     ],
     image: asset('gcon-nanded-v3.png'),
-    imageAlt: 'Government College of Nursing Nanded public website capture',
+    imageAlt: 'GCON Nanded homepage with a college group photograph beneath the Academics and Admissions navigation',
     evidenceLabel: 'Official public website',
-    captureNote: publicCaptureNote,
+    captureNote: 'The college’s group photograph introduces the institution. Academics and Admissions sit together above it, separate from the Admin Portal.',
     delivery:
       'An official institutional website with public information and administrative content delivery.',
   },

@@ -17,7 +17,7 @@ const exhibits = [
     id: 9,
     title: 'JavaScript Universe',
     detail: 'Making the runtime visible.',
-    image: 'js-universe-v3.png',
+    image: 'cinema/js-light-hub.webp',
     slug: 'javascript-universe',
   },
   {

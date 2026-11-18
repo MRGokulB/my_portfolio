@@ -120,7 +120,7 @@ export default function ArchiveWork() {
                       <p>{project.notes.slice(1).join(" / ")}</p>
                     </div>
                   ) : project.image ? (
-                    <img src={project.image} alt={project.imageAlt} loading={position < 2 ? "eager" : "lazy"} />
+                    <img src={project.indexImage || project.image} alt={project.indexImageAlt || project.imageAlt} loading={position < 2 ? "eager" : "lazy"} />
                   ) : (
                     <div className="cinema-print-notes">
                       <span>Private project notes</span>

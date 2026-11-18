@@ -2,6 +2,6 @@
   "mode": "implement",
   "policy": {"planning":"compact","context_depth":"dependency","verification_depth":"impact","delegation":"separate surfaces"},
   "objective": "Ship a locally reviewable photographic contact-sheet edition on a separate branch, with a real portrait, authentic project evidence, cinematic continuity and direct recruiter navigation.",
-  "scope": ["src", "public/assets/cinema", "README.md", "docs", ".gravitas/sessions/portfolio-v8"],
+  "scope": ["src", "public/assets/cinema", "index.html", "README.md", "docs", ".gravitas/sessions/portfolio-v8"],
   "checks": ["production build", "lint", "responsive route and study smoke checks", "motion and motion preference", "keyboard and browser navigation", "axe", "visual review"]
 }

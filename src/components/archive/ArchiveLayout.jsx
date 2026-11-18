@@ -84,7 +84,9 @@ function Shell() {
       )
         return;
       const target = event.target;
+      cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if (document.activeElement !== target) return;
         const rect = target.getBoundingClientRect();
         const dock = document
           .querySelector(".archive-dock")

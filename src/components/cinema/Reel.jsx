@@ -8,23 +8,23 @@ import "../../styles/cinema-reel.css";
 const still = (name) => `${import.meta.env.BASE_URL}assets/cinema/${name}.webp`;
 const prints = [
   {
-    slug: "herbs-magic",
-    discipline: "Commerce",
-    idea: "From the shelf to the basket.",
-    note: "I built the responsive storefront and connected its product data, so browsing and checkout feel like parts of the same shop.",
+    slug: "javascript-universe",
+    discipline: "Learning",
+    idea: "Make a reference visible.",
+    note: "I paired code with moving models of the stack and heap. A learner can step through an operation and see which part of memory changes.",
     pictures: [
-      ["herbs-magic-v3", "Herbs Magic storefront with its botanical campaign and product shelf", "Storefront · landing page"],
-      ["herbs-magic-v3", "Detail of the product grid beneath the Herbs Magic campaign", "Storefront · product shelf"],
+      ["js-light-lesson", "Light-theme Stack vs Heap lesson on step three: let alias = user", "Variables lesson · step 3 of 5"],
+      ["js-light-detail", "Two arrows from user and alias point to the same object in the heap", "Lesson detail · two names, one object"],
     ],
   },
   {
-    slug: "javascript-universe",
-    discipline: "Learning",
-    idea: "See what the runtime sees.",
-    note: "I paired code with moving models of the stack and heap. A learner can step through an operation and see which part of memory changes.",
+    slug: "herbs-magic",
+    discipline: "Commerce",
+    idea: "From campaign to catalogue.",
+    note: "The home page introduces the range through photography. Open Best Sellers and the same products become easier to compare by category and price. My work connected the React storefront to its product data.",
     pictures: [
-      ["js-universe-v3", "The dark landing screen of JavaScript Universe", "Learning platform · opening screen"],
-      ["js-universe-module-v6", "Variables module pairing explanation with a stack and heap model", "Variables module · memory model"],
+      ["herbs-magic-v3", "Herbs Magic storefront with its botanical campaign and product shelf", "Storefront · landing page"],
+      ["herbs-catalogue", "Best Sellers product cards with prices and add-to-cart buttons", "Best Sellers · comparing products", "herbs-catalogue-mobile"],
     ],
   },
   {
@@ -33,8 +33,18 @@ const prints = [
     idea: "A public face for a private platform.",
     note: "I built React interfaces and prerendered pages for discovery, then packaged the frontend with Nginx and deployed it on Cloud Run.",
     pictures: [
-      ["enclavia-showcase", "Enclavia product overview with its Intelligence OS interface", "Product site · overview"],
-      ["enclavia-platform", "Enclavia platform page introducing controlled enterprise AI", "Platform · data controls"],
+      ["enclavia-showcase", "Public Intelligence OS product page with an overview diagram", "Product site · Intelligence OS"],
+      ["enclavia-platform", "Public Enclavia landing page explaining customer control over data and AI", "Public site · customer data message"],
+    ],
+  },
+  {
+    slug: "dsa-universe",
+    discipline: "Algorithms",
+    idea: "Which branch comes next?",
+    note: "The target is 40. At node 30, the search rules out the left branch. I paired each comparison with a highlighted node so a learner can follow the decision before taking the next step.",
+    pictures: [
+      ["dsa-light-lesson", "DSA Universe in light mode with Trees selected and its binary search tree lesson open", "Trees lesson · search for 40"],
+      ["dsa-light-detail", "The tree highlights node 30 on step two; the explanation directs the search right toward 40", "Search detail · step 2 of 3"],
     ],
   },
 ].map((print) => ({
@@ -54,13 +64,13 @@ function LightTable() {
   const { index, detail } = selection;
   const print = prints[index];
   const number = String(index + 1).padStart(2, "0");
-  const [filename, alt, caption] = print.pictures[Number(detail)];
+  const [filename, alt, caption, phoneStill] = print.pictures[Number(detail)];
   return (
     <section className="cr-table" id="selected-work" aria-labelledby="cr-table-title">
       <div className="cr-inner">
         <div className="cr-register"><span>02 / The light table</span><span>Selected from the index</span></div>
         <div className="cr-table-heading">
-          <h2 id="cr-table-title">Selected <i>work.</i></h2>
+          <h2 id="cr-table-title" tabIndex={-1}>Selected <i>work.</i></h2>
           <Link to="/works" className="cr-text-link">All {archiveProjects.length} projects <ArrowUpRight aria-hidden="true" size={18} /></Link>
         </div>
         <div className="cr-contact-strip" role="group" aria-label="Choose a featured project">
@@ -81,7 +91,10 @@ function LightTable() {
                     initial={reduced ? false : { y: "8%", opacity: 0 }}
                     animate={{ y: "0%", opacity: 1 }} exit={{ opacity: 0 }}
                     transition={{ duration: reduced ? 0 : 0.38, ease: [0.2, 0.8, 0.2, 1] }}>
-                    <img className={detail && print.slug === "herbs-magic" ? "cr-product-crop" : undefined} src={still(filename)} alt={alt} loading="lazy" />
+                    <picture>
+                      {phoneStill && <source media="(max-width: 600px)" srcSet={still(phoneStill)} />}
+                      <img src={still(filename)} alt={alt} loading="lazy" />
+                    </picture>
                   </motion.div>
                 </AnimatePresence>
               </Link>
@@ -121,7 +134,7 @@ function ProcessSheet() {
             <Link to={proposal.href} className="cr-text-link">Inside Proposal Capture <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
           <figure className="cr-drawing">
-            <div className="cr-drawing-head"><span>Workflow study</span><span>FIG. 04</span></div>
+            <div className="cr-drawing-head"><span>Workflow study</span><span>FIG. 05</span></div>
             <ol className="cr-pass-list">
               <motion.li aria-hidden="true" role="presentation" className="cr-pass-line" style={{ scaleY: reduced ? 1 : progress }} />
               {passes.map(([title, note], index) => (

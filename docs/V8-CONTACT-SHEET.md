@@ -21,3 +21,17 @@ Porcelain `#F6F5F1` and graphite `#222324` carry the broad surfaces; cobalt `#20
 The light table pairs the visual result with a specific implementation note. Overview/detail is controlled by the reader; there is no rotating timer. Case studies distinguish actual public captures, supplied system overviews, and private work described in text. The contact form composes email in the visitor’s mail app; it is not a backend delivery service.
 
 The site uses native scrolling and the existing React/Motion stack. Reduced motion leaves the same states, text and destinations available. A browser that cannot animate between documents still navigates normally. No external image host, paid motion library or generated portrait is required.
+
+## Image and content review
+
+The photographic direction suits the supplied portrait; the work needs evidence of interaction more than additional decoration. The cover now names a specific lesson, and its selected-work action leads to that lesson on the light table. The full directory is still available through Work.
+
+| Exhibit | Image decision | What it supports |
+|---|---|---|
+| JavaScript Universe | The cover print and Work sheet use the [public hub](https://hub-bay-six-16.vercel.app/) in its native light theme. The featured print and study show the [Variables lesson](https://variables-pi.vercel.app/#scene-memory) at step 3 of 5. | The 16:10 overview shows the lesson controls; a 16:9 detail shows the two reference arrows. The diagram is educational, not runtime telemetry. |
+| Herbs Magic | Pair the existing campaign with a fresh capture of [Best Sellers](https://www.theherbsmagic.com/bestSellers). Narrow screens use a detail from a real 390px capture. | Product discovery and comparison; neither image is presented as checkout. |
+| DSA Universe | The [public DSA hub](https://home-two-rust.vercel.app/) in its native light theme: select Trees, then advance to step 2 of 3. | The 1600×1000 overview establishes the lesson; a 1280×720 detail shows node 30 highlighted and the reason to branch right toward 40. |
+| Enclavia, Mane Mess, GCON | Describe the photographed public pages and their visible navigation. Keep deployment, attendance and administration in the written account. | A public landing page can establish interface work without implying access to private product screens. |
+| Private work | Retain the labelled supplied overview and text-only evidence. | No invented client screens or results. |
+
+The 1200×630 social preview is a local render of the actual cover, with the supplied portrait and work print. Desktop and phone Chrome checks cover selection, different detail assets, case links, keyboard movement and reduced motion. The review establishes whether the depicted interfaces and captions agree; it is not independent verification of authorship, business outcomes or recruiter response.

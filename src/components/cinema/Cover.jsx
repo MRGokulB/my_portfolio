@@ -39,7 +39,7 @@ function PortraitPrint({ progress, reduced }) {
         <Link to={learningStudy.href} aria-label="Read the JavaScript Universe case study">
           <div className="cs-cover__proof-meta"><span>WORK PRINT</span><span>{String(learningStudy.index).padStart(2, '0')} / {String(archiveProjects.length).padStart(2, '0')}</span></div>
           <div className="cs-cover__proof-image">
-            <img src={`${printPath}javascript-proof.webp`} alt="" width="300" height="170" decoding="async" />
+            <img src={`${printPath}js-light-proof.webp`} alt="" width="640" height="360" decoding="async" />
           </div>
           <span className="cs-cover__proof-title">JavaScript Universe <ArrowUpRight aria-hidden="true" size={15} /></span>
         </Link>
@@ -64,10 +64,14 @@ export default function Cover() {
           </h1>
           <div className="cs-cover__statement">
             <p className="cs-cover__role">{archiveIdentity.role}</p>
-            <p className="cs-cover__body">I make software you can see inside. A JavaScript lesson you can step through. An AI workflow you can trace from document to delivery.</p>
+            <p className="cs-cover__body">I build interfaces that explain what’s happening underneath. In JavaScript Universe, you can step through a line of code and watch two names point to the same object.</p>
           </div>
           <div className="cs-cover__actions">
-            <Link to="/works" className="cs-cover__work">See selected work <ArrowRight size={19} aria-hidden="true" /></Link>
+            <button type="button" className="cs-cover__work" onClick={() => {
+              const heading = document.getElementById('cr-table-title');
+              heading?.focus({ preventScroll: true });
+              heading?.scrollIntoView({ block: 'start', behavior: reduced ? 'instant' : 'smooth' });
+            }}>See selected work <ArrowRight size={19} aria-hidden="true" /></button>
             <a href={archiveIdentity.resume} target="_blank" rel="noreferrer" className="cs-cover__resume" aria-label="Read my résumé (PDF, opens in a new tab)">Résumé <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>

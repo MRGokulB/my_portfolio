@@ -148,7 +148,11 @@ export default function ArchiveStudy() {
               <span className="study-evidence-label">
                 Evidence / {project.evidenceLabel}
               </span>
-              <p className="study-evidence-note">{project.captureNote}</p>
+              <p className="study-evidence-note">{project.captureNote}{project.artifactUrl && (
+                <> <a href={project.artifactUrl} target="_blank" rel="noreferrer">{project.artifactLinkLabel} ↗</a></>
+              )}{project.artifactUrl && project.image && (
+                <> · <a href={project.image} target="_blank" rel="noreferrer">Full-size capture ↗</a></>
+              )}</p>
             </figcaption>
           </figure>
 

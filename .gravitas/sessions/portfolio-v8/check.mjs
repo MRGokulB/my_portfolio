@@ -32,7 +32,24 @@ try {
       report.push([width,route]);
     }
     await page.goto(base+'#/');
+    await page.getByRole('button',{name:'See selected work'}).press('Enter');
+    await page.waitForFunction(()=>{
+      const heading=document.querySelector('#cr-table-title');
+      const top=heading.getBoundingClientRect().top;
+      return document.activeElement===heading && top>=document.querySelector('.archive-header').getBoundingClientRect().bottom && top<innerHeight/2;
+    });
     const options=page.locator('.cr-contact-strip button');
+    for (const option of await options.all()) {
+      await option.click();
+      const image=page.locator('.cr-exposure img').last();
+      const overview=await image.getAttribute('src');
+      await page.getByRole('button',{name:'Inspect detail'}).click();
+      await page.waitForFunction(src=>{
+        const photo=[...document.querySelectorAll('.cr-exposure img')].at(-1);
+        return photo.getAttribute('src')!==src && photo.complete && photo.naturalWidth>0;
+      },overview);
+      await page.getByRole('button',{name:'Show overview'}).click();
+    }
     await options.nth(2).click(); assert.equal(await options.nth(2).getAttribute('aria-pressed'),'true');
     const proof=page.locator('.cs-cover__proof a');
     await page.evaluate(()=>{

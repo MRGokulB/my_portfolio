@@ -65,7 +65,7 @@
   gap: 20px;
 }
 .cr-table-heading .cr-text-link { padding-bottom: 5px; white-space: nowrap; }
-.cr-contact-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.cr-contact-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
 .cr-contact-strip button {
   position: relative;
   display: flex;
@@ -111,6 +111,8 @@
 }
 .cr-easel--herbs-magic { --cr-mat: #cdd8b8; }
 .cr-easel--javascript-universe { --cr-mat: #d4d9e9; }
+.cr-easel--dsa-universe { --cr-mat: #dad6c9; }
+.cr-easel:is(.cr-easel--javascript-universe,.cr-easel--dsa-universe) .cr-exposure img { object-fit: contain; object-position: center; background: #fafbfc; }
 .cr-easel--enclavia { --cr-mat: #c6d1d7; }
 .cr-paper-code, .cr-registration { position: absolute; color: #3e4238; }
 .cr-paper-code { left: 3%; top: 3%; font-size: clamp(.52rem,.66vw,.65rem); }
@@ -127,8 +129,8 @@
 }
 .cr-window:focus-visible { outline: 3px solid #14286e; outline-offset: 4px; }
 .cr-exposure { position: absolute; inset: 0; }
+.cr-exposure picture { display: block; height: 100%; }
 .cr-exposure img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.cr-exposure img.cr-product-crop { transform: scale(1.8); transform-origin: 50% 100%; object-position: center bottom; }
 .cr-print figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; color: #bcb9b3; font-size: 0.62rem; }
 .cr-print figcaption span { color: #faf7ed; }
 .cr-counter { display: flex; align-items: center; gap: 11px; color: #c0bbb1; }
@@ -183,7 +185,8 @@
   .cr-table-heading { align-items: center; margin-block: 27px 22px; gap: 12px; }
   .cr-table-heading h2 { font-size: clamp(2.5rem,9.9vw,3.8rem); }
   .cr-table-heading .cr-text-link { font-size: .78rem; gap: 3px; padding-bottom: 0; }
-  .cr-contact-strip button { flex-direction: column; align-items: start; gap: 6px; padding: 10px 6px; }
+  .cr-contact-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cr-contact-strip button { gap: 6px; padding: 10px 6px; }
   .cr-tab-label { font-size: .75rem; }
   .cr-tab-label small { display: none; }
   .cr-thumb { width: 43px; }
@@ -201,4 +204,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cr-reel *, .cr-reel *::after { transition: none !important; }
   .cr-text-link:hover svg, .cr-contact-link:hover svg { transform: none; }
+}
+@media (max-width: 600px) {
+  .cr-easel { aspect-ratio: 1.3; padding: 7% 6%; }
+  .cr-exposure img { object-fit: contain; object-position: center; background: #fff; }
 }

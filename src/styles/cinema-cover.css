@@ -34,7 +34,7 @@
 .cs-cover__role { margin: 0; font: 600 clamp(18px, 1.65vw, 26px)/1.25 "DM Sans", Arial, sans-serif; letter-spacing: -.038em; }
 .cs-cover__body { margin: .64em 0 0; max-width: 40ch; color: #4b4c49; font: 400 clamp(16px, 1.2vw, 20px)/1.49 "DM Sans", Arial, sans-serif; letter-spacing: -.018em; }
 .cs-cover__actions { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(19px, 2.1vw, 36px); margin-top: clamp(20px, 2.35vw, 36px); }
-.cs-cover__actions a { min-height: 44px; font: 600 .93rem/1.2 "DM Sans", Arial, sans-serif; display: inline-flex; align-items: center; justify-content: space-between; gap: .48rem; }
+.cs-cover__actions :is(a, button) { min-height: 44px; border: 0; font: 600 .93rem/1.2 "DM Sans", Arial, sans-serif; display: inline-flex; align-items: center; justify-content: space-between; gap: .48rem; }
 .cs-cover__work { padding: .88rem 1.08rem .88rem 1.16rem; background: var(--cover-ink); color: #fff; text-decoration: none; transition: background-color .2s; }
 .cs-cover__work svg { margin-left: 1.06rem; transition: transform .2s; }
 .cs-cover__resume { color: var(--cover-ink); text-decoration: underline; text-underline-offset: .24em; text-decoration-color: #8c8b83; }

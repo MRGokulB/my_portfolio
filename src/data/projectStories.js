@@ -126,7 +126,7 @@ export const projectStories = [
     kind: 'Interactive learning',
     color: 'web',
     layout: 'runtime',
-    image: 'js-universe-v3.png',
+    image: 'cinema/js-light-hub.webp',
     premise: 'Make an invisible runtime understandable.',
     description:
       'Step through a small closure example and watch the call stack and retained value change.',
