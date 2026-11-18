@@ -1,0 +1,48 @@
+# V7 independent visual and usability review
+
+Reviewed 18 November 2026 against the brief: a complete, original engineering portfolio with expressive layouts, a layered scroll story, restrained useful 3D, readable project evidence and a direct recruiter path. This reviewer inspected rendered images and exercised the live development site; implementation descriptions alone were not treated as proof.
+
+## Findings and action status
+
+| Finding                                                                                        | Impact and evidence                                                                                                                                                                                                                                                                                         | Action status at review                                                                                                                                                                                                                                                                               |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Centered cover crops cut the opening words and branding inside several public artifact images. | The Enclavia phone capture clips the left of its headline; JavaScript Universe clips the beginning of its module title; the desktop Mane Mess crop slices its introductory text. This is cropping inside evidence imagery, rather than document overflow. `src/styles/archive.css`, `.folio-picture > img`. | **Correction checked in source:** CSS now uses `object-position: top left`; `src/components/archive/FolioScene.jsx` uses matching left-anchored cover UVs. Updated screenshots and renderer registration were not independently recaptured after this correction.                                     |
+| The mobile study index occupied too much of the opening viewport.                              | All nine register links preceded the selected project's heading, consuming approximately 330px at 390px width. The initial artifact consequently arrived below the first viewport. `src/pages/archive/ArchiveStudy.jsx`, `.study-register-pane`; `src/styles/archive-pages.css`, mobile register rules.     | **Correction checked at runtime:** the new native details starts closed at 390px. The Enclavia heading starts at approximately y=322px. Focusing the summary and pressing Enter opens all nine links; Enter closes it. This preserves direct project access while prioritizing the selected study.    |
+| Automatic focus visibility handling must not center the entire main element on route changes.  | A guard intended to protect focused controls from the fixed dock can also receive focus on the page's main element. Centering that large element would invalidate the intended top-of-route position. `src/components/archive/ArchiveLayout.jsx`, `keepFocusVisible`.                                       | **Correction checked in source:** the handler now excludes `main.current`. Route-change positioning after this exact correction remains the coordinator's runtime check. Individual focused Contact controls and the cover-to-artifact keyboard sequence were tested successfully as described below. |
+| Contact has a remaining 2px width discrepancy at the narrowest checked width.                  | A font-ready live check returned `innerWidth: 320`, `document.documentElement.scrollWidth: 322`. No main descendant's right edge exceeded 320.5px in that reading, so bounding-box checks limited to main do not isolate the cause.                                                                         | **Open at this review snapshot:** the coordinator is investigating font/layout behavior. Do not describe the 320px case as independently passed until the final font-ready runtime check returns the intended width. This reviewer did not edit a fix.                                                |
+
+No additional blocking clipping or navigation defect was found in the inspected 390px and 1440px pages. The 320px discrepancy above remains separate from that narrower conclusion.
+
+## Actual visual inspection
+
+Fifteen saved frames were opened and inspected from `.gravitas/sessions/portfolio-v7/screenshots/`:
+
+- Desktop: `cover-1440.png`, `story-1050-1440.png`, `js-spread-1440.png`, `paired-folio-1440.png`, `works-1440.png`, `about-1440.png`, `contact-1440.png`, `works-proposal-capture-1440.png`.
+- Phone: `cover-390.png`, `js-spread-390.png`, `paired-folio-390.png`, `works-390.png`, `about-390.png`, `contact-390.png`, `works-enclavia-390.png`.
+
+**Design judgment:** the cobalt cover, large condensed typography and original monogram form a stronger authored opening than a conventional introduction/card grid. The artifact arriving with its contribution account gives the scroll sequence a subject. The graphite JavaScript spread and unequal local-product/private-record pairing provide distinct compositions within one visual system. About's portrait and letter, Contact's correspondence layout and the study's ruled reading sections are appropriately quieter. Their restraint supports the complete portfolio rather than forcing the cover's visual intensity onto forms and long descriptions.
+
+The full-page and element screenshots occasionally include the sticky header/dock partway through a larger image. These capture positions were not, by themselves, treated as evidence of an incorrectly positioned live header. The floating dock necessarily overlays a narrow portion of the scrolling field; the consequential question is whether visitors can reach and see focused controls.
+
+## Live flows exercised
+
+Development URL: `http://127.0.0.1:3040/my_portfolio/`, Chrome headless, 900px viewport height.
+
+- At **390 and 1440px**, Work, About, Contact and Enclavia study reported document width equal to viewport width. Sampled links, buttons and form controls had bounding boxes of at least 24px in both dimensions. This is a sampled target-size observation, not a complete touch-accessibility verdict.
+- On Contact at both widths, name, email, select, message and submit were individually focused. Their resulting bounding boxes did not intersect the header or dock. The visibility guard kept those controls readable.
+- With **normal motion at 1440px**, tabbing from Résumé reached the visible “Skip to the folio” link, then the visible depth control beside the Enclavia artifact. Refocusing the cover link after scrolling to the project returned to a visible cover rather than leaving an invisible focused link in a faded layer.
+- With reduced motion at **390, 768 and 1440px**, Engineering was selected on Home, Index, Enclavia and Proposal Capture. Sampled anatomy containers had no excess internal scroll width or scroll height. This checks containment; it does not replace reading a fresh image of every lens state.
+- The new **390px study disclosure** was tested with keyboard Enter, including closed/open/closed state and presence of all nine project links.
+- A separate font-ready **320px Contact** reading reproduced the 322px document width recorded in the findings table.
+
+## Limits
+
+Source changed during this review as the coordinator addressed findings. The table distinguishes source inspection from actual runtime rechecks. The captured images predate some fixes and are not final-build screenshots.
+
+This reviewer did not inspect all nine studies visually, complete a screen-reader audit, test iOS/Android hardware or a virtual keyboard, measure WebGL frame time or battery use, validate every external destination, test the final production bundle, or run an independent axe/Lighthouse suite. The supplied public capture and private system overview were reviewed as displayed evidence; their internal business claims and metrics were not independently verified.
+
+The observed visual system is coherent and materially different from the preceding conventional composition. “Award-winning” is not a verified outcome or a completion criterion this review can certify. Final acceptance still requires the coordinator's executable checks and resolution of the recorded narrow-width discrepancy.
+
+## Coordinator's final disposition
+
+After this independent review, the coordinator removed the scaffold `.archive-page h1` rule that was overriding the intended page typography. The final production browser run reports 320px document/body width at 320px, correct top-of-route focus, and **77/77 checks passed**, including **14 axe scans with no violations**. Primary routes and representative studies were recaptured from production; the coordinator opened updated About/phone study frames and desktop/phone Engineering-lens frames. The screenshot crop, mobile disclosure and anatomy readability were confirmed in those captures. These are coordinator checks, separately attributed from the reviewer's earlier observations above. Reproducible results and remaining practical limits are in [the final audit](../.gravitas/sessions/portfolio-v7/AUDIT.md).

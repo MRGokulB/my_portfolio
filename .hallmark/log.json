@@ -1,5 +1,43 @@
 [
   {
+    "date": "2026-11-18",
+    "mode": "redesign",
+    "depth": "full",
+    "shape": "Layered open folio",
+    "theme": "custom",
+    "axes": "porcelain graphite cobalt / condensed display / software artifacts",
+    "hero": "Original monogram passes behind typography; actual project enters foreground",
+    "nav": "Persistent named dock, identity, lens and resume",
+    "footer": "Direct contact and actual social destinations",
+    "imagery": "Original branded illustration, six public captures, supplied private overview and portrait",
+    "photos": [],
+    "entry": "Open the work, reveal the contribution, inspect a full study",
+    "fingerprint": {
+      "opening": "layered native-scroll cover",
+      "person": "portrait and letter",
+      "close": "index and conversation",
+      "flow": "finite folio plus explicit index",
+      "proof": "actual artifact becomes contribution anatomy"
+    },
+    "sections": [
+      "Cover and Enclavia",
+      "JavaScript spread",
+      "Mane Mess and private record",
+      "Index colophon",
+      "Correspondence"
+    ],
+    "signature": "Persistent Experience/Engineering lens across actual work surfaces",
+    "waived": [
+      "User-requested full-bleed multi-viewport scroll narrative overrides single-fold marketing template",
+      "Optical compact-control spacing",
+      "Authored unequal compositions"
+    ],
+    "prompt": "Full creative immersive portfolio with layered scroll transitions and useful restrained3D",
+    "finish_review": "Independent15-frame visual review and live flows; coordinator resolved findings and recaptured",
+    "sweep": "3 FAIL,21 REFLEX,10 WARN; actual brief conflicts and heuristic limits recorded in V7 AUDIT",
+    "verification": "77/77 browser checks,14axe scans with0violations, lint/buildpass"
+  },
+  {
     "date": "2026-11-11",
     "mode": "redesign",
     "depth": "full",
@@ -30,14 +68,7 @@
       "Personal footer"
     ],
     "signature": "Rounded solid project triptych displaying the actual products, with restrained pointer and scroll response",
-    "waived": [
-      "44c",
-      "79",
-      "77",
-      "59",
-      "78",
-      "39b"
-    ],
+    "waived": ["44c", "79", "77", "59", "78", "39b"],
     "prompt": "A genuinely different refined 3D portfolio suited to the owner's work and recruiters, with a complete idea before implementation and an independent full UI/color audit",
     "hero_review": "fix: two findings resolved and recaptured",
     "finish_review": "ship: four of four findings resolved; separate final user-selected porcelain/graphite/cobalt palette review passed",
@@ -75,13 +106,7 @@
       "Footer"
     ],
     "signature": "Three structurally different models explain the engineering behind Enclavia, Proposal Capture and JavaScript Universe",
-    "waived": [
-      "39b",
-      "44c",
-      "59",
-      "79",
-      "80"
-    ],
+    "waived": ["39b", "44c", "59", "79", "80"],
     "prompt": "Build a restrained, creative spatial portfolio catered to the owner's actual project and resume data, with meaningful interactions and readable mobile layouts",
     "finish_review": "Two findings resolved and confirmed in the required scoring round",
     "sweep": "Final render check recorded in portfolio-v4/AUDIT.md"
@@ -117,11 +142,7 @@
       "Footer"
     ],
     "signature": "Selectable lavender, yellow and mint stack connected to real projects",
-    "waived": [
-      "44c",
-      "59",
-      "79"
-    ],
+    "waived": ["44c", "59", "79"],
     "prompt": "Original restrained 3D portfolio grounded in the owner's resume; apply named design references, preserve v2 on a separate branch, review all pages and adapt the default local UI/UX skill",
     "hero_review": "4 findings resolved",
     "finish_review": "3 findings resolved",

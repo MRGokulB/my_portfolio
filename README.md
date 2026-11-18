@@ -1,59 +1,59 @@
-# Gangaprasad Boddawar | The whole path
+# Gangaprasad Boddawar / Open Archive
 
-Version 6 connects the interface, intelligence and delivery sides of the work through a continuous cobalt path. It is a complete multi-page portfolio: a real Three.js process sculpture, a working editorial project index, a delivery map, large public project captures, a portrait and practice page, filterable Work, Contact, and nine project studies.
+A complete portfolio organized around the work and what went into it. An original layered cobalt cover opens into an actual Enclavia artifact. The Experience / Engineering lens exposes project contributions inside the same surface. A graphite learning spread, an unequal product/private-record pairing, the complete work index, About, Contact and nine studies continue one visual system.
 
-The whole-site direction was defined before implementation in [PORTFOLIO-V6-DIRECTION.md](docs/PORTFOLIO-V6-DIRECTION.md). This version lives on **`feat/portfolio-v6-signal-studio`**, in the local worktree **`D:\FreeLance\Portfolio-Signal`**. Version 5 remains on `feat/portfolio-v5-full-picture`; Version 4 and earlier snapshot branches remain intact. The original `Portfolio` checkout is preserved.
+This version lives on **`feat/portfolio-v7-open-archive`**, at **`D:\FreeLance\Portfolio-Archive`**. V6 remains in `Portfolio-Signal` on `feat/portfolio-v6-signal-studio`; the original checkout and business websites are preserved. No public deployment or remote push was performed.
 
-## Run locally
+## Review locally
+
+The current production preview is **http://127.0.0.1:3042/my_portfolio/**. Development runs at **http://127.0.0.1:3040/my_portfolio/**. Open this new worktree to edit V7; the original Portfolio folder still contains the preserved coordinator branch.
 
 ```powershell
+cd D:\FreeLance\Portfolio-Archive
 npm install
-npm run dev
+npm run dev -- --host 127.0.0.1 --port 3040
 ```
 
-Run these commands from `D:\FreeLance\Portfolio-Signal`. Open **http://localhost:3000/my_portfolio/**, or the URL Vite prints. The current production preview is **http://127.0.0.1:3032/my_portfolio/**. Routes use the existing hash router: Home, Work, About, Contact, and `/works/:slug` for project studies. No deployment or remote push is part of this work.
+Use the persistent Folio / Index / About / Contact navigation. On the Folio, scroll or use Skip to the folio to reach the featured project. Switch Experience / Engineering on work routes. The Index filters nine real projects; mouse hover or keyboard focus updates the preview, and activating a project opens its study. Phone studies use a native project-register disclosure.
 
-## Design and interaction
+## Motion and 3D
 
-The user-selected palette uses light porcelain, graphite, cobalt and metallic apertures. Reddit Sans display and Figtree body serve the full site. Roles and additional surface colors are reusable CSS tokens. The layout changes composition by chapter rather than repeating a card grid. Public captures and the supplied portrait provide visual evidence; the process sculpture and delivery map are labelled illustrative explanations.
+Native scroll moves the cover typography, original monogram artwork, project plane and contribution account through different bounded transforms. A brief route curtain connects pages. Essential links and content remain ordinary HTML.
 
-The custom scene uses actual open, beveled extrusions and a continuous ribbon. Extract, Retrieve, Queue and Compile selection changes the selected aperture's height, scale, tone and path marker, alongside readable native explanations. Pointer and native-scroll response is bounded. Motion also connects the reading progress, selected preview and panoramic image; essential content is visible before animation.
+The featured artifact uses a real subdivided Three.js plane with a curved corner and bounded pointer response. It loads only when the artifact approaches the viewport, renders on demand, stops when settled or offscreen, and caps DPR at 1.5. Its separate scene bundle is approximately 235 kB gzip. Phones start flat and offer explicit depth opt-in. Flat view, reduced motion, unavailable WebGL and actual context loss preserve the image, lens and navigation. There is no external model, HDR, autoplay audio or scroll hijack.
 
-The Three.js/R3F module loads separately. Rendering runs on demand and stops when the interaction settles; DPR is capped at 1.5. Local studio lightforms supply reflections. Mobile starts with a static process graphic and offers explicit 3D opt-in. Reduced motion, unavailable WebGL2 and context loss retain the same native controls and explanations. The 3D chunk is about 254 kB gzip, so it remains lazy and optional on phones. There is no autoplay, scroll lock, external model, HDR download, paid visual provider, or API key.
+React 19, Motion, R3F and Three.js were already installed and sufficient. No new production dependency or paid template was required. Barlow Condensed / DM Sans load from Google Fonts with system fallbacks. The delivery artwork is a 160 kB WebP; its original transparent PNG is retained as a source asset. It is brand illustration, never project evidence.
 
-## Edit the content
+## Content and editing
 
-- `src/data/portfolio.js`: original identity, projects, links, career, and education records.
-- `src/data/projectStudies.js`: nine studies with contribution, problem, choices, evidence labels, and actual source/live links.
-- `src/data/signalPortfolio.js`: identity, trace stages, featured project IDs and career selection.
-- `src/components/signal/SignalHome.jsx`: seven home chapters and project selector.
-- `src/components/signal/PathSculpture.jsx`: lazy scene host, native controls and static/failure states.
-- `src/components/signal/WholePathScene.jsx` and `pathGeometry.js`: actual WebGL geometry, studio materials, lighting, resource cleanup, and demand rendering.
-- `src/pages/AboutPage.jsx`, `ProjectPage.jsx`, `src/components/Layout.jsx`: supporting page compositions, navigation and footer.
-- `src/styles/tokens.css`: reusable colors, typography, spacing, and motion roles.
-- `src/styles/signal.css`, `signal-about.css`: V6 design roles and whole-site refinement, loaded after the preserved base styles.
+- `src/data/portfolio.js`: original identity, career, education and links.
+- `src/data/projectStudies.js`: nine study records, real contribution/choices and source/live destinations.
+- `src/data/archivePortfolio.js`: V7 ordering, concise contribution notes, portrait and artwork.
+- `src/components/archive/`: shared layout, lens state, home chapters, layered intro and lazy scene.
+- `src/pages/archive/`: Work, About, Contact and studies.
+- `src/styles/archive.css`, `archive-pages.css`: active design system and responsive compositions.
 
-Six projects have public-site captures and live links. Proposal Capture has a clearly labeled supplied system overview. Two private projects use written notes. A generic GitHub profile is never presented as a project repository. The original résumé and data are preserved; their earlier disagreements about dates, grades, and experience duration remain unresolved, so no new numerical claims or credentials were added.
+Six projects have public-site captures. Proposal Capture uses a labelled supplied system overview. Other private work uses written evidence. Generic GitHub profile links are not presented as repositories. Existing resume/data disagreements remain unresolved; no new numerical achievements, client quotes or credentials were invented.
 
-Contact validates the form and opens an encoded draft in the visitor’s email app. The visitor reviews and sends it there; this site does not transmit or store the message. Clipboard failure has a visible recovery message. Fonts load from Google Fonts with system fallbacks. The no-JavaScript page retains identity, résumé, and contact.
+Contact validates and opens an encoded draft in the visitor's email app. It does not store or send a message. Copy failure has a visible recovery path. Without JavaScript, the page retains identity, resume and email access.
 
-## Checks
+## Validation and research
 
 ```powershell
 npm run lint
-node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/portfolio-v6/build
-node .gravitas/sessions/portfolio-v6/geometry-check.mjs
-node node_modules/vite/bin/vite.js preview --outDir .gravitas/sessions/portfolio-v6/build --host 127.0.0.1 --port 3032
+node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/portfolio-v7/build
+node node_modules/vite/bin/vite.js preview --outDir .gravitas/sessions/portfolio-v7/build --host 127.0.0.1 --port 3042
 ```
 
-The isolated build keeps the repository’s tracked `dist/` deployment snapshot intact. `npm run build` retains its normal deployment behavior.
+With that preview running, execute `node .gravitas/sessions/portfolio-v7/runtime-audit.mjs` in another terminal. `PORTFOLIO_URL` can override the target. The harness uses the existing workspace Playwright/axe installation and local Chrome; its absolute paths are recorded in source. Isolated output preserves the tracked `dist/` deployment snapshot.
 
-With the preview running, execute `node .gravitas/sessions/portfolio-v6/runtime-audit.mjs` in another terminal. The browser audit uses the existing workspace Playwright/axe installation and installed Chrome; paths are recorded in its header. `PORTFOLIO_AUDIT_URL` can override the preview URL. Audit evidence, source provenance, decisions and limitations are recorded in [.gravitas/sessions/portfolio-v6/AUDIT.md](.gravitas/sessions/portfolio-v6/AUDIT.md). Headless checks do not establish physical-phone GPU performance.
+- [Design direction](docs/PORTFOLIO-V7-DIRECTION.md)
+- [Deep reference audit: historical and 2026 Awwwards sites](docs/V7-REFERENCE-AUDIT.md)
+- [Independent rendered visual review](docs/V7-VISUAL-REVIEW.md)
+- [Final validation and provenance](.gravitas/sessions/portfolio-v7/AUDIT.md)
 
-## Skills and references
+Gravitas and Shrut UI/UX immersive govern implementation; Hallmark and the previously reviewed Pro Max guidance supplement the custom direction. References inform principles rather than copied assets or layouts. No award is claimed or guaranteed.
 
-The primary workflow uses Gravitas, Hallmark’s custom direction, and the adaptive Shrut UI/UX skill. Reviewed Impeccable, Taste Skill, Hue, and AI Design Skills references inform proof-first hierarchy, a reusable token system, and restrained motion. Official Three.js/R3F and Motion guidance governs the implementation; community skills were cross-checked against those primary sources. These are selected techniques within one design system, not a claim that every external CLI was installed or run.
+Gemini **3.8 Flash High** authored the bounded five-file supporting-page draft through the local bridge. Codex independently checked and refined it, authored the home/3D/shared system, and tested the integrated site. Normal use of both tools remains available. Worker acceptance and final verification are recorded in the audit.
 
-See [the V6 references](.gravitas/sessions/portfolio-v6/sources.json) for the Awwwards, ThreeUI, React Bits, Annnimate and official technical sources. No paid component, template or React Bits source was copied. The original implementations use the installed React, Motion and R3F stack. The previously updated local `shrut-uiux` skill remains at version 2.0.0.
-
-Gemini **3.8 Flash High** implemented the bounded six-file UI draft through the local bridge, with independent lint/build verification. Codex then revised the composition, authored the geometry and About page, corrected content/accessibility/lifecycle defects, integrated and tested the final site. Normal independent use of both applications remains available; the bridge does not replace Codex's native provider. Worker provenance is in the V6 audit.
+[Preserved V6 README](docs/PORTFOLIO-V6-README.md) documents the previous version.

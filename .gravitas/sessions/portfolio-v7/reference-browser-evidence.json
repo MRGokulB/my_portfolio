@@ -1,0 +1,523 @@
+[
+  {
+    "name": "dennis",
+    "url": "https://dennissnellenberg.com/",
+    "errors": [],
+    "status": 200,
+    "title": "Dennis Snellenberg • Freelance Designer & Developer",
+    "firstText": "Hello\nBonjour\nस्वागत हे\nCiao\nOlá\nおい\nHallå\nGuten tag\nHallo\n\nView\n\nMenu\nNAVIGATION\nHome\nWork\nAbout\nContact\nSOCIALS\nAwwwards\n \nInstagram\n \nTwitter\n \nLinkedIn\n\nLocated\nin the\nNetherlands\n\n©\nCode byDennis\nSnellenberg\nWork\nAbout\nContact\nFreelance\nDesigner & Developer\nDennis Snellenberg\n—\nDennis Snellenberg\n—\nHelping\n \nbrands\n \nto\n \nstand\n \nout\n \nin\n \nthe\n \ndigital\n \nera.\n \nTogether\n \nwe\n \nwill\n \nset\n \nthe\n \nnew\n \nstatus\n \nquo.\n \nNo\n \nnonsense,\n \nalways\n \non\n \nthe\n \ncutting\n \nedge.\n\nThe combination of my passion for design, code & interaction positions me in a unique place in the web design world.\n\nAbout me\nRECENT WORK\nTWICE\n\nInteraction & Development\n\nThe Damai\n\nDesign & Development\n\nFABRIC™\n\nDesign & Development\n\nAanstekelijk\n\nDesign & Development\n\nMore work\n11\n Let’s work\ntogether\nGet in touch\ninfo@dennissnellenberg.com\n+31 6 27 84 74 30\nVERSION\n\n2022 © Edition\n\nLOCAL TIME\n\n09:28 PM GMT+1\n\nSOCIALS\nAwwwards\n \nInstagram\n \nTwitter\n \nLinkedIn",
+    "links": [
+      {
+        "text": "Home",
+        "href": "https://dennissnellenberg.com/"
+      },
+      {
+        "text": "Work",
+        "href": "https://dennissnellenberg.com/work"
+      },
+      {
+        "text": "About",
+        "href": "https://dennissnellenberg.com/about"
+      },
+      {
+        "text": "Contact",
+        "href": "https://dennissnellenberg.com/contact"
+      },
+      {
+        "text": "Awwwards",
+        "href": "https://www.awwwards.com/dennissnellenberg/"
+      },
+      {
+        "text": "Instagram",
+        "href": "https://www.instagram.com/codebydennis/"
+      },
+      {
+        "text": "Twitter",
+        "href": "https://twitter.com/codebydennis"
+      },
+      {
+        "text": "LinkedIn",
+        "href": "https://www.linkedin.com/in/dennissnellenberg/"
+      },
+      {
+        "text": "©\nCode byDennis\nSnellenberg",
+        "href": "https://dennissnellenberg.com/"
+      },
+      {
+        "text": "Work",
+        "href": "https://dennissnellenberg.com/work"
+      },
+      {
+        "text": "About",
+        "href": "https://dennissnellenberg.com/about"
+      },
+      {
+        "text": "Contact",
+        "href": "https://dennissnellenberg.com/contact"
+      },
+      {
+        "text": "About me",
+        "href": "https://dennissnellenberg.com/about"
+      },
+      {
+        "text": "TWICE\n\nInteraction & Development",
+        "href": "https://dennissnellenberg.com/work/twice"
+      },
+      {
+        "text": "The Damai\n\nDesign & Development",
+        "href": "https://dennissnellenberg.com/work/the-damai"
+      },
+      {
+        "text": "FABRIC™\n\nDesign & Development",
+        "href": "https://dennissnellenberg.com/work/fabric"
+      },
+      {
+        "text": "Aanstekelijk\n\nDesign & Development",
+        "href": "https://dennissnellenberg.com/work/aanstekelijk"
+      },
+      {
+        "text": "TWICE\n                     \n                  \n                  \n                     Int",
+        "href": "https://dennissnellenberg.com/work/twice"
+      },
+      {
+        "text": "The Damai\n                     \n                  \n                  \n                    ",
+        "href": "https://dennissnellenberg.com/work/the-damai"
+      },
+      {
+        "text": "FABRIC™\n                     \n                  \n                  \n                     D",
+        "href": "https://dennissnellenberg.com/work/fabric"
+      },
+      {
+        "text": "Aanstekelijk\n                     \n                  \n                  \n                 ",
+        "href": "https://dennissnellenberg.com/work/aanstekelijk"
+      },
+      {
+        "text": "More work\n11",
+        "href": "https://dennissnellenberg.com/work"
+      },
+      {
+        "text": "Get in touch",
+        "href": "https://dennissnellenberg.com/contact"
+      },
+      {
+        "text": "info@dennissnellenberg.com",
+        "href": "mailto:info@dennissnellenberg.com"
+      },
+      {
+        "text": "+31 6 27 84 74 30",
+        "href": "tel:+31627847430"
+      }
+    ],
+    "buttons": [],
+    "tabSequence": [
+      {
+        "tag": "A",
+        "text": "Home"
+      },
+      {
+        "tag": "A",
+        "text": "Work"
+      },
+      {
+        "tag": "A",
+        "text": "About"
+      },
+      {
+        "tag": "A",
+        "text": "Contact"
+      },
+      {
+        "tag": "A",
+        "text": "Awwwards"
+      }
+    ],
+    "afterWheel": {
+      "scrollY": 0,
+      "bodyHeight": 0
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "heading": [
+        "Dennis Snellenberg\n—",
+        "Dennis Snellenberg\n—"
+      ]
+    }
+  },
+  {
+    "name": "miranda",
+    "url": "https://www.niccolomiranda.com/",
+    "errors": [],
+    "status": 200,
+    "title": "Miranda — Paper Portfolio",
+    "firstText": "Amsterdam, NL\nThe Books of Ye is a conceptual NFT web experience depicting the five Books of Moses, in which each instance of God is replaced with Ye (Kanye West).\nOm Swami is a spiritual leader, bestselling author and serial entrepreneur who resides in the Himalayan foothills.\nNew\nAvroKO is an award-winning global design firm, established itself as a global leader in interior architecture for hospitality, restaurant and bars.\nALL WORK!\nA Featured selection\nthe latest work –\nof the last years.\nTIP!\nDrag sideways to navigate\nNew\nWOW Concept is a the world’s first concept store based in Madrid revolutionizing retail with a dynamic & interactive shopping experience.\nNew\nThe Roger Hub is an immersive web experience showcasing the tennis-inspired 'On' sneakers, a collaboration born out of a partnership with the legendary Roger Federer.\nPrada Employees online store is an eCommerce outlet gathering previous Prada's collection seasons on a minimalist-based design.\nMIRANDA\nINTERACTIVE\nARTIST!\nAs a multidisciplinary freelancer, I'm passionate about creating iconic digital experiences through motion, typography, and creative coding for companies and agencies around the world.\nDIGITAL ART DIRECTOR\nINTERACTIVE DESIGNER\nCREATIVE DEVELOPER\nBASED IN AMSTERDAM, NL.\nWEBSITE\nUPCOMING NEXT\nFresh entry – A selected\nwork from the latest\ndigital releases.\nTIP!\nClick on the image to explore\nUnexpected Time is a classic-furitistic gamification web experience showcasing the lost history & culture in a world dominated by the virtual reality.\nTHINK, CREATE\nDELIVER\nAstrong project is created by deep collaboration. I design, develop, and deliver websites that drive results and win awards.\nLike an artisan, I like to start from raw matter and give life to an iconic product that makes your brand stand out, starting from a Visual Strategy that guide the client’s vision to reality.\nALL WORK\nSITE OF THE DAY\nAWARDS\n9\nSITE OF THE MONTH\nWINNERS\n1\nFWA OF THE DAY\nAWARDS\n6\nACCLAIMED\nMENTIONS\n8\nTHE\nPIXEL\nPERFECT\nARTISAN\nOver the past 5+ years, I've teamed up with high-profile clients and partners globally earning mentions & awards from digital platforms like The FWA,\nAWWWARDS\nCommunication Arts, Site Inspire, Behance, Codrops and many others.\n“Blurring the line between design & dev, Niccolo has an umatched eye for detail and precise execution in his work which pushes the whole industry forward”\nSAM DAY\nCreative Director & Designer\n\"Niccolò‘s eye for detail & design as well as his impeccable aesthetics, make him one of the leaders in today’s digital design scene\"\nSOFIA PAPADOPOULOU\nDesigner & Art Director\n\"High-skilled designer who creates novel experiences with ease and craft. His signature is more vivid on each new project he launches and this is only the start\"\nBRUNO ARIZIO\nCreative Director at Studio BA\n\"A very promising Creative Director and Interactive Designer given his natural aesthetic taste and innate instinct for functionality\"\nENEA ROSSI\nCo-Founder at Adoratorio\nNew\nWOW Concept is a the world’s first concept store based in Madrid revolutionizing retail with a dynamic & interactive shopping experience.\nALL WORK!\nHandpicked highlights – spanning the last few years.\nTIP!\nClick on the sides to explore\nNew\nThe Roger Hub is an immersive web experience showcasing the tennis-inspired 'On' sneakers, a collaboration born out of a partnership with the legendary Roger Federer.\nLet's create something together\nEmail Me\nLet's create something together\nEmail Me\nLet's create something together\nEmail Me\nMIRANDA©\nLegal\nTWITTER\n·\nINSTAGRAM\n·\nDRIBBBLE\n·\nBEHANCE",
+    "links": [
+      {
+        "text": "brand",
+        "href": "https://www.niccolomiranda.com/"
+      },
+      {
+        "text": "Index",
+        "href": "https://www.niccolomiranda.com/"
+      },
+      {
+        "text": "Work",
+        "href": "https://www.niccolomiranda.com/work?"
+      },
+      {
+        "text": "About",
+        "href": "https://www.niccolomiranda.com/about?"
+      },
+      {
+        "text": "twitter",
+        "href": "https://twitter.com/niccolomiranda"
+      },
+      {
+        "text": "instagram",
+        "href": "https://instagram.com/niccolomiranda"
+      },
+      {
+        "text": "dribbble",
+        "href": "https://dribbble.com/niccolomiranda"
+      },
+      {
+        "text": "behance",
+        "href": "https://www.behance.net/niccolomiranda"
+      },
+      {
+        "text": "The Books of Ye is a conceptual NFT web experience depicting the five Books of Moses, in w",
+        "href": "https://www.niccolomiranda.com/work/the-books-of-ye"
+      },
+      {
+        "text": "Om Swami is a spiritual leader, bestselling author and serial entrepreneur who resides in ",
+        "href": "https://www.niccolomiranda.com/work/om-swami"
+      },
+      {
+        "text": "New\nAvroKO is an award-winning global design firm, established itself as a global leader i",
+        "href": "https://www.niccolomiranda.com/work/avroko"
+      },
+      {
+        "text": "ALL WORK!",
+        "href": "https://www.niccolomiranda.com/work"
+      },
+      {
+        "text": "New\nWOW Concept is a the world’s first concept store based in Madrid revolutionizing retai",
+        "href": "https://www.niccolomiranda.com/work/wow-concept"
+      },
+      {
+        "text": "New\nThe Roger Hub is an immersive web experience showcasing the tennis-inspired 'On' sneak",
+        "href": "https://www.niccolomiranda.com/work/the-roger-hub"
+      },
+      {
+        "text": "Prada Employees online store is an eCommerce outlet gathering previous Prada's collection ",
+        "href": "https://www.niccolomiranda.com/work/prada"
+      },
+      {
+        "text": "ALL WORK",
+        "href": "https://www.niccolomiranda.com/work"
+      },
+      {
+        "text": "SITE OF THE DAY\nAWARDS\n9\nSITE OF THE MONTH\nWINNERS\n1\nFWA OF THE DAY\nAWARDS\n6\nACCLAIMED\nMEN",
+        "href": "https://www.niccolomiranda.com/about"
+      },
+      {
+        "text": "mentions & awards",
+        "href": "https://www.niccolomiranda.com/about"
+      },
+      {
+        "text": "AWWWARDS",
+        "href": "https://www.awwwards.com/niccolo.miranda"
+      },
+      {
+        "text": "mentions & awards",
+        "href": "https://www.niccolomiranda.com/about"
+      },
+      {
+        "text": "Studio BA",
+        "href": "https://brunoarizio.com/"
+      },
+      {
+        "text": "Adoratorio",
+        "href": "https://adoratorio.studio/"
+      },
+      {
+        "text": "New\nWOW Concept is a the world’s first concept store based in Madrid revolutionizing retai",
+        "href": "https://www.niccolomiranda.com/work/wow-concept"
+      },
+      {
+        "text": "ALL WORK!",
+        "href": "https://www.niccolomiranda.com/work"
+      },
+      {
+        "text": "New\nThe Roger Hub is an immersive web experience showcasing the tennis-inspired 'On' sneak",
+        "href": "https://www.niccolomiranda.com/work/the-roger-hub"
+      }
+    ],
+    "buttons": [],
+    "tabSequence": [
+      {
+        "tag": "A",
+        "text": "brand"
+      },
+      {
+        "tag": "A",
+        "text": "The Books of Ye is a conceptual NFT web experience depicting the five "
+      },
+      {
+        "tag": "A",
+        "text": "Om Swami is a spiritual leader, bestselling author and serial entrepre"
+      },
+      {
+        "tag": "A",
+        "text": "New\nAvroKO is an award-winning global design firm, established itself "
+      },
+      {
+        "tag": "A",
+        "text": "ALL WORK!"
+      }
+    ],
+    "afterWheel": {
+      "scrollY": 0,
+      "bodyHeight": 6240
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "heading": [
+        "Index",
+        "Work",
+        "About"
+      ]
+    }
+  },
+  {
+    "name": "jesper",
+    "url": "https://jesperlandberg.com/",
+    "errors": [],
+    "status": 200,
+    "title": "Jesper Landberg",
+    "firstText": "Jesper Landberg — design engineer\n\nJesper Landberg, Swedish design engineer, named Awwwards Independent of the Year in 2022 and 2024, building visually rich, motion-driven websites.\n\nUsually lead or sole developer, responsible for front-end architecture, animation, interaction and CMS, alongside international agencies and creative teams. Freelance, and available to studios and clients anywhere.\n\n77 awards — 30× Awwwards, 40× FWA, 3× Webby, 2× Lovie.\n\nFeatured work\nNathan Riley — Nathan is a UK-based digital creative specializing in art direction, surrealist 3D visuals, interactive experiences, and motion design.\nCasa Di Solare — Solare extends Nikolas Type‘s Font Catalogue with a timeless, hyper-useable quintessential variable font, suitable for a wide field of applications.\nThe Lookback — Digital capsule for Better Off® studio to document what inspired them and what they created over the last months/years.\nBook of Happiness — Helping leaders keep themselves and their people happy and mentally healthy.\nDogelon Mars — Follow the story of Dogelon Mars as he explores the greatest mysteries of the universe and seeks to return to the planet he once called home with the help of the friends he’s made during his intergalactic travels.\nGil Huybrecht — Gil Huybrecht is a Belgian digital designer and art director, based around Antwerp. He specializes in typography-heavy web design, art direction, interaction design, and branding.\nDiscoveryland — Partnered with Outpost and Discovery Land Company to create an immersive, storytelling brand experience that showcasing DLCs international portfolio and capabilities while acting as a seamless transition across their 23 properties.\nGriflan — Griflan is a creative studio at the intersection of design, strategy, and compelling storytelling, shaping brands that move culture and leave a lasting mark.\nElsewhere\nFull index — every project by name\nNewsletter\nInstagram\nX\nLinkedIn\njesper@alpacka.studio\nllms.txt — what this site is, and when to use it\n\nNathan Riley\n\nCasa Di Solare\n\nThe Lookback\n\nBook of Happiness\n\nDogelon Mars\n\nGil Huybrecht\n\nDiscoveryland\n\nGriflan\n\nJesper Landberg, Swedish design engineer, named Awwwards Independent of the Year in 2022 and 2024, building visually rich, motion-driven websites. Usually lead or sole developer, responsible for front-end architecture, animation, interaction and CMS, alongside international agencies and creative teams.\n\n77 AWARDS — 30× AWWWARDS, 40× FWA, 3× WEBBY, 2× LOVIE\n\nINSTAGRAM\nX\nLINKEDIN\nEMAIL\n\nAn occasional newsletter with insights and thoughts from a design engineer, drawn from over a decade of freelancing.\n\n​\nEmail address\n\nJESPER LANDBERG\nPROFILE\nFEATURED\n/\nFULL\nNEWSLETTER",
+    "links": [
+      {
+        "text": "Nathan Riley",
+        "href": "https://jesperlandberg.com/projects/nathan-riley"
+      },
+      {
+        "text": "Casa Di Solare",
+        "href": "https://jesperlandberg.com/projects/casa-di-solare"
+      },
+      {
+        "text": "The Lookback",
+        "href": "https://jesperlandberg.com/projects/the-lookback"
+      },
+      {
+        "text": "Book of Happiness",
+        "href": "https://jesperlandberg.com/projects/book-of-happiness"
+      },
+      {
+        "text": "Dogelon Mars",
+        "href": "https://jesperlandberg.com/projects/dogelon-mars"
+      },
+      {
+        "text": "Gil Huybrecht",
+        "href": "https://jesperlandberg.com/projects/gil-huybrecht"
+      },
+      {
+        "text": "Discoveryland",
+        "href": "https://jesperlandberg.com/projects/discoveryland"
+      },
+      {
+        "text": "Griflan",
+        "href": "https://jesperlandberg.com/projects/griflan"
+      },
+      {
+        "text": "Full index — every project by name",
+        "href": "https://jesperlandberg.com/full"
+      },
+      {
+        "text": "Newsletter",
+        "href": "https://jesperlandberg.com/newsletter"
+      },
+      {
+        "text": "Instagram",
+        "href": "https://www.instagram.com/jesperlandberg222/"
+      },
+      {
+        "text": "X",
+        "href": "https://x.com/jesper_alpacka"
+      },
+      {
+        "text": "LinkedIn",
+        "href": "https://www.linkedin.com/in/jesper-landberg-ba2984256/"
+      },
+      {
+        "text": "jesper@alpacka.studio",
+        "href": "mailto:jesper@alpacka.studio"
+      },
+      {
+        "text": "llms.txt — what this site is, and when to use it",
+        "href": "https://jesperlandberg.com/llms.txt"
+      },
+      {
+        "text": "INSTAGRAM",
+        "href": "https://www.instagram.com/jesperlandberg222/"
+      },
+      {
+        "text": "X",
+        "href": "https://x.com/jesper_alpacka"
+      },
+      {
+        "text": "LINKEDIN",
+        "href": "https://www.linkedin.com/in/jesper-landberg-ba2984256/"
+      },
+      {
+        "text": "EMAIL",
+        "href": "mailto:jesper@alpacka.studio"
+      },
+      {
+        "text": "JESPER LANDBERG",
+        "href": "https://jesperlandberg.com/"
+      },
+      {
+        "text": "FEATURED",
+        "href": "https://jesperlandberg.com/"
+      },
+      {
+        "text": "FULL",
+        "href": "https://jesperlandberg.com/full"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Subscribe",
+        "visible": true
+      },
+      {
+        "text": "PROFILE",
+        "visible": true
+      },
+      {
+        "text": "NEWSLETTER",
+        "visible": true
+      }
+    ],
+    "tabSequence": [
+      {
+        "tag": "A",
+        "text": "Nathan Riley"
+      },
+      {
+        "tag": "A",
+        "text": "Casa Di Solare"
+      },
+      {
+        "tag": "A",
+        "text": "The Lookback"
+      },
+      {
+        "tag": "A",
+        "text": "Book of Happiness"
+      },
+      {
+        "tag": "A",
+        "text": "Dogelon Mars"
+      }
+    ],
+    "afterWheel": {
+      "scrollY": 0,
+      "bodyHeight": 900
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "heading": [
+        "Jesper Landberg — design engineer"
+      ]
+    }
+  },
+  {
+    "name": "gionatan",
+    "url": "https://www.gionatannese.com/",
+    "errors": [],
+    "status": 200,
+    "title": "Gionatan Nese — Multi-Disciplinary Designer",
+    "firstText": "Creative Space\n1\nProjects\n2\nAbout\n3\nGN .D\nClick to enable audio\nGionatan Nese — Multi-Disciplinary Designer\n\nMulti-disciplinary designer based in Italy. Gionatan Nese crafts websites, brand identities, and visual experiences that leave an impression.\n\nSelected work\nTengile MalaMala Collection\n\nWebsite Design\n\nA new digital home for the Tengile MalaMala Collection, bringing together two distinctive names in South African safari. We created a refined, immersive website that balances MalaMala’s rich heritage with Tengile’s contemporary spirit, using considered typography, editorial structure and photography-led design to capture the character, landscape and unique sense of place of the collection.\n\nGionatan Nese, Website & Identity\n\nWebsite Design, Visual Identity\n\nThe personal branding and portfolio website explore the relationship between identity, design, and digital craftsmanship. Through a combination of refined interactions, immersive WebGL experiences, subtle 3D elements, and carefully curated typography, the project transforms a portfolio into a memorable digital experience that reflects both personality and creative vision.\n\nAnchor\n\nWebsite & Identity\n\nA brand identity for Anchor Apparel, from visual language to tone of voice, translated into a t-shirt line that brings the brand's personality to life.\n\nFerrari 330 P4 Concept\n\nDesign Exploration\n\nAn immersive digital tribute to the Ferrari 330 P4, reimagining the iconic racing car's heritage through storytelling, motion, and interaction.\n\nErica Basile\n\nCreative Direction\n\nA visual identity inspired by growth, tracing a seed into a flower across the pages to echo the book's themes of transformation.\n\nExplorations\nBlob — 3D Exploration\nAthena — 3D Design Exploration\nMinerals — 3D Design Explroation\nModercromo — 3D Design Exploration\nPalm92 — Brand Identity\nStefano Terraneo — Visual Identity\nTouchDesigner — Design Exploration\nClose\nGionatan\nNese\nMulti-Disciplinary\nDesigner\n\n080",
+    "links": [
+      {
+        "text": "Creative Space\n1",
+        "href": "https://www.gionatannese.com/"
+      },
+      {
+        "text": "Projects\n2",
+        "href": "https://www.gionatannese.com/projects"
+      },
+      {
+        "text": "About\n3",
+        "href": "https://www.gionatannese.com/about"
+      },
+      {
+        "text": "GN .D",
+        "href": "https://www.gionatannese.com/"
+      },
+      {
+        "text": "Tengile MalaMala Collection",
+        "href": "https://www.gionatannese.com/projects/TengileMalaMala"
+      },
+      {
+        "text": "Gionatan Nese, Website & Identity",
+        "href": "https://www.gionatannese.com/projects/gionatannese"
+      },
+      {
+        "text": "Anchor",
+        "href": "https://www.gionatannese.com/projects/anchor"
+      },
+      {
+        "text": "Ferrari 330 P4 Concept",
+        "href": "https://www.gionatannese.com/projects/ferrari"
+      },
+      {
+        "text": "Erica Basile",
+        "href": "https://www.gionatannese.com/projects/erica-basile"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Turn on sound",
+        "visible": true
+      }
+    ],
+    "tabSequence": [
+      {
+        "tag": "A",
+        "text": "Creative Space\n1"
+      },
+      {
+        "tag": "A",
+        "text": "Projects\n2"
+      },
+      {
+        "tag": "A",
+        "text": "About\n3"
+      },
+      {
+        "tag": "A",
+        "text": "GN .D"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Turn on sound"
+      }
+    ],
+    "afterWheel": {
+      "scrollY": 0,
+      "bodyHeight": 900
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "heading": [
+        "Gionatan Nese — Multi-Disciplinary Designer"
+      ]
+    }
+  }
+]

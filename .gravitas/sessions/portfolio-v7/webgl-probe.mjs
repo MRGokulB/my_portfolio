@@ -1,0 +1,3 @@
+import { chromium } from 'file:///D:/FreeLance/Nanded-Business-Websites-V3/node_modules/@playwright/test/index.mjs';
+for(const args of [['--enable-unsafe-swiftshader'],['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']]){
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args});const page=await browser.newPage();console.log(args,await page.evaluate(()=>{const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2');if(!gl)return{supported:false};const debug=gl.getExtension('WEBGL_debug_renderer_info');return{supported:true,renderer:debug&&gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)};}));await browser.close();}
