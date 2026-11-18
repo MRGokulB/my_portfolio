@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { NavLink, Link, useLocation, useOutlet } from "react-router-dom";
+import { NavLink, Link, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { archiveIdentity, archiveProjects } from "../../data/archivePortfolio";
 import ArchiveProvider from "./ArchiveProvider";
 import LensSwitch from "./LensSwitch";
 const routes = [
-  ["Folio", "/"],
-  ["Index", "/works"],
+  ["Cover", "/"],
+  ["Work", "/works"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];
@@ -18,7 +18,32 @@ function Shell() {
     header = useRef(null),
     previous = useRef(pathname);
   const reduced = useReducedMotion();
-  const workRoute = pathname === "/" || pathname.startsWith("/works");
+  const navigate = useNavigate();
+  const transition = useRef(null);
+  const pendingPrint = useRef(null);
+  const workRoute = pathname.startsWith("/works");
+  function openPrint(event) {
+    if (event.defaultPrevented || reduced || !document.startViewTransition ||
+        event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a');
+    if (!link || link.target || !link.hash.startsWith('#/works/')) return;
+    const destination = link.hash.slice(1);
+    const image = link.querySelector('img');
+    if (!image?.complete || !image.naturalWidth || pathname === destination || transition.current) return;
+    event.preventDefault();
+    image.style.viewTransitionName = 'selected-print';
+    const change = document.startViewTransition(() => new Promise((resolve) => {
+      image.style.removeProperty('view-transition-name');
+      pendingPrint.current = { destination, resolve };
+      navigate(destination);
+    }));
+    transition.current = change;
+    change.finished.finally(() => {
+      image.style.removeProperty('view-transition-name');
+      main.current?.querySelector('[data-study-image]')?.style.removeProperty('view-transition-name');
+      transition.current = null;
+    });
+  }
   useLayoutEffect(() => {
     const update = () =>
       document.documentElement.style.setProperty(
@@ -33,7 +58,7 @@ function Shell() {
       document.documentElement.style.removeProperty("--archive-header-height");
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const study = archiveProjects.find((p) => pathname === p.href);
     const page = routes.find(([, path]) => path === pathname)?.[0] || "Project";
     document.title = `${study?.title || page} — Gangaprasad Boddawar`;
@@ -41,6 +66,13 @@ function Shell() {
       scrollTo({ top: 0, behavior: "instant" });
       main.current?.focus({ preventScroll: true });
       previous.current = pathname;
+    }
+    const pending = pendingPrint.current;
+    if (pending) {
+      const incoming = main.current?.querySelector('[data-study-image]');
+      if (pending.destination === pathname && incoming) incoming.style.viewTransitionName = 'selected-print';
+      pendingPrint.current = null;
+      pending.resolve();
     }
   }, [pathname]);
   useEffect(() => {
@@ -79,7 +111,7 @@ function Shell() {
     };
   }, []);
   return (
-    <div className="archive-shell">
+    <div className="archive-shell cinema-shell">
       <a
         className="archive-skip"
         href="#archive-main"
@@ -92,9 +124,9 @@ function Shell() {
       </a>
       <header className="archive-header" ref={header}>
         <Link to="/" className="archive-brand">
-          <span aria-hidden="true">g/b</span>
+          <span className="cinema-brandmark" aria-hidden="true">gb.</span>
           <span>
-            Gangaprasad Boddawar<small>Full-stack & AI engineer</small>
+            Gangaprasad Boddawar<small>Independent portfolio</small>
           </span>
         </Link>
         <nav className="archive-dock" aria-label="Primary navigation">
@@ -117,12 +149,12 @@ function Shell() {
           </a>
         </div>
       </header>
-      <main ref={main} tabIndex={-1} id="archive-main">
+      <main ref={main} tabIndex={-1} id="archive-main" onClickCapture={openPrint}>
         <motion.div
           key={pathname}
           className="archive-route-content"
-          initial={reduced ? false : { opacity: 0.65, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reduced ? false : { opacity: 0.76 }}
+          animate={{ opacity: 1 }}
           transition={{
             duration: reduced ? 0 : 0.32,
             ease: [0.22, 1, 0.36, 1],
@@ -140,7 +172,7 @@ function Shell() {
         transition={{ duration: reduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
       />
       <footer className="archive-footer">
-        <span>Nanded, India / {new Date().getFullYear()}</span>
+        <span>GB. <i aria-hidden="true">/</i> Nanded, India <i aria-hidden="true">/</i> {new Date().getFullYear()}</span>
         <div>
           <a
             href={archiveIdentity.social.github}

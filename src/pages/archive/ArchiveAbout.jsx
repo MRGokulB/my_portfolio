@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Download, MapPin } from "lucide-react";
 import {
   archiveIdentity,
   archiveCareer,
@@ -8,12 +8,12 @@ import {
 
 export default function ArchiveAbout() {
   return (
-    <article className="archive-page about-page">
+    <article className="archive-page about-page cinema-inner">
       <header className="about-header">
         <div className="about-header-register">
-          <span>Open Archive / A little context</span>
+          <span>Profile / Nanded, India</span>
         </div>
-        <h1 className="about-title">The person behind the build.</h1>
+        <h1 className="about-title">Behind the <em>frame.</em></h1>
       </header>
 
       <section
@@ -22,20 +22,19 @@ export default function ArchiveAbout() {
       >
         <div className="about-letter-pane">
           <p className="about-lead">
-            I’m Gangaprasad, a full-stack and AI engineer based in Nanded,
-            Maharashtra. I like understanding the complete job: what someone
-            needs to do, the interface that helps them, and the systems that
-            make it work.
+            I’m Gangaprasad Boddawar. I build the part of a product you can
+            touch, and the systems you don’t see.
           </p>
           <p className="about-body-text">
-            That interest has taken me from Enclavia’s enterprise platform to
-            the visual learning environments of JavaScript Universe and DSA
-            Universe, and everyday services like Mane Mess.
+            At <Link to="/works/enclavia">Enclavia</Link> that means working
+            across React interfaces, AI services and cloud delivery. In
+            <Link to="/works/javascript-universe"> JavaScript Universe</Link>,
+            it means making something as abstract as a memory allocation visible.
           </p>
           <p className="about-body-text">
-            The work changes from project to project. My interest stays the
-            same: connecting the details well enough that the whole experience
-            feels clear.
+            I live in Nanded, Maharashtra. A project close to home is
+            <Link to="/works/mane-mess"> Mane Mess</Link>: meal subscriptions,
+            multilingual support and a QR code for the daily tiffin.
           </p>
           <div className="about-actions">
             <a
@@ -60,12 +59,17 @@ export default function ArchiveAbout() {
           aria-label="Portrait and location"
         >
           <figure className="about-portrait-figure">
+            <div className="cinema-profile-mask">
             <img
               src={archiveIdentity.portrait}
+              srcSet={[448,672,896].map(width => `${import.meta.env.BASE_URL}assets/cinema/portrait-${width}.webp ${width}w`).join(", ")}
+              sizes="(max-width: 768px) min(90vw, 432px), (max-width: 1660px) 38vw, 600px"
               alt="Gangaprasad Boddawar"
               className="about-portrait-img"
               loading="eager"
             />
+            <span aria-hidden="true">GB — PORTRAIT</span>
+            </div>
             <figcaption className="about-portrait-caption">
               <strong>{archiveIdentity.name}</strong>
               <span>{archiveIdentity.role}</span>
@@ -82,7 +86,7 @@ export default function ArchiveAbout() {
         <div className="about-section-header">
           <span className="about-section-idx">01</span>
           <div>
-            <h2 id="about-career-heading">Where I’ve worked</h2>
+            <h2 id="about-career-heading">Working history.</h2>
             <p className="about-section-sub">
               Product engineering and independent client work.
             </p>
@@ -122,7 +126,7 @@ export default function ArchiveAbout() {
         <div className="about-section-header">
           <span className="about-section-idx">02</span>
           <div>
-            <h2 id="about-edu-heading">A foundation to build on</h2>
+            <h2 id="about-edu-heading">Study notes.</h2>
             <p className="about-section-sub">
               Computer applications, followed by continued learning.
             </p>

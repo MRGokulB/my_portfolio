@@ -54,19 +54,22 @@ export default function ArchiveContact() {
   }
 
   return (
-    <section className="archive-page contact-page">
+    <section className="archive-page contact-page cinema-inner">
       <header className="contact-header">
         <div className="contact-header-register">
-          <span>Open Archive / Correspondence</span>
-          <span>Direct communication sheet</span>
+          <span>Contact / Correspondence</span>
+          <span>Nanded, India</span>
         </div>
-        <h1 className="contact-title">Start a conversation.</h1>
+        <div className="cinema-inner-head">
+          <h1 className="contact-title">Drop a <em>line.</em></h1>
+          <p>Have a role in mind, a product to build, or a question about the work? I’d like to hear it.</p>
+        </div>
       </header>
 
       <div className="contact-sheet-grid">
         <div className="contact-details-col">
           <div className="contact-email-card">
-            <span className="contact-card-label">Direct email</span>
+            <div className="cinema-note-head"><span className="contact-card-label">Direct email</span><span className="cinema-mail-mark" aria-hidden="true">GB</span></div>
             <a
               href={`mailto:${archiveIdentity.email}`}
               className="contact-email-link"
@@ -109,7 +112,7 @@ export default function ArchiveContact() {
             </div>
             <div>
               <strong>Nanded, Maharashtra, India</strong>
-              <p>Based in India, working with remote teams.</p>
+              <p>Remote collaboration, including US Eastern overlap.</p>
             </div>
           </div>
 
@@ -155,19 +158,13 @@ export default function ArchiveContact() {
             </ul>
           </div>
 
-          <div className="contact-notice-card">
-            <p>
-              Prefer to write here? The form opens a draft in your email app.
-              You can review it before sending.
-            </p>
-          </div>
         </div>
 
         <div className="contact-form-col">
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="contact-form-intro">
-              <h2>What do you have in mind?</h2>
-              <span>A role, a project, or a conversation.</span>
+              <h2>Compose a note.</h2>
+              <span>This opens a draft you can review in your email app.</span>
             </div>
 
             <div className="contact-field">

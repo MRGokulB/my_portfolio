@@ -1,16 +1,26 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import "../../styles/archive-index.css";
 import { archiveProjects } from "../../data/archivePortfolio";
 import FolioSurface from "../../components/archive/FolioSurface";
+import { useArchive } from "../../components/archive/archiveState";
 
 const categories = ["All work", "AI systems", "Full stack", "Interactive web"];
 
 export default function ArchiveWork() {
   const [activeFilter, setActiveFilter] = useState("All work");
   const [activeId, setActiveId] = useState(archiveProjects[0].id);
-  const [viewMode, setViewMode] = useState("list");
+  const [viewMode, setViewMode] = useState("sheet");
+  const { lens } = useArchive();
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1101px)");
+    const showDesktopIndex = ({ matches }) => {
+      if (matches) setViewMode((current) => current === "preview" ? "list" : current);
+    };
+    wide.addEventListener("change", showDesktopIndex);
+    return () => wide.removeEventListener("change", showDesktopIndex);
+  }, []);
 
   const filtered = useMemo(() => {
     if (activeFilter === "All work") return archiveProjects;
@@ -23,13 +33,16 @@ export default function ArchiveWork() {
   }, [filtered, activeId]);
 
   return (
-    <section className="archive-page work-page">
+    <section className="archive-page work-page cinema-inner">
       <header className="work-header">
         <div className="work-header-register">
-          <span>Open Archive / Complete Index</span>
-          <span>09 indexed engineering works</span>
+          <span>Project directory</span>
+          <span>01 — {String(archiveProjects.length).padStart(2, "0")}</span>
         </div>
-        <h1 className="work-title">The complete index.</h1>
+        <div className="cinema-inner-head">
+          <h1 className="work-title">Contact <em>sheet.</em></h1>
+          <p>From software that makes memory visible to a tiffin service in Nanded. Open a frame to see how the project works.</p>
+        </div>
         <div className="work-controls-bar">
           <div
             className="work-filter-group"
@@ -64,6 +77,14 @@ export default function ArchiveWork() {
           >
             <button
               type="button"
+              className={`work-view-btn ${viewMode === "sheet" ? "is-active" : ""}`}
+              aria-pressed={viewMode === "sheet"}
+              onClick={() => setViewMode("sheet")}
+            >
+              Sheet
+            </button>
+            <button
+              type="button"
               className={`work-view-btn ${viewMode === "list" ? "is-active" : ""}`}
               aria-pressed={viewMode === "list"}
               onClick={() => setViewMode("list")}
@@ -86,6 +107,38 @@ export default function ArchiveWork() {
         </div>
       </header>
 
+      {viewMode === "sheet" ? (
+        <ol className="cinema-sheet" aria-label="Project contact sheet">
+          {filtered.map((project, position) => (
+            <li key={project.id}>
+              <Link to={project.href} className="cinema-print">
+                <div className="cinema-print-image" data-private={!project.image}>
+                  {lens === "engineering" ? (
+                    <div className="cinema-print-notes">
+                      <span>Inside the build</span>
+                      <strong>{project.notes[0]}</strong>
+                      <p>{project.notes.slice(1).join(" / ")}</p>
+                    </div>
+                  ) : project.image ? (
+                    <img src={project.image} alt={project.imageAlt} loading={position < 2 ? "eager" : "lazy"} />
+                  ) : (
+                    <div className="cinema-print-notes">
+                      <span>Private project notes</span>
+                      <strong>{project.coverTitle}</strong>
+                    </div>
+                  )}
+                  <span className="cinema-print-tab" aria-hidden="true">GB / 0{project.index}</span>
+                </div>
+                <div className="cinema-print-caption">
+                  <div><span>{project.category}</span><h2>{project.title}</h2></div>
+                  <ArrowUpRight size={23} aria-hidden="true" />
+                </div>
+                <p className="cinema-print-intro">{project.intro}</p>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      ) : (
       <div className={`work-layout work-mode-${viewMode}`}>
         <div className="work-list-pane">
           <ol className="work-list" aria-label="Archive projects list">
@@ -189,6 +242,7 @@ export default function ArchiveWork() {
           </div>
         </aside>
       </div>
+      )}
     </section>
   );
 }

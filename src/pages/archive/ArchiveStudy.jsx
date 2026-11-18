@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight, Mail } from "lucide-react";
 import { archiveProjects, archiveIdentity } from "../../data/archivePortfolio";
 import FolioSurface from "../../components/archive/FolioSurface";
+import MemoryTrace from "../../components/cinema/MemoryTrace";
 
 export default function ArchiveStudy() {
   const { slug } = useParams();
@@ -25,14 +26,14 @@ export default function ArchiveStudy() {
       <section className="archive-page study-page study-missing">
         <header className="study-missing-header">
           <div className="study-register-label">
-            <span>Open Archive / Error</span>
+            <span>Project directory</span>
             <span>Record not located</span>
           </div>
           <h1 className="study-missing-title">Project record not found.</h1>
         </header>
         <p className="study-missing-text">
           The requested project record &ldquo;{slug}&rdquo; is not part of the
-          Open Archive.
+          project directory.
         </p>
         <div className="study-missing-actions">
           <Link to="/works" className="archive-button">
@@ -47,7 +48,7 @@ export default function ArchiveStudy() {
   const nextProject = archiveProjects[nextIndex];
 
   return (
-    <article className="archive-page study-page">
+    <article className="archive-page study-page cinema-inner">
       <div className="study-layout">
         <aside
           className="study-register-pane"
@@ -87,16 +88,18 @@ export default function ArchiveStudy() {
           <header className="study-header">
             <div className="study-header-meta">
               <span>
-                Project 0{project.index} of 0{archiveProjects.length}
+                Case study / 0{project.index} of 0{archiveProjects.length}
               </span>
               <span className="study-header-cat">{project.category}</span>
             </div>
-            <h1 className="study-title">{project.title}</h1>
+            <div className="cinema-study-lead">
+              <h1 className="study-title">{project.title}</h1>
+              <p>{project.intro}</p>
+            </div>
             <div className="study-summary">
               <p className="study-role-line">
                 <strong>Role:</strong> {project.role}
               </p>
-              <p className="study-delivery-line">{project.delivery}</p>
             </div>
             <div className="study-actions-bar">
               {project.liveUrl && (
@@ -133,27 +136,30 @@ export default function ArchiveStudy() {
             </div>
           </header>
 
-          <section
+          <figure
             className="study-artifact-section"
             aria-label="Project artifact"
           >
-            <div className="study-artifact-frame">
-              <FolioSurface project={project} depth={false} />
+            <div className="study-artifact-frame" data-study-image>
+              <span className="cinema-gate-label" aria-hidden="true">GB : 0{project.index}<i /> PROJECT PLATE</span>
+              <FolioSurface project={project} depth={slug === "enclavia"} priority />
             </div>
-            <div className="study-evidence-bar">
+            <figcaption className="study-evidence-bar">
               <span className="study-evidence-label">
                 Evidence / {project.evidenceLabel}
               </span>
               <p className="study-evidence-note">{project.captureNote}</p>
-            </div>
-          </section>
+            </figcaption>
+          </figure>
+
+          {slug === "javascript-universe" && <MemoryTrace />}
 
           <div className="study-body-flow">
             <section
               className="study-flow-section"
               aria-labelledby="study-problem-heading"
             >
-              <h2 id="study-problem-heading">The engineering problem</h2>
+              <h2 id="study-problem-heading">The brief</h2>
               <p className="study-flow-text">{project.problem}</p>
             </section>
 
@@ -161,7 +167,7 @@ export default function ArchiveStudy() {
               className="study-flow-section"
               aria-labelledby="study-contrib-heading"
             >
-              <h2 id="study-contrib-heading">My technical contribution</h2>
+              <h2 id="study-contrib-heading">What I built</h2>
               <ul className="study-bullet-list">
                 {project.contribution.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -174,7 +180,7 @@ export default function ArchiveStudy() {
               aria-labelledby="study-choices-heading"
             >
               <h2 id="study-choices-heading">
-                Architectural & engineering choices
+                Decisions that mattered
               </h2>
               <ul className="study-bullet-list">
                 {project.decisions.map((item, idx) => (
@@ -200,7 +206,7 @@ export default function ArchiveStudy() {
 
           <footer className="study-footer-nav">
             <div className="study-next-card">
-              <span className="study-next-label">Next study in archive</span>
+              <span className="study-next-label">Next frame</span>
               <Link to={nextProject.href} className="study-next-link">
                 <div className="study-next-info">
                   <span className="study-next-meta">
