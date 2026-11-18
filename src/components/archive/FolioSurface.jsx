@@ -133,7 +133,7 @@ export default function FolioSurface({
           clipPath: build ? "inset(0 0 0 66%)" : "inset(0 0 0 0)",
           scale: build ? 1.04 : 1,
         }}
-        transition={{ duration: reduced ? 0 : 0.7, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         {project.image ? (
           <img
@@ -172,8 +172,8 @@ export default function FolioSurface({
         initial={false}
         animate={{ opacity: build ? 1 : 0, x: build ? 0 : -20 }}
         transition={{
-          duration: reduced ? 0 : 0.4,
-          delay: build && !reduced ? 0.2 : 0,
+          duration: reduced ? 0 : 0.3,
+          delay: build && !reduced ? 0.1 : 0,
         }}
         aria-hidden={!build}
       >

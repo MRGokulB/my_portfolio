@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import {
   motion,
   useReducedMotion,
+  useSpring,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -16,16 +17,17 @@ export default function LayeredIntro() {
     target: host,
     offset: ["start start", "end end"],
   });
-  const titleY = useTransform(p, [0, 0.55], ["0%", "-145%"]),
-    titleOpacity = useTransform(p, [0, 0.28, 0.5], [1, 1, 0]);
-  const artY = useTransform(p, [0, 0.65], ["0%", "-95%"]),
-    artRotate = useTransform(p, [0, 0.65], [-9, 18]),
-    artScale = useTransform(p, [0, 0.65], [1, 1.35]),
-    artOpacity = useTransform(p, [0, 0.35, 0.65], [1, 1, 0]);
-  const plateY = useTransform(p, [0.12, 0.6], ["160%", "0%"]),
-    plateRotate = useTransform(p, [0.12, 0.6], [12, 0]);
-  const noteY = useTransform(p, [0.3, 0.65], [45, 0]),
-    noteOpacity = useTransform(p, [0.3, 0.58], [0, 1]);
+  const progress = useSpring(p, { stiffness: 150, damping: 30, mass: 0.65 });
+  const titleY = useTransform(progress, [0, 0.5], ["0%", "-125%"]),
+    titleOpacity = useTransform(progress, [0, 0.2, 0.44], [1, 1, 0]);
+  const artY = useTransform(progress, [0, 0.6], ["0%", "-75%"]),
+    artRotate = useTransform(progress, [0, 0.6], [-6, 9]),
+    artScale = useTransform(progress, [0, 0.6], [1, 1.12]),
+    artOpacity = useTransform(progress, [0, 0.25, 0.57], [1, 1, 0]);
+  const plateY = useTransform(progress, [0.1, 0.6], ["150%", "0%"]),
+    plateRotate = useTransform(progress, [0.1, 0.6], [7, 0]);
+  const noteY = useTransform(progress, [0.38, 0.68], [24, 0]),
+    noteOpacity = useTransform(progress, [0.38, 0.65], [0, 1]);
   const project = archiveProjects[0];
   return (
     <section
@@ -77,6 +79,10 @@ export default function LayeredIntro() {
                 e.preventDefault();
                 const intro = host.current;
                 const desktop = matchMedia("(min-width:761px)").matches;
+                const headerOffset =
+                  document
+                    .querySelector(".archive-header")
+                    .getBoundingClientRect().height + 20;
                 const top =
                   !reduced && desktop
                     ? intro.offsetTop + intro.offsetHeight - innerHeight - 160
@@ -84,7 +90,7 @@ export default function LayeredIntro() {
                         .querySelector(".intro-product-plane")
                         .getBoundingClientRect().top +
                       scrollY -
-                      140;
+                      headerOffset;
                 scrollTo({ top, behavior: reduced ? "instant" : "smooth" });
               }}
             >
@@ -96,7 +102,12 @@ export default function LayeredIntro() {
           className="intro-product-plane"
           style={reduced ? {} : { y: plateY, rotate: plateRotate }}
         >
-          <FolioSurface project={project} depth priority storyProgress={p} />
+          <FolioSurface
+            project={project}
+            depth
+            priority
+            storyProgress={progress}
+          />
           <div className="intro-product-register">
             <h2>Enclavia.ai</h2>
             <Link to={project.href}>

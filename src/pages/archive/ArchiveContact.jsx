@@ -9,6 +9,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { archiveIdentity } from "../../data/archivePortfolio";
+const [emailName, emailDomain] = archiveIdentity.email.split("@");
 
 export default function ArchiveContact() {
   const [name, setName] = useState("");
@@ -70,7 +71,10 @@ export default function ArchiveContact() {
               href={`mailto:${archiveIdentity.email}`}
               className="contact-email-link"
             >
-              {archiveIdentity.email}
+              <span>
+                {emailName}
+                <wbr />@{emailDomain}
+              </span>
               <ArrowUpRight size={22} aria-hidden="true" />
             </a>
             <div className="contact-copy-row">

@@ -1,0 +1,35 @@
+{
+  "mode": "implement",
+  "objective": "Refine the complete Open Archive portfolio, preserving the previous porcelain/graphite/cobalt palette as requested after the user's review, with a light hero and improvements from fresh visual, navigation, motion and accessibility audits.",
+  "planning_policy": {
+    "planning": "compact",
+    "context_depth": "dependency",
+    "verification_depth": "impact",
+    "delegation": "Gemini 3.8 Flash High for bounded Index interaction; independent read-only visual reviewer",
+    "reason_codes": [
+      "full-site-color-system",
+      "mobile-index-interaction",
+      "preserve-established-creative-concept"
+    ]
+  },
+  "allowed_write_scope": [
+    "D:/FreeLance/Portfolio-Archive/",
+    "D:/FreeLance/Portfolio-Mineral-Gemini/",
+    "D:/FreeLance/Portfolio/.agent-bridge/local/"
+  ],
+  "acceptance_criteria": [
+    "Preserve original Open Archive on its branch and keep original/coordinator and business projects untouched.",
+    "Restore the user's preferred previous porcelain/graphite/cobalt palette and original artwork; keep a light hero background in response to the dislike of the full blue field. Read the user's Antigravity copy of shrut-uiux and refine transitions.",
+    "Refine the existing complete folio concept using actual audit findings; keep real facts, source/live links and accessible native navigation.",
+    "Make Index preview usable on touch without requiring hover or scrolling past nine links; retain desktop focus/hover preview and real study links.",
+    "Keep actual WebGL, lens, flat view, reduced motion and fallback behavior working; improve any demonstrated issues without gratuitous effects.",
+    "Fresh lint/build, responsive primary routes and all studies, palette contrast, axe, keyboard/touch/form/lens/3D checks and actual rendered review supply evidence."
+  ],
+  "non_goals": [
+    "Reinvent project data",
+    "Add unnecessary dependencies",
+    "Public deployment",
+    "Guaranteed award",
+    "Change global model/permission settings"
+  ]
+}

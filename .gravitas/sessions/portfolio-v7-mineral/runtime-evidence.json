@@ -1,0 +1,813 @@
+{
+  "completed": "2026-11-18T06:01:19.939Z",
+  "base": "http://127.0.0.1:3044/my_portfolio/",
+  "totals": {
+    "checks": 77,
+    "passed": 77,
+    "failed": 0,
+    "axeScans": 14,
+    "axeViolations": 0
+  },
+  "checks": [
+    {
+      "name": "home / 320px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "works / 320px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "about / 320px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "contact / 320px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "home / 390px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "works / 390px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "about / 390px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "contact / 390px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "home / 768px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "works / 768px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "about / 768px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "contact / 768px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "home / 1024px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "works / 1024px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "about / 1024px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "contact / 1024px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1024,
+        "document": 1024,
+        "body": 1024,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "home / 1280px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "works / 1280px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "about / 1280px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "contact / 1280px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "home / 1440px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "works / 1440px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "about / 1440px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "contact / 1440px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "home / 1920px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "works / 1920px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "about / 1920px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "contact / 1920px: heading, images, overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 1920,
+        "document": 1920,
+        "body": 1920,
+        "h1": 1,
+        "badImages": []
+      }
+    },
+    {
+      "name": "enclavia / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://enclavia.ai/"
+        ]
+      }
+    },
+    {
+      "name": "javascript-universe / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://hub-bay-six-16.vercel.app/",
+          "https://github.com/MRGokulB/js-mastery"
+        ]
+      }
+    },
+    {
+      "name": "mane-mess / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://manemess.in/"
+        ]
+      }
+    },
+    {
+      "name": "proposal-capture / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "mailto:boddawargokul@gmail.com?subject=Technical%20inquiry%3A%20Proposal%20Capture"
+        ]
+      }
+    },
+    {
+      "name": "dsa-universe / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://home-two-rust.vercel.app/",
+          "https://github.com/MRGokulB/dsa-universe"
+        ]
+      }
+    },
+    {
+      "name": "advertisement-compliance / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "mailto:boddawargokul@gmail.com?subject=Technical%20inquiry%3A%20Advertisement%20Compliance"
+        ]
+      }
+    },
+    {
+      "name": "gps-management / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "mailto:boddawargokul@gmail.com?subject=Technical%20inquiry%3A%20GPS%20Management"
+        ]
+      }
+    },
+    {
+      "name": "herbs-magic / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://www.theherbsmagic.com/"
+        ]
+      }
+    },
+    {
+      "name": "gcon-nanded / 390px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://gconnanded.in/"
+        ]
+      }
+    },
+    {
+      "name": "enclavia / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://enclavia.ai/"
+        ]
+      }
+    },
+    {
+      "name": "javascript-universe / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://hub-bay-six-16.vercel.app/",
+          "https://github.com/MRGokulB/js-mastery"
+        ]
+      }
+    },
+    {
+      "name": "mane-mess / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://manemess.in/"
+        ]
+      }
+    },
+    {
+      "name": "proposal-capture / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "mailto:boddawargokul@gmail.com?subject=Technical%20inquiry%3A%20Proposal%20Capture"
+        ]
+      }
+    },
+    {
+      "name": "dsa-universe / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://home-two-rust.vercel.app/",
+          "https://github.com/MRGokulB/dsa-universe"
+        ]
+      }
+    },
+    {
+      "name": "advertisement-compliance / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "mailto:boddawargokul@gmail.com?subject=Technical%20inquiry%3A%20Advertisement%20Compliance"
+        ]
+      }
+    },
+    {
+      "name": "gps-management / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "mailto:boddawargokul@gmail.com?subject=Technical%20inquiry%3A%20GPS%20Management"
+        ]
+      }
+    },
+    {
+      "name": "herbs-magic / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://www.theherbsmagic.com/"
+        ]
+      }
+    },
+    {
+      "name": "gcon-nanded / 1440px: full study and exact actions",
+      "passed": true,
+      "detail": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "h1": 1,
+        "badImages": [],
+        "links": [
+          "https://gconnanded.in/"
+        ]
+      }
+    },
+    {
+      "name": "Phone project register is a keyboard-operated disclosure",
+      "passed": true
+    },
+    {
+      "name": "Scroll story changes independent layers and ends in actual evidence",
+      "passed": true,
+      "detail": {
+        "before": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "after": {
+          "transform": "matrix(1, 0, 0, 1, 0, -1020)",
+          "opacity": "0"
+        },
+        "artifact": {
+          "x": 57.59375,
+          "y": 181.90625,
+          "width": 907.1875,
+          "height": 587.515625
+        }
+      }
+    },
+    {
+      "name": "Skip introduction reaches visible project without changing route",
+      "passed": true,
+      "detail": {
+        "x": 57.59375,
+        "y": 181.90625,
+        "width": 907.1875,
+        "height": 587.515625
+      }
+    },
+    {
+      "name": "Persistent lens materially recomposes Home, Index and Study",
+      "passed": true,
+      "detail": {
+        "clip": "inset(0px 0px 0px 66%)",
+        "persisted": true
+      }
+    },
+    {
+      "name": "Index filters count actual rows; keyboard focus changes named preview",
+      "passed": true
+    },
+    {
+      "name": "Sticky chrome does not obscure focused form controls",
+      "passed": true
+    },
+    {
+      "name": "Contact validates then opens correctly encoded email draft",
+      "passed": true,
+      "detail": {
+        "encodedDraft": true
+      }
+    },
+    {
+      "name": "Clipboard rejection exposes manual recovery",
+      "passed": true
+    },
+    {
+      "name": "Unknown record and real PDF retain recovery paths",
+      "passed": true
+    },
+    {
+      "name": "Actual WebGL, changing fold, bounded pointer and idle rendering",
+      "passed": true,
+      "detail": {
+        "first": 0.124,
+        "second": 0.062,
+        "idleRAF": 0
+      }
+    },
+    {
+      "name": "Flat view can return to working WebGL",
+      "passed": true
+    },
+    {
+      "name": "Actual context loss reveals original image and keeps lens usable",
+      "passed": true
+    },
+    {
+      "name": "reduced: static artifact and optional depth remain usable",
+      "passed": true
+    },
+    {
+      "name": "unavailable: static artifact and optional depth remain usable",
+      "passed": true
+    },
+    {
+      "name": "phone: static artifact and optional depth remain usable",
+      "passed": true
+    },
+    {
+      "name": "No JavaScript still exposes email and résumé",
+      "passed": true
+    },
+    {
+      "name": "axe home / 390px",
+      "passed": true
+    },
+    {
+      "name": "axe works / 390px",
+      "passed": true
+    },
+    {
+      "name": "axe about / 390px",
+      "passed": true
+    },
+    {
+      "name": "axe contact / 390px",
+      "passed": true
+    },
+    {
+      "name": "axe works/enclavia / 390px",
+      "passed": true
+    },
+    {
+      "name": "axe works/proposal-capture / 390px",
+      "passed": true
+    },
+    {
+      "name": "axe works/javascript-universe / 390px",
+      "passed": true
+    },
+    {
+      "name": "axe home / 1440px",
+      "passed": true
+    },
+    {
+      "name": "axe works / 1440px",
+      "passed": true
+    },
+    {
+      "name": "axe about / 1440px",
+      "passed": true
+    },
+    {
+      "name": "axe contact / 1440px",
+      "passed": true
+    },
+    {
+      "name": "axe works/enclavia / 1440px",
+      "passed": true
+    },
+    {
+      "name": "axe works/proposal-capture / 1440px",
+      "passed": true
+    },
+    {
+      "name": "axe works/javascript-universe / 1440px",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "works",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "about",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "contact",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "works/enclavia",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "works/proposal-capture",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "works/javascript-universe",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "works",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "about",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "contact",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "works/enclavia",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "works/proposal-capture",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "works/javascript-universe",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Chromium automation is not physical-device GPU testing or a full accessibility conformance audit.",
+    "Email draft navigation is tested; actual delivery depends on the visitor’s email client."
+  ],
+  "verdict": "PASS"
+}

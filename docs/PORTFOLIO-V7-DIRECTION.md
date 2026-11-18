@@ -1,5 +1,7 @@
 # Open Archive / inside the work
 
+Current refinement (`feat/portfolio-v7-refined-motion`): the user's preferred porcelain/graphite/cobalt system remains, with a light hero, clearer artwork/type separation, navigation in the sticky header, gentler scroll/lens choreography and short content entrances. Touch Index has explicit List/Preview controls. See the [refinement audit](../.gravitas/sessions/portfolio-v7-mineral/AUDIT.md) for the current implementation and verification; the original concept below is preserved as its design record.
+
 The prior version retained a familiar introduction, demonstration, index, split features and contact band. This version changes the reading structure. An authored layered scroll cover opens the folio: an original GB sculpture passes behind monumental type, an actual Enclavia capture enters the foreground, and the engineering contribution is revealed. Native scrolling drives bounded transforms frame by frame. A visible skip and ordinary navigation keep the project evidence immediately reachable.
 
 Three different routes were considered: a typographic map of shared engineering responsibilities (interesting but too diagrammatic), a cinematic fictional software city (unrelated decoration and invented proof), and a layered open folio. Choose the folio: the actual products and the work beneath them become the material. The generated monogram is clearly brand illustration, never product evidence.

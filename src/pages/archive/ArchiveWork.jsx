@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
+import "../../styles/archive-index.css";
 import { archiveProjects } from "../../data/archivePortfolio";
 import FolioSurface from "../../components/archive/FolioSurface";
 
@@ -9,6 +10,7 @@ const categories = ["All work", "AI systems", "Full stack", "Interactive web"];
 export default function ArchiveWork() {
   const [activeFilter, setActiveFilter] = useState("All work");
   const [activeId, setActiveId] = useState(archiveProjects[0].id);
+  const [viewMode, setViewMode] = useState("list");
 
   const filtered = useMemo(() => {
     if (activeFilter === "All work") return archiveProjects;
@@ -55,6 +57,28 @@ export default function ArchiveWork() {
               </button>
             ))}
           </div>
+          <div
+            className="work-view-selector"
+            role="group"
+            aria-label="Index view mode"
+          >
+            <button
+              type="button"
+              className={`work-view-btn ${viewMode === "list" ? "is-active" : ""}`}
+              aria-pressed={viewMode === "list"}
+              onClick={() => setViewMode("list")}
+            >
+              List
+            </button>
+            <button
+              type="button"
+              className={`work-view-btn ${viewMode === "preview" ? "is-active" : ""}`}
+              aria-pressed={viewMode === "preview"}
+              onClick={() => setViewMode("preview")}
+            >
+              Preview
+            </button>
+          </div>
           <span className="work-count" role="status" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? "project" : "projects"}{" "}
             indexed
@@ -62,7 +86,7 @@ export default function ArchiveWork() {
         </div>
       </header>
 
-      <div className="work-layout">
+      <div className={`work-layout work-mode-${viewMode}`}>
         <div className="work-list-pane">
           <ol className="work-list" aria-label="Archive projects list">
             {filtered.map((project) => {
@@ -100,6 +124,33 @@ export default function ArchiveWork() {
           aria-label="Selected project preview"
         >
           <div className="work-preview-sticky">
+            <div className="work-preview-select-wrap">
+              <label
+                htmlFor="work-project-select"
+                className="work-preview-select-label"
+              >
+                Choose a project
+              </label>
+              <select
+                id="work-project-select"
+                className="work-preview-select"
+                value={activeProject.id}
+                onChange={(e) => {
+                  const match = filtered.find(
+                    (p) => String(p.id) === e.target.value,
+                  );
+                  if (match) {
+                    setActiveId(match.id);
+                  }
+                }}
+              >
+                {filtered.map((project) => (
+                  <option key={project.id} value={project.id}>
+                    0{project.index} · {project.title}
+                  </option>
+                ))}
+              </select>
+            </div>
             <div className="work-preview-meta">
               <span>Active artifact</span>
               <span>{activeProject.evidenceLabel}</span>

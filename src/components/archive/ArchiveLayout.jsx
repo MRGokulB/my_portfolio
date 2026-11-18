@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, Link, useLocation, useOutlet } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -15,9 +15,24 @@ function Shell() {
   const { pathname } = useLocation(),
     outlet = useOutlet(),
     main = useRef(null),
+    header = useRef(null),
     previous = useRef(pathname);
   const reduced = useReducedMotion();
   const workRoute = pathname === "/" || pathname.startsWith("/works");
+  useLayoutEffect(() => {
+    const update = () =>
+      document.documentElement.style.setProperty(
+        "--archive-header-height",
+        `${header.current.offsetHeight}px`,
+      );
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header.current);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--archive-header-height");
+    };
+  }, []);
   useEffect(() => {
     const study = archiveProjects.find((p) => pathname === p.href);
     const page = routes.find(([, path]) => path === pathname)?.[0] || "Project";
@@ -75,13 +90,21 @@ function Shell() {
       >
         Skip to content
       </a>
-      <header className="archive-header">
+      <header className="archive-header" ref={header}>
         <Link to="/" className="archive-brand">
           <span aria-hidden="true">g/b</span>
           <span>
             Gangaprasad Boddawar<small>Full-stack & AI engineer</small>
           </span>
         </Link>
+        <nav className="archive-dock" aria-label="Primary navigation">
+          {routes.map(([label, path], index) => (
+            <NavLink key={path} to={path} end={path === "/"}>
+              <span aria-hidden="true">0{index + 1}</span>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
         <div className="archive-header-tools">
           {workRoute && <LensSwitch />}
           <a
@@ -95,24 +118,27 @@ function Shell() {
         </div>
       </header>
       <main ref={main} tabIndex={-1} id="archive-main">
-        {outlet}
+        <motion.div
+          key={pathname}
+          className="archive-route-content"
+          initial={reduced ? false : { opacity: 0.65, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: reduced ? 0 : 0.32,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          {outlet}
+        </motion.div>
       </main>
       <motion.div
         key={pathname}
-        className="archive-route-curtain"
+        className="archive-route-progress"
         aria-hidden="true"
-        initial={{ scaleY: reduced ? 0 : 1 }}
-        animate={{ scaleY: 0 }}
-        transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+        initial={{ scaleX: 0, opacity: 0 }}
+        animate={{ scaleX: 1, opacity: [0, 1, 0] }}
+        transition={{ duration: reduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
       />
-      <nav className="archive-dock" aria-label="Primary navigation">
-        {routes.map(([label, path], index) => (
-          <NavLink key={path} to={path} end={path === "/"}>
-            <span aria-hidden="true">0{index + 1}</span>
-            {label}
-          </NavLink>
-        ))}
-      </nav>
       <footer className="archive-footer">
         <span>Nanded, India / {new Date().getFullYear()}</span>
         <div>

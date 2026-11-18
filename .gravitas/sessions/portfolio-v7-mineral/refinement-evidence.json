@@ -1,0 +1,221 @@
+{
+  "completed": "2026-11-18T06:01:05.870Z",
+  "totals": {
+    "checks": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "Preferred palette restored; light hero and original cobalt illustration",
+      "passed": true,
+      "detail": {
+        "paper": "lab(97.6723% -.330746 -1.4709)",
+        "accent": "lab(37.2018% 34.6298 -84.7037)",
+        "hero": "lab(97.6723 -0.330746 -1.4709)"
+      }
+    },
+    {
+      "name": "Rendered palette roles meet text and focus contrast",
+      "passed": true,
+      "detail": [
+        {
+          "pair": "ink/paper",
+          "ratio": 17.20828760118929,
+          "min": 4.5
+        },
+        {
+          "pair": "muted/paper",
+          "ratio": 7.368317801580991,
+          "min": 4.5
+        },
+        {
+          "pair": "accent/paper",
+          "ratio": 6.4139931221472715,
+          "min": 4.5
+        },
+        {
+          "pair": "white/accent",
+          "ratio": 6.703824415343033,
+          "min": 4.5
+        },
+        {
+          "pair": "ink/panel",
+          "ratio": 15.195233761851162,
+          "min": 4.5
+        },
+        {
+          "pair": "muted/panel",
+          "ratio": 6.506359843665935,
+          "min": 4.5
+        },
+        {
+          "pair": "dark-muted/dark",
+          "ratio": 9.095881410716213,
+          "min": 4.5
+        },
+        {
+          "pair": "accent-soft/accent",
+          "ratio": 4.724865231493033,
+          "min": 4.5
+        },
+        {
+          "pair": "focus/paper",
+          "ratio": 7.293247752481806,
+          "min": 3
+        }
+      ]
+    },
+    {
+      "name": "Fonts work with all external requests blocked",
+      "passed": true,
+      "detail": [
+        "http://127.0.0.1:3044/my_portfolio/assets/fonts/barlow-condensed-600.woff2",
+        "http://127.0.0.1:3044/my_portfolio/assets/fonts/dm-sans-400.woff2"
+      ]
+    },
+    {
+      "name": "Header navigation has no overlap / 320px",
+      "passed": true,
+      "detail": {
+        "header": 171,
+        "configured": 171,
+        "document": 320,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 390px",
+      "passed": true,
+      "detail": {
+        "header": 171,
+        "configured": 171,
+        "document": 390,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 768px",
+      "passed": true,
+      "detail": {
+        "header": 131,
+        "configured": 131,
+        "document": 768,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 1100px",
+      "passed": true,
+      "detail": {
+        "header": 131,
+        "configured": 131,
+        "document": 1100,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 1101px",
+      "passed": true,
+      "detail": {
+        "header": 84,
+        "configured": 84,
+        "document": 1101,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 1150px",
+      "passed": true,
+      "detail": {
+        "header": 84,
+        "configured": 84,
+        "document": 1150,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 1280px",
+      "passed": true,
+      "detail": {
+        "header": 84,
+        "configured": 84,
+        "document": 1280,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 1440px",
+      "passed": true,
+      "detail": {
+        "header": 84,
+        "configured": 84,
+        "document": 1440,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Header navigation has no overlap / 1920px",
+      "passed": true,
+      "detail": {
+        "header": 84,
+        "configured": 84,
+        "document": 1920,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "Phone skip clears the measured sticky header",
+      "passed": true,
+      "detail": {
+        "header": 171,
+        "artifact": 191
+      }
+    },
+    {
+      "name": "Touch List/Preview supports selection, filtering and direct studies",
+      "passed": true,
+      "detail": {
+        "retainedProject": "JavaScript Universe"
+      }
+    },
+    {
+      "name": "Desktop retains both panes after phone mode changes; preview actually sticks",
+      "passed": true,
+      "detail": {
+        "header": 84,
+        "preview": 104
+      }
+    },
+    {
+      "name": "Route transitions settle without a full-screen overlay",
+      "passed": true,
+      "detail": {
+        "progressHeight": 2,
+        "progressOpacity": "0",
+        "contentOpacity": "1",
+        "contentTransform": "none",
+        "scroll": 0,
+        "focus": "archive-main"
+      }
+    },
+    {
+      "name": "Phone email uses an intentional break without orphan characters",
+      "passed": true,
+      "detail": {
+        "scroll": 302,
+        "client": 302
+      }
+    },
+    {
+      "name": "Reduced motion bypasses route entrance and scroll spring presentation",
+      "passed": true
+    },
+    {
+      "name": "No uncaught errors during refinement flows",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "verdict": "PASS"
+}

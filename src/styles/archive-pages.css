@@ -139,10 +139,11 @@
 }
 .work-preview-pane {
   position: relative;
+  align-self: stretch;
 }
 .work-preview-sticky {
   position: sticky;
-  top: 104px;
+  top: calc(var(--archive-header-height, 84px) + 20px);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -594,6 +595,11 @@
 .contact-email-link:hover {
   color: var(--archive-blue);
 }
+.contact-email-link > span {
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .contact-copy-row {
   display: flex;
   align-items: center;
@@ -813,7 +819,7 @@
 }
 .study-register-pane {
   position: sticky;
-  top: 104px;
+  top: calc(var(--archive-header-height, 84px) + 20px);
   display: flex;
   flex-direction: column;
   gap: 16px;

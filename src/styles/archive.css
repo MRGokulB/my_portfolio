@@ -5,18 +5,25 @@
   --archive-ink: oklch(20% 0.012 255);
   --archive-muted: oklch(44% 0.014 255);
   --archive-rule: oklch(80% 0.012 255);
-  --archive-blue: oklch(49% 0.24 265);
-  --archive-blue-light: oklch(88% 0.03 265);
-  --archive-blue-ink: oklch(98% 0.004 255);
+  --archive-accent: oklch(49% 0.24 265);
+  --archive-accent-soft: oklch(88% 0.03 265);
+  --archive-cover: var(--archive-paper);
+  --archive-cover-ink: var(--archive-ink);
+  --archive-panel: oklch(94% 0.018 265);
+  --archive-record: var(--archive-accent);
+  --archive-record-ink: var(--archive-white);
+  --archive-record-rule: var(--archive-accent-soft);
+  --archive-record-muted: var(--archive-accent-soft);
   --archive-wash: oklch(92% 0.016 255);
   --archive-dark: oklch(18% 0.014 255);
   --archive-dark-muted: oklch(77% 0.012 255);
   --archive-dark-rule: oklch(42% 0.012 255);
   --archive-error: oklch(44% 0.18 25);
   --archive-focus: oklch(46% 0.23 265);
-  --archive-dock-shadow: oklch(10% 0.01 255 / 0.14);
-  --archive-dock-selected: oklch(27% 0.012 255);
-  --archive-dock-hover: oklch(32% 0.015 255);
+  --archive-shadow: oklch(10% 0.01 255 / 0.1);
+  --archive-blue: var(--archive-accent);
+  --archive-blue-light: var(--archive-accent-soft);
+  --archive-blue-ink: var(--archive-white);
   --archive-display: "Barlow Condensed", Impact, sans-serif;
   --archive-body: "DM Sans", Arial, sans-serif;
   --archive-gap: clamp(24px, 4vw, 64px);
@@ -37,8 +44,8 @@
 }
 html {
   position: relative;
-  scroll-padding-top: 110px;
-  scroll-padding-bottom: 110px;
+  scroll-padding-top: calc(var(--archive-header-height, 84px) + 20px);
+  scroll-padding-bottom: 32px;
 }
 body {
   margin: 0;
@@ -227,28 +234,21 @@ svg {
   background: var(--archive-ink);
   color: var(--archive-white);
 }
-.archive-route-curtain {
+.archive-route-progress {
   position: fixed;
-  inset: 0;
+  top: var(--archive-header-height, 84px);
+  inset-inline: 0;
+  height: 2px;
   z-index: 100;
-  background: var(--archive-blue);
-  transform-origin: top;
+  background: var(--archive-accent);
+  transform-origin: left;
   pointer-events: none;
 }
 .archive-dock {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 90;
-  background: var(--archive-dark);
-  color: var(--archive-white);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 7px;
-  width: min(420px, calc(100% - 32px));
-  box-shadow: 0 8px 28px var(--archive-dock-shadow);
-  border: 1px solid var(--archive-dark-rule);
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  color: var(--archive-ink);
 }
 .archive-dock a {
   display: flex;
@@ -256,23 +256,21 @@ svg {
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  padding: 8px 12px;
   font-size: 14px;
   text-decoration: none;
   border: 1px solid transparent;
 }
 .archive-dock a > span {
   font-size: 10px;
-  color: var(--archive-dark-muted);
+  color: var(--archive-muted);
 }
 .archive-dock a[aria-current="page"] {
-  border-color: var(--archive-dark-rule);
-  background: var(--archive-dock-selected);
+  border-color: var(--archive-rule);
+  background: var(--archive-accent-soft);
 }
 .archive-dock a:hover {
-  background: var(--archive-dock-hover);
-}
-.archive-dock :focus-visible {
-  outline-color: var(--archive-white);
+  background: var(--archive-wash);
 }
 .archive-footer {
   padding: 24px var(--archive-gutter) 120px;
@@ -308,16 +306,16 @@ main:focus {
   outline: none;
 }
 .archive-intro {
-  height: 260svh;
-  background: var(--archive-blue);
-  color: var(--archive-blue-ink);
+  height: 240svh;
+  background: var(--archive-cover);
+  color: var(--archive-cover-ink);
   position: relative;
 }
 .archive-intro-stage {
-  height: calc(100svh - 84px);
+  height: calc(100svh - var(--archive-header-height, 84px));
   min-height: 620px;
   position: sticky;
-  top: 84px;
+  top: var(--archive-header-height, 84px);
   overflow: clip;
   isolation: isolate;
 }
@@ -329,15 +327,15 @@ main:focus {
   font-size: 90vw;
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 1px var(--archive-blue-light);
-  opacity: 0.16;
+  -webkit-text-stroke: 1px var(--archive-rule);
+  opacity: 0.3;
   pointer-events: none;
 }
 .intro-brand-art {
   position: absolute;
-  width: 76vw;
+  width: 65vw;
   max-width: 1250px;
-  right: -7vw;
+  right: -18vw;
   top: -3%;
   pointer-events: none;
   z-index: 1;
@@ -361,7 +359,7 @@ main:focus {
   letter-spacing: -0.025em;
   max-width: 65%;
   margin-top: 44px;
-  color: var(--archive-white);
+  color: var(--archive-cover-ink);
   text-wrap: initial;
 }
 .intro-title-plane h1 > span {
@@ -381,6 +379,8 @@ main:focus {
   align-items: center;
   gap: 20px;
   min-height: 44px;
+  background: var(--archive-cover);
+  padding-right: 12px;
 }
 .intro-product-plane {
   position: absolute;
@@ -395,6 +395,8 @@ main:focus {
 .intro-product-plane .folio-surface {
   height: calc(100% - 100px);
   min-height: 300px;
+  border: 1px solid var(--archive-rule);
+  box-shadow: 0 24px 60px var(--archive-shadow);
 }
 .intro-product-register {
   display: flex;
@@ -436,7 +438,7 @@ main:focus {
 .intro-lens-hint {
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 1px solid var(--archive-blue-light);
+  border-top: 1px solid var(--archive-rule);
   font-size: 13px !important;
 }
 .intro-scroll-note {
@@ -453,14 +455,14 @@ main:focus {
 .intro-scroll-note i {
   height: 1px;
   flex: 1;
-  background: var(--archive-blue-light);
+  background: var(--archive-accent);
   transform-origin: left;
   display: block;
   transform: scaleX(1);
 }
 .archive-intro a:focus-visible,
 .intro-product-register a:focus-visible {
-  outline-color: var(--archive-white);
+  outline-color: var(--archive-focus);
 }
 .folio-surface {
   width: 100%;
@@ -498,7 +500,7 @@ main:focus {
   padding: clamp(20px, 3vw, 48px);
   z-index: 3;
   pointer-events: none;
-  background: var(--archive-paper);
+  background: var(--archive-panel);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -675,13 +677,13 @@ main:focus {
   min-width: 0;
 }
 .intro-cover-bottom p {
-  background: var(--archive-blue);
+  background: var(--archive-cover);
   padding-right: 12px;
 }
 .archive-private-record {
   padding: 40px;
-  background: var(--archive-blue);
-  color: var(--archive-white);
+  background: var(--archive-record);
+  color: var(--archive-record-ink);
   margin-top: 100px;
   display: flex;
   flex-direction: column;
@@ -707,7 +709,7 @@ main:focus {
 }
 .archive-private-record li {
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--archive-blue-light);
+  border-bottom: 1px solid var(--archive-record-rule);
   font-size: 15px;
 }
 .archive-private-record > a {
@@ -719,7 +721,7 @@ main:focus {
 }
 .archive-private-record > small {
   font-size: 12px;
-  color: var(--archive-blue-light);
+  color: var(--archive-record-muted);
   margin-top: auto;
 }
 .archive-private-record :focus-visible {
@@ -797,7 +799,7 @@ main:focus {
     margin-top: 64px;
   }
   .intro-brand-art {
-    right: 0;
+    right: -18vw;
     top: -2%;
   }
   .intro-contribution {
@@ -805,6 +807,18 @@ main:focus {
   }
 }
 @media (max-width: 1100px) {
+  .archive-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .archive-header-tools {
+    margin-left: auto;
+  }
+  .archive-dock {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
   .archive-brand > span:last-child {
     max-width: 160px;
   }
@@ -816,9 +830,9 @@ main:focus {
     max-width: 80%;
   }
   .intro-brand-art {
-    top: 8%;
-    right: -20%;
-    width: 96vw;
+    top: 12%;
+    right: -32%;
+    width: 72vw;
   }
   .intro-product-plane {
     width: 60%;
@@ -856,7 +870,7 @@ main:focus {
   .archive-header {
     min-height: 76px;
     padding-block: 10px;
-    gap: 16px;
+    gap: 8px;
     flex-wrap: wrap;
   }
   .archive-brand {
@@ -896,11 +910,15 @@ main:focus {
     padding: 3px;
   }
   .archive-dock {
-    bottom: 12px;
+    order: 2;
+    gap: 0;
+    justify-content: space-between;
   }
   .archive-dock a {
     font-size: 13px;
     gap: 6px;
+    flex: 1;
+    padding-inline: 8px;
   }
   .archive-dock a > span {
     font-size: 9px;
@@ -948,14 +966,15 @@ main:focus {
     z-index: 3;
   }
   .intro-brand-art {
-    width: 150%;
+    width: 128%;
     max-width: none;
-    right: -44%;
-    top: 210px;
+    right: -30%;
+    top: 300px;
     transform: rotate(-8deg) !important;
     opacity: 0.9 !important;
   }
   .intro-back-type {
+    display: none;
     font-size: 170vw;
     top: 100px;
     bottom: auto;
@@ -1186,7 +1205,7 @@ main:focus {
   .intro-scroll-note {
     display: none;
   }
-  .archive-route-curtain {
+  .archive-route-progress {
     display: none;
   }
   .archive-js-spread > h2 {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "file:///D:/FreeLance/Nanded-Business-Websites-V3/node_modules/@playwright/test/index.mjs";
 
-const root = ".gravitas/sessions/portfolio-v7";
+const root = process.env.PORTFOLIO_EVIDENCE_DIR || ".gravitas/sessions/portfolio-v7";
 const base = process.env.PORTFOLIO_URL || "http://127.0.0.1:3042/my_portfolio/";
 const checks = [],
   accessibility = [],
