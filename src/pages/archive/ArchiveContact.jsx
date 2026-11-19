@@ -18,6 +18,7 @@ export default function ArchiveContact() {
   const [message, setMessage] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
 
+  const [draftStatus, setDraftStatus] = useState("");
   const timerRef = useRef(null);
 
   useEffect(() => {
@@ -43,10 +44,20 @@ export default function ArchiveContact() {
     }, 4000);
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const subject = `Portfolio enquiry: ${projectType}`;
     const body = `Hi Gangaprasad,\n\n${message}\n\nFrom: ${name}\nReply to: ${email}`;
+    if (e.nativeEvent.submitter?.value === "copy") {
+      try {
+        await navigator.clipboard.writeText(`To: ${archiveIdentity.email}\nSubject: ${subject}\n\n${body}`);
+        setDraftStatus("Draft copied. Paste it into your email app to send.");
+      } catch {
+        setDraftStatus("Clipboard unavailable. Use Open email draft, or select and copy your message.");
+      }
+      return;
+    }
+    setDraftStatus("");
     const mailtoUrl = `mailto:${archiveIdentity.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
@@ -161,10 +172,10 @@ export default function ArchiveContact() {
         </div>
 
         <div className="contact-form-col">
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <form className="contact-form" onSubmit={handleSubmit} onChange={() => setDraftStatus("")}>
             <div className="contact-form-intro">
               <h2>Compose a note.</h2>
-              <span>This opens a draft you can review in your email app.</span>
+              <span>Open a draft in your email app, or copy it to use in webmail.</span>
             </div>
 
             <div className="contact-field">
@@ -243,10 +254,11 @@ export default function ArchiveContact() {
               >
                 Open email draft <ArrowUpRight size={18} aria-hidden="true" />
               </button>
-              <span className="contact-submit-note">
-                Opens your local mail client.
-              </span>
+              <button type="submit" value="copy" className="contact-copy-button">
+                <Copy size={16} aria-hidden="true" /> Copy draft
+              </button>
             </div>
+            <p role="status" className="contact-submit-note">{draftStatus}</p>
           </form>
         </div>
       </div>

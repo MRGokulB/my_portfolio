@@ -1,0 +1,77 @@
+.fc {
+  --fc-paper: #f5f1e8;
+  --fc-ink: #292923;
+  --fc-muted: #56564b;
+  --fc-rule: #bfb7a7;
+  --fc-accent: #803d35;
+  --fc-serif: Georgia, 'Times New Roman', serif;
+  background: var(--fc-paper);
+  color: var(--fc-ink);
+}
+.fc-inner,.fc-missing {max-width: 1520px; margin-inline: auto; padding: 0 clamp(20px, 5vw, 84px) clamp(46px, 6vw, 100px)}
+.fc :is(h1,h2,p,dl,dd,figure,ol,ul) {margin: 0}
+.fc-label {font: 500 .68rem/1.55 ui-monospace, Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--fc-muted)}
+.fc a {color: inherit}
+.fc :focus-visible {outline: 2px solid var(--fc-accent); outline-offset: 4px}
+.fc-mast,.fc-back,.fc-links,.fc-links a,.fc-discuss,.fc-next {display: flex; align-items: center}
+.fc-mast {justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--fc-rule)}
+.fc-back,.fc-discuss,.fc-links a {min-height: 44px; width: fit-content; gap: 8px; font-size: .87rem; font-weight: 600}
+.fc-back,.fc-discuss,.fc-next {text-decoration: none}
+.fc :is(.fc-back,.fc-discuss,.fc-next):hover {text-decoration: underline; text-underline-offset: .22em}
+.fc-opening {display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: clamp(32px,5vw,80px); align-items: start; padding-block: clamp(38px,5vw,82px)}
+.fc-category {display: flex; align-items: center; gap: 10px; color: var(--fc-accent)}
+.fc-category::before {content: ''; width: 21px; border-top: 2px solid currentColor}
+.fc h1 {font: 400 clamp(52px,5.9vw,93px)/.98 var(--fc-serif); letter-spacing: -.065em; margin: 17px 0 19px; overflow-wrap: break-word}
+.fc-deck {max-width: 39ch; font-size: clamp(1.02rem,1.5vw,1.38rem); line-height: 1.43; color: #44463d; text-wrap: pretty}
+.fc-role {border-top: 1px solid var(--fc-rule); margin-top: clamp(22px,3.2vw,52px) !important; padding-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: baseline}
+.fc-role dd {font-size: .91rem}
+.fc-links {gap: 4px 21px; flex-wrap: wrap}
+.fc-links a {text-underline-offset: .24em; text-decoration-color: var(--fc-rule)}
+.fc-links a:hover {text-decoration-color: currentColor}
+.fc-opening-links {margin-top: 14px}
+.fc-opening-links a:first-child {background: var(--fc-ink); color: var(--fc-paper); padding: 0 15px; text-decoration: none}
+.fc-opening-links a:first-child:hover {background: #50433a}
+.fc-frame {border: 1px solid var(--fc-rule); background: #fff; overflow: clip}
+.fc-frame .folio-surface {min-height: 0; aspect-ratio: 16 / 10}
+.fc-frame .folio-picture img {object-fit: contain; object-position: center}
+.fc-frame .folio-anatomy {padding: clamp(16px,2.1vw,35px)}
+.fc-frame .folio-anatomy > strong {font: 400 clamp(21px,2.3vw,36px)/1.06 var(--fc-serif); margin-block: 12px}
+.fc-frame .folio-private-cover {background: #41252b; color: #f9f0df}
+.fc-frame .folio-private-cover > strong {font: 400 clamp(25px,3.9vw,62px)/1.02 var(--fc-serif); letter-spacing: -.04em}
+.fc-figure figcaption {padding: 12px 0 0; max-width: 69ch}
+.fc-figure figcaption p {font-size: .87rem; line-height: 1.55; color: var(--fc-muted); margin-top: 5px}
+.fc-figure .fc-links a {font-size: .78rem}
+.fc-notes {display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); gap: clamp(35px,8vw,128px); border-top: 1px solid var(--fc-rule); padding: clamp(34px,4.8vw,76px) 0}
+.fc-brief p {font: 400 clamp(1.3rem,1.8vw,1.9rem)/1.33 var(--fc-serif); letter-spacing: -.026em; margin-top: 14px; max-width: 29ch}
+.fc :is(.fc-contributions,.fc-decisions) h2 {font: 400 clamp(32px,3.6vw,60px)/1.05 var(--fc-serif); letter-spacing: -.05em; margin-bottom: 16px}
+.fc-contributions ol,.fc-tools ul {list-style: none; padding: 0}
+.fc-contributions li {display: grid; grid-template-columns: 2.4rem 1fr; gap: 8px; border-top: 1px solid var(--fc-rule); padding: 15px 0; line-height: 1.5}
+.fc-contributions li span {font: .75rem/1.8 ui-monospace,Consolas,monospace; color: var(--fc-accent)}
+.fc-tools ul {display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 13px; max-width: 32ch}
+.fc-tools li {font-size: .86rem; border-bottom: 1px solid var(--fc-rule); padding-bottom: 3px}
+.fc-decisions ul {padding-left: 1.12rem; display: grid; gap: 13px; line-height: 1.55}
+.fc-decisions li::marker {color: var(--fc-accent)}
+.fc-end {display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-top: 1px solid var(--fc-rule); padding-top: 24px}
+.fc-next {gap: .6em; width: fit-content; margin-top: 6px; font: 400 clamp(30px,4vw,63px)/1.1 var(--fc-serif); letter-spacing: -.05em}
+.fc-next svg {flex: none; width: .65em; height: .65em}
+.fc-missing {padding-block: clamp(65px,8vw,135px); overflow-wrap: anywhere}
+.fc-missing .fc-back {margin-top: 22px}
+@media (max-width:800px) {
+  .fc-opening,.fc-notes {grid-template-columns: 1fr}
+  .fc-opening {gap: 26px}
+  .fc h1 {font-size: clamp(44px,8.5vw,70px); max-width: 14ch}
+  .fc-deck {max-width: 43ch}
+  .fc-role {margin-top: 21px !important; grid-template-columns: auto auto; justify-content: start}
+  .fc-brief p {max-width: 43ch}
+  .fc-notes {gap: 28px}
+  .fc-end {align-items: flex-start; flex-direction: column; gap: 15px}
+}
+@media (max-width:550px) {
+  .fc-mast {gap: 8px}
+  .fc-mast .fc-label {font-size: .6rem}
+  .fc-frame .folio-surface[data-lens="engineering"] {min-height: 302px}
+  .fc-frame .folio-anatomy {inset: 0 15% 0 0}
+  .fc-frame .folio-anatomy ol {gap: 6px; font-size: .79rem}
+  .fc-frame .folio-anatomy p {margin-top: 10px}
+  .fc :is(.fc-back,.fc-discuss,.fc-links a) {font-size: .82rem}
+}

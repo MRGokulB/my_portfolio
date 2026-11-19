@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { NavLink, Link, useLocation, useNavigate, useOutlet } from "react-router-dom";
+import { NavLink, Link, useLocation, useNavigate, useNavigationType, useOutlet } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { archiveIdentity, archiveProjects } from "../../data/archivePortfolio";
@@ -12,11 +12,13 @@ const routes = [
   ["Contact", "/contact"],
 ];
 function Shell() {
-  const { pathname } = useLocation(),
+  const { pathname, key: entryKey } = useLocation(),
     outlet = useOutlet(),
     main = useRef(null),
     header = useRef(null),
     previous = useRef(pathname);
+  const navigationType = useNavigationType();
+  const positions = useRef(new Map());
   const reduced = useReducedMotion();
   const navigate = useNavigate();
   const transition = useRef(null);
@@ -59,11 +61,16 @@ function Shell() {
     };
   }, []);
   useLayoutEffect(() => {
+    const previousMode = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = previousMode; };
+  }, []);
+  useLayoutEffect(() => {
     const study = archiveProjects.find((p) => pathname === p.href);
     const page = routes.find(([, path]) => path === pathname)?.[0] || "Project";
     document.title = `${study?.title || page} — Gangaprasad Boddawar`;
     if (previous.current !== pathname) {
-      scrollTo({ top: 0, behavior: "instant" });
+      scrollTo({ top: navigationType === "POP" ? positions.current.get(entryKey) ?? 0 : 0, behavior: "instant" });
       main.current?.focus({ preventScroll: true });
       previous.current = pathname;
     }
@@ -74,7 +81,10 @@ function Shell() {
       pendingPrint.current = null;
       pending.resolve();
     }
-  }, [pathname]);
+    const remember = () => positions.current.set(entryKey, window.scrollY);
+    window.addEventListener("scroll", remember, { passive: true });
+    return () => window.removeEventListener("scroll", remember);
+  }, [pathname, entryKey, navigationType]);
   useEffect(() => {
     let frame;
     const keepFocusVisible = (event) => {

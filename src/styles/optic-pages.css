@@ -22,3 +22,5 @@
 .optic-contact .contact-form{background:#eae3d8;padding:clamp(16px,2.6vw,40px)}.optic-contact .contact-form-intro h2{font:400 clamp(27px,3vw,47px)/1.1 var(--ob-serif);letter-spacing:-.045em}
 @media(max-width:1080px){.optic-case-opening{grid-template-columns:1fr}.optic-case-opening .study-title{font-size:clamp(48px,6vw,78px)}}
 @media(max-width:768px){.optic-study .study-layout{display:block}.optic-study .study-register-pane{margin-bottom:22px}.optic-register .optic-entry{grid-template-columns:1.5rem minmax(0,1fr) 23px;gap:10px}.optic-entry .cinema-print-image{grid-area:1/2/2/3;max-width:420px}.optic-entry .cinema-print-caption{grid-area:2/2/3/-1}.optic-entry p{font-size:.94rem}.optic-contact .contact-form{padding:18px 14px}.optic-page :is(.work-title,.contact-title,.about-title){font-size:clamp(44px,10.7vw,72px)}}
+.optic-contact .contact-submit-row .contact-copy-button {color:#40352e;background:transparent;border:1px solid #897869;padding:10px 16px;min-height:44px}
+.optic-contact .contact-submit-row .contact-copy-button:hover {background:#ded4c7}

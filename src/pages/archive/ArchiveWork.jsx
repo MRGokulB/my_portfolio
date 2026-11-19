@@ -1,248 +1,68 @@
-import { useEffect, useState, useMemo } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
-import "../../styles/archive-index.css";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { archiveProjects } from "../../data/archivePortfolio";
-import FolioSurface from "../../components/archive/FolioSurface";
 import { useArchive } from "../../components/archive/archiveState";
+import "../../styles/field-register.css";
 
-const categories = ["All work", "AI systems", "Full stack", "Interactive web"];
+const groups = [
+  { key: "", title: "All work" },
+  { key: "ai", title: "AI systems" },
+  { key: "full-stack", title: "Full stack" },
+  { key: "interactive", title: "Interactive web" },
+];
+const number = value => String(value).padStart(2, "0");
+
+function RegisterEntry({ project, lead, engineering }) {
+  const image = project.indexImage || project.image;
+  return <li className={lead ? "fw-lead" : "fw-entry"}>
+    <Link to={project.href} aria-labelledby={`fw-title-${project.id}`}>
+      <div className="fw-plate">
+        {image
+          ? <img src={image} alt={project.indexImageAlt || project.imageAlt} loading={lead ? "eager" : "lazy"} decoding="async"/>
+          : <div className="fw-note"><span>From the build notes</span><strong>{project.notes[0]}</strong></div>}
+      </div>
+      <div className="fw-record">
+        <div className="fw-meta"><span>Study {number(project.index)}</span><i aria-hidden="true"/> {project.category}</div>
+        <h2 id={`fw-title-${project.id}`}>{project.title}</h2>
+        <p className="fw-deck">{engineering ? project.contribution[0] : project.intro}</p>
+        <div className="fw-detail"><span>{engineering ? "Inside the build" : "My work"}</span><p>{engineering ? project.notes.join(" · ") : project.contribution[0]}</p></div>
+        <div className="fw-evidence">{project.evidenceLabel}</div>
+        <span className="fw-read">Read study <ArrowRight size={16} aria-hidden="true"/></span>
+      </div>
+      <ArrowUpRight className="fw-row-arrow" size={22} aria-hidden="true"/>
+    </Link>
+  </li>;
+}
 
 export default function ArchiveWork() {
-  const [activeFilter, setActiveFilter] = useState("All work");
-  const [activeId, setActiveId] = useState(archiveProjects[0].id);
-  const [viewMode, setViewMode] = useState("sheet");
+  const [params, setParams] = useSearchParams();
+  const group = groups.find(item => item.key === params.get("area")) || groups[0];
+  const projects = group.key ? archiveProjects.filter(p => p.category === group.title) : archiveProjects;
   const { lens } = useArchive();
-  useEffect(() => {
-    const wide = window.matchMedia("(min-width: 1101px)");
-    const showDesktopIndex = ({ matches }) => {
-      if (matches) setViewMode((current) => current === "preview" ? "list" : current);
-    };
-    wide.addEventListener("change", showDesktopIndex);
-    return () => wide.removeEventListener("change", showDesktopIndex);
-  }, []);
+  const engineering = lens === "engineering";
+  const setGroup = key => setParams(current => {
+    const next = new URLSearchParams(current);
+    if (key) next.set("area", key);
+    else next.delete("area");
+    return next;
+  }, { replace: true });
 
-  const filtered = useMemo(() => {
-    if (activeFilter === "All work") return archiveProjects;
-    return archiveProjects.filter((p) => p.category === activeFilter);
-  }, [activeFilter]);
-
-  const activeProject = useMemo(() => {
-    const match = filtered.find((p) => p.id === activeId);
-    return match || filtered[0] || archiveProjects[0];
-  }, [filtered, activeId]);
-
-  return (
-    <section className="archive-page work-page cinema-inner optic-page optic-work">
-      <header className="work-header">
-        <div className="work-header-register">
-          <span>Work / Index</span>
-          <span>Independent &amp; production work</span>
-        </div>
-        <div className="cinema-inner-head">
-          <h1 className="work-title">Project register<span className="optic-period">.</span></h1>
-          <p>Nine systems, from interactive lessons to production software. Select a project to see the interface, the decisions, and my part in the build.</p>
-        </div>
-        <div className="work-controls-bar">
-          <div
-            className="work-filter-group"
-            role="group"
-            aria-label="Filter projects by category"
-          >
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`work-filter-btn ${activeFilter === cat ? "is-active" : ""}`}
-                aria-pressed={activeFilter === cat}
-                onClick={() => {
-                  setActiveFilter(cat);
-                  const nextFiltered =
-                    cat === "All work"
-                      ? archiveProjects
-                      : archiveProjects.filter((p) => p.category === cat);
-                  if (!nextFiltered.some((p) => p.id === activeId)) {
-                    setActiveId(nextFiltered[0]?.id || archiveProjects[0].id);
-                  }
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-          <div
-            className="work-view-selector"
-            role="group"
-            aria-label="Index view mode"
-          >
-            <button
-              type="button"
-              className={`work-view-btn ${viewMode === "sheet" ? "is-active" : ""}`}
-              aria-pressed={viewMode === "sheet"}
-              onClick={() => setViewMode("sheet")}
-            >
-              Register
-            </button>
-            <button
-              type="button"
-              className={`work-view-btn ${viewMode === "list" ? "is-active" : ""}`}
-              aria-pressed={viewMode === "list"}
-              onClick={() => setViewMode("list")}
-            >
-              List
-            </button>
-            <button
-              type="button"
-              className={`work-view-btn ${viewMode === "preview" ? "is-active" : ""}`}
-              aria-pressed={viewMode === "preview"}
-              onClick={() => setViewMode("preview")}
-            >
-              Preview
-            </button>
-          </div>
-          <span className="work-count" role="status" aria-live="polite">
-            {filtered.length} {filtered.length === 1 ? "project" : "projects"}{" "}
-            indexed
-          </span>
-        </div>
-      </header>
-
-      {viewMode === "sheet" ? (
-        <ol className="optic-register" aria-label="Project register">
-          {filtered.map((project, position) => (
-            <li key={project.id}>
-              <Link to={project.href} className="cinema-print optic-entry">
-                <span className="optic-entry-no" aria-hidden="true">{String(project.index).padStart(2, "0")}</span>
-                <div className="cinema-print-image" data-private={!project.image}>
-                  {lens === "engineering" ? (
-                    <div className="cinema-print-notes">
-                      <span>Inside the build</span>
-                      <strong>{project.notes[0]}</strong>
-                      <p>{project.notes.slice(1).join(" / ")}</p>
-                    </div>
-                  ) : project.image ? (
-                    <img src={project.indexImage || project.image} alt={project.indexImageAlt || project.imageAlt} loading={position < 2 ? "eager" : "lazy"} />
-                  ) : (
-                    <div className="cinema-print-notes">
-                      <span>Private project notes</span>
-                      <strong>{project.coverTitle}</strong>
-                    </div>
-                  )}
-                </div>
-                <div className="cinema-print-caption">
-                  <span>{project.category}</span><h2>{project.title}</h2>
-                  <p>{project.intro}</p>
-                </div>
-                <ArrowUpRight className="optic-entry-arrow" size={23} aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ol>
-      ) : (
-      <div className={`work-layout work-mode-${viewMode}`}>
-        <div className="work-list-pane">
-          <ol className="work-list" aria-label="Archive projects list">
-            {filtered.map((project) => {
-              const isSelected = project.id === activeProject.id;
-              return (
-                <li
-                  key={project.id}
-                  className={`work-row ${isSelected ? "is-active" : ""}`}
-                  onMouseEnter={() => setActiveId(project.id)}
-                  onFocus={() => setActiveId(project.id)}
-                >
-                  <Link to={project.href} className="work-row-link">
-                    <span className="work-row-index">0{project.index}</span>
-                    <div className="work-row-main">
-                      <strong className="work-row-title">
-                        {project.title}
-                      </strong>
-                      <span className="work-row-role">{project.role}</span>
-                    </div>
-                    <span className="work-row-category">
-                      {project.category}
-                    </span>
-                    <span className="work-row-arrow" aria-hidden="true">
-                      <ArrowUpRight size={20} />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        <aside
-          className="work-preview-pane"
-          aria-label="Selected project preview"
-        >
-          <div className="work-preview-sticky">
-            <div className="work-preview-select-wrap">
-              <label
-                htmlFor="work-project-select"
-                className="work-preview-select-label"
-              >
-                Choose a project
-              </label>
-              <select
-                id="work-project-select"
-                className="work-preview-select"
-                value={activeProject.id}
-                onChange={(e) => {
-                  const match = filtered.find(
-                    (p) => String(p.id) === e.target.value,
-                  );
-                  if (match) {
-                    setActiveId(match.id);
-                  }
-                }}
-              >
-                {filtered.map((project) => (
-                  <option key={project.id} value={project.id}>
-                    0{project.index} · {project.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="work-preview-meta">
-              <span>Active artifact</span>
-              <span>{activeProject.evidenceLabel}</span>
-            </div>
-            <div className="work-preview-surface">
-              <FolioSurface project={activeProject} depth={false} />
-            </div>
-            <div className="work-preview-details">
-              <div className="work-preview-title-row">
-                <h2>{activeProject.title}</h2>
-                <span className="work-preview-category">
-                  {activeProject.category}
-                </span>
-              </div>
-              <p className="work-preview-role">
-                <strong>Role:</strong> {activeProject.role}
-              </p>
-              <p className="work-preview-delivery">{activeProject.delivery}</p>
-              <div className="work-preview-actions">
-                <Link to={activeProject.href} className="archive-button">
-                  Open study 0{activeProject.index}{" "}
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                {activeProject.liveUrl && (
-                  <a
-                    href={activeProject.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="archive-button archive-button-outline"
-                  >
-                    Live site <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </aside>
+  return <section className="fw" aria-labelledby="fw-title">
+    <header className="fw-heading">
+      <div className="fw-registerline"><span>Engineering field notes</span><span>Work index</span></div>
+      <div className="fw-heading-row">
+        <h1 id="fw-title">Project <em>index.</em></h1>
+        <p>Production systems, teaching tools, and the decisions behind them. Each study shows what I built and what you can inspect.</p>
       </div>
-      )}
-    </section>
-  );
+    </header>
+    <div className="fw-tools">
+      <div className="fw-filters" role="group" aria-label="Filter projects by category">
+        {groups.map(item => <button type="button" key={item.key} aria-pressed={group === item} onClick={() => setGroup(item.key)}>{item.title}</button>)}
+      </div>
+      <p className="fw-count" role="status">{projects.length} {projects.length === 1 ? "study" : "studies"}</p>
+    </div>
+    <ol className="fw-list" aria-label="Project index">
+      {projects.map((project, i) => <RegisterEntry key={project.id} project={project} lead={i === 0} engineering={engineering}/>)}
+    </ol>
+  </section>;
 }
