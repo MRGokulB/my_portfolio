@@ -48,7 +48,7 @@ export default function ArchiveStudy() {
   const nextProject = archiveProjects[nextIndex];
 
   return (
-    <article className="archive-page study-page cinema-inner">
+    <article className="archive-page study-page cinema-inner optic-page optic-study">
       <div className="study-layout">
         <aside
           className="study-register-pane"
@@ -85,6 +85,7 @@ export default function ArchiveStudy() {
         </aside>
 
         <div className="study-content-pane">
+          <div className="optic-case-opening">
           <header className="study-header">
             <div className="study-header-meta">
               <span>
@@ -141,7 +142,6 @@ export default function ArchiveStudy() {
             aria-label="Project artifact"
           >
             <div className="study-artifact-frame" data-study-image>
-              <span className="cinema-gate-label" aria-hidden="true">GB : 0{project.index}<i /> PROJECT PLATE</span>
               <FolioSurface project={project} depth={slug === "enclavia"} priority />
             </div>
             <figcaption className="study-evidence-bar">
@@ -155,6 +155,7 @@ export default function ArchiveStudy() {
               )}</p>
             </figcaption>
           </figure>
+          </div>
 
           {slug === "javascript-universe" && <MemoryTrace />}
 
@@ -210,7 +211,7 @@ export default function ArchiveStudy() {
 
           <footer className="study-footer-nav">
             <div className="study-next-card">
-              <span className="study-next-label">Next frame</span>
+              <span className="study-next-label">Next project</span>
               <Link to={nextProject.href} className="study-next-link">
                 <div className="study-next-info">
                   <span className="study-next-meta">

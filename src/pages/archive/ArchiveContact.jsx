@@ -54,22 +54,22 @@ export default function ArchiveContact() {
   }
 
   return (
-    <section className="archive-page contact-page cinema-inner">
+    <section className="archive-page contact-page cinema-inner optic-page optic-contact">
       <header className="contact-header">
         <div className="contact-header-register">
-          <span>Contact / Correspondence</span>
+          <span>Contact / Direct</span>
           <span>Nanded, India</span>
         </div>
         <div className="cinema-inner-head">
-          <h1 className="contact-title">Drop a <em>line.</em></h1>
-          <p>Have a role in mind, a product to build, or a question about the work? I’d like to hear it.</p>
+          <h1 className="contact-title">Let’s talk<span className="optic-period">.</span></h1>
+          <p>Hiring for a team? Send the role and a little about the problem you’re working on. I also welcome questions about the projects here.</p>
         </div>
       </header>
 
       <div className="contact-sheet-grid">
         <div className="contact-details-col">
           <div className="contact-email-card">
-            <div className="cinema-note-head"><span className="contact-card-label">Direct email</span><span className="cinema-mail-mark" aria-hidden="true">GB</span></div>
+            <div className="cinema-note-head"><span className="contact-card-label">Email Gangaprasad</span><span className="optic-connection" aria-hidden="true">↗</span></div>
             <a
               href={`mailto:${archiveIdentity.email}`}
               className="contact-email-link"
@@ -151,7 +151,7 @@ export default function ArchiveContact() {
                   className="contact-channel-link"
                 >
                   <Download size={18} aria-hidden="true" />
-                  <span>Download résumé</span>
+                  <span>Read résumé</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>

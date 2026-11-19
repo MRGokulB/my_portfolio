@@ -1,0 +1,24 @@
+.optic-page {margin-inline:auto;padding-inline:var(--ob-pad);--plate-line:#c4b9aa;--archive-muted:#5b534d}
+.optic-page :is(.work-title,.study-title,.about-title,.contact-title){font:400 clamp(54px,7vw,110px)/.94 var(--ob-serif);letter-spacing:-.072em;text-transform:none;overflow-wrap:break-word}
+.optic-period,.optic-entry-no,.optic-entry-arrow{color:var(--ob-rust)}
+.optic-page :is(.work-header-register,.contact-header-register,.about-header-register,.study-header-meta){color:#60564d}
+.optic-register{padding:0;margin:0;list-style:none;border-top:2px solid var(--ob-ink)}
+.optic-register .optic-entry{display:grid;grid-template-columns:2.2rem minmax(120px,.45fr) minmax(0,1fr) 28px;gap:clamp(20px,3.8vw,64px);align-items:center;padding:clamp(16px,2.4vw,36px) 0;border-bottom:1px solid var(--ob-rule);color:var(--ob-ink)}
+.optic-entry-no{align-self:start;font:normal .74rem/1.4 var(--ob-mono)}
+.optic-entry .cinema-print-image{width:100%;aspect-ratio:2/1;padding:7%;background:#e7dfd3}
+.optic-entry .cinema-print-caption{display:block;margin:0}
+.optic-entry .cinema-print-caption>span{font:500 .66rem/1.4 var(--ob-mono);text-transform:uppercase;color:#6e5549}
+.optic-entry h2{font:400 clamp(26px,3.4vw,56px)/1.08 var(--ob-serif);letter-spacing:-.05em;margin:5px 0 7px}
+.optic-entry p{font-size:1rem;max-width:62ch;color:#59514c}
+.optic-entry .cinema-print-notes{padding:0}.optic-entry .cinema-print-notes strong{font-size:clamp(14px,1.7vw,27px)}.optic-entry .cinema-print-notes p{font-size:.75rem;color:inherit}
+.optic-study .study-layout{grid-template-columns: minmax(135px,.19fr) minmax(0,1fr);gap:clamp(22px,4vw,65px)}
+.optic-case-opening{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:center;gap:clamp(24px,2.8vw,48px);border-bottom:1px solid var(--ob-rule);padding-bottom:30px}
+.optic-case-opening .cinema-study-lead{display:block}.optic-case-opening .study-title{font-size:clamp(40px,4.5vw,76px);margin-bottom:18px}
+.optic-case-opening .study-artifact-section{width:100%;margin:0}.optic-case-opening .study-evidence-bar{display:block}.optic-case-opening .study-evidence-note{margin-top:5px}
+.optic-study .study-artifact-frame{background:var(--ob-night)}.optic-study .study-next-card{background:var(--ob-night)}
+.optic-study .study-body-flow{max-width:850px;margin-inline:auto}
+.optic-about .about-lead{font:400 clamp(25px,2.65vw,44px)/1.12 var(--ob-serif);letter-spacing:-.035em}.optic-about .cinema-profile-mask{background:#ded4c4;border:0;padding:12px}.optic-about .about-portrait-img{filter:grayscale(1)}
+.optic-page .contact-email-card{background:var(--ob-night);border-left:4px solid var(--ob-rust)}.optic-connection{color:#f4c2a5;font-size:2rem;line-height:1}
+.optic-contact .contact-form{background:#eae3d8;padding:clamp(16px,2.6vw,40px)}.optic-contact .contact-form-intro h2{font:400 clamp(27px,3vw,47px)/1.1 var(--ob-serif);letter-spacing:-.045em}
+@media(max-width:1080px){.optic-case-opening{grid-template-columns:1fr}.optic-case-opening .study-title{font-size:clamp(48px,6vw,78px)}}
+@media(max-width:768px){.optic-study .study-layout{display:block}.optic-study .study-register-pane{margin-bottom:22px}.optic-register .optic-entry{grid-template-columns:1.5rem minmax(0,1fr) 23px;gap:10px}.optic-entry .cinema-print-image{grid-area:1/2/2/3;max-width:420px}.optic-entry .cinema-print-caption{grid-area:2/2/3/-1}.optic-entry p{font-size:.94rem}.optic-contact .contact-form{padding:18px 14px}.optic-page :is(.work-title,.contact-title,.about-title){font-size:clamp(44px,10.7vw,72px)}}

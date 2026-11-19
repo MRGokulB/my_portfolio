@@ -8,12 +8,12 @@ import {
 
 export default function ArchiveAbout() {
   return (
-    <article className="archive-page about-page cinema-inner">
+    <article className="archive-page about-page cinema-inner optic-page optic-about">
       <header className="about-header">
         <div className="about-header-register">
-          <span>Profile / Nanded, India</span>
+          <span>Field notes / About</span>
         </div>
-        <h1 className="about-title">Behind the <em>frame.</em></h1>
+        <h1 className="about-title">Gangaprasad<br/> Boddawar<span className="optic-period">.</span></h1>
       </header>
 
       <section
@@ -22,8 +22,7 @@ export default function ArchiveAbout() {
       >
         <div className="about-letter-pane">
           <p className="about-lead">
-            I’m Gangaprasad Boddawar. I build the part of a product you can
-            touch, and the systems you don’t see.
+            I’m a full-stack and AI engineer in Nanded. I like building things that make an invisible process easier to understand.
           </p>
           <p className="about-body-text">
             At <Link to="/works/enclavia">Enclavia</Link> that means working
@@ -43,7 +42,7 @@ export default function ArchiveAbout() {
               rel="noreferrer"
               className="archive-button"
             >
-              Download résumé <Download size={18} aria-hidden="true" />
+              Read my résumé <Download size={18} aria-hidden="true" />
             </a>
             <Link
               to="/contact"
@@ -68,7 +67,6 @@ export default function ArchiveAbout() {
               className="about-portrait-img"
               loading="eager"
             />
-            <span aria-hidden="true">GB — PORTRAIT</span>
             </div>
             <figcaption className="about-portrait-caption">
               <strong>{archiveIdentity.name}</strong>
@@ -86,7 +84,7 @@ export default function ArchiveAbout() {
         <div className="about-section-header">
           <span className="about-section-idx">01</span>
           <div>
-            <h2 id="about-career-heading">Working history.</h2>
+            <h2 id="about-career-heading">Experience.</h2>
             <p className="about-section-sub">
               Product engineering and independent client work.
             </p>
@@ -173,10 +171,9 @@ export default function ArchiveAbout() {
       <section className="about-closing-band">
         <div className="about-closing-inner">
           <div>
-            <h3>Open for roles and technical collaboration.</h3>
+            <h3>Have a role in mind?</h3>
             <p>
-              Direct communication, clear engineering choices, and reliable
-              execution.
+              Share the team, the project, and what you’d like to build.
             </p>
           </div>
           <Link to="/contact" className="archive-button">

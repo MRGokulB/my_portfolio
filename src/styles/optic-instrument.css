@@ -1,0 +1,8 @@
+.op-instrument{margin:0;position:relative;color:#645a50}
+.op-viewport{width:100%;aspect-ratio:1.63;position:relative;isolation:isolate}
+.op-still,.op-render{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.op-instrument[data-renderer=webgl] .op-still{visibility:hidden}
+.op-render{pointer-events:none}
+.op-instrument figcaption{display:flex;align-items:center;justify-content:center;gap:9px;padding-inline:8%;font:500 .58rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase}
+.op-instrument figcaption i{height:1px;flex:1;background:#c0b5a8;position:relative}
+.op-instrument figcaption i::after{content:'';display:block;width:1px;height:5px;background:#9c8e7f;position:absolute;right:0;top:-2px}

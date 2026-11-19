@@ -1,29 +1,27 @@
-# Gangaprasad Boddawar — The Contact Sheet
+# Gangaprasad Boddawar — The Optical Bench
 
-The V8 portfolio is a photographic edit of Gangaprasad’s engineering work. Start with the portrait, choose a project on the light table, inspect a detail, then open the study. The Work directory also gives recruiters a direct route to all nine projects, with filters, an optional engineering perspective and links to available public work.
+An interactive engineering portfolio. On the bench, choose Interface, Logic or Delivery. The instrument changes along with the project and engineering decision it represents. Work, About, Contact and the résumé are accessible without operating the instrument.
+
+**V9:** `feat/portfolio-v9-optical-bench` in `D:\FreeLance\Portfolio-Archive`. The Contact Sheet is preserved at `317c6af` on `feat/portfolio-v8-contact-sheet`.
 
 ## Local review
 
-Branch: `feat/portfolio-v8-contact-sheet`, worktree: `D:\FreeLance\Portfolio-Archive`. This edition is local. V7 is preserved on `feat/portfolio-v7-refined-motion`.
+Development: http://127.0.0.1:3064/my_portfolio/ · Production preview: http://127.0.0.1:3065/my_portfolio/.
 
 ```powershell
 cd D:\FreeLance\Portfolio-Archive
-node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3058
+node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3064
 ```
 
-Open **http://127.0.0.1:3058/my_portfolio/** for development. For a production preview, use these commands and open **http://127.0.0.1:3059/my_portfolio/**:
+To rebuild and serve the production preview, run these in the worktree:
 
 ```powershell
-node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/portfolio-v8/build
-node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 3059 --outDir .gravitas/sessions/portfolio-v8/build
+node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/portfolio-v9/build
+node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 3065 --outDir .gravitas/sessions/portfolio-v9/build
 ```
 
-## Edit the portfolio
+The home, instrument and evidence viewer live in `src/components/optic/`. Colors, type and responsive layouts live in `src/styles/optic-*.css`. Project/career records live in `src/data/`; inner routes are in `src/pages/archive/`. The stills in `public/assets/optic/` are real renders of the instrument, one for each mode.
 
-- Identity, résumé, career and public URLs: `src/data/portfolio.js` and `src/data/archivePortfolio.js`.
-- Case-study evidence, screenshots, live sites and source repositories: `src/data/projectStudies.js`.
-- Homepage composition: `src/components/cinema/Cover.jsx` and `Reel.jsx`. Optimized local images live in `public/assets/cinema/`.
-- Shared navigation and progressive page transitions: `src/components/archive/ArchiveLayout.jsx`. Inner routes: `src/pages/archive/`.
-- [Art direction and references](docs/V8-CONTACT-SHEET.md) · [previous edition](docs/PORTFOLIO-V7-README.md).
+Run `npm run lint` and the production build. With the preview running, run `node .gravitas/sessions/portfolio-v9/check.mjs`. Set `QA_PACKAGE` to the absolute package.json of a package with Playwright and axe-core; Chrome is required.
 
-Run `npm run lint` and the production build above. The responsive browser audit lives at `.gravitas/sessions/portfolio-v8/check.mjs`. It accepts `PORTFOLIO_URL`, `CHROME_PATH`, and `QA_PACKAGE` (an absolute package.json path from which `@playwright/test` and `axe-core` resolve). Build artifacts and review screenshots stay outside tracked `dist/`.
+[Design and worker notes](docs/V9-OPTICAL-BENCH.md) · [V8 edition](docs/PORTFOLIO-V8-README.md)

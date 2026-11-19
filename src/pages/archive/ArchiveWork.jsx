@@ -33,15 +33,15 @@ export default function ArchiveWork() {
   }, [filtered, activeId]);
 
   return (
-    <section className="archive-page work-page cinema-inner">
+    <section className="archive-page work-page cinema-inner optic-page optic-work">
       <header className="work-header">
         <div className="work-header-register">
-          <span>Project directory</span>
-          <span>01 — {String(archiveProjects.length).padStart(2, "0")}</span>
+          <span>Work / Index</span>
+          <span>Independent &amp; production work</span>
         </div>
         <div className="cinema-inner-head">
-          <h1 className="work-title">Contact <em>sheet.</em></h1>
-          <p>From software that makes memory visible to a tiffin service in Nanded. Open a frame to see how the project works.</p>
+          <h1 className="work-title">Project register<span className="optic-period">.</span></h1>
+          <p>Nine systems, from interactive lessons to production software. Select a project to see the interface, the decisions, and my part in the build.</p>
         </div>
         <div className="work-controls-bar">
           <div
@@ -81,7 +81,7 @@ export default function ArchiveWork() {
               aria-pressed={viewMode === "sheet"}
               onClick={() => setViewMode("sheet")}
             >
-              Sheet
+              Register
             </button>
             <button
               type="button"
@@ -108,10 +108,11 @@ export default function ArchiveWork() {
       </header>
 
       {viewMode === "sheet" ? (
-        <ol className="cinema-sheet" aria-label="Project contact sheet">
+        <ol className="optic-register" aria-label="Project register">
           {filtered.map((project, position) => (
             <li key={project.id}>
-              <Link to={project.href} className="cinema-print">
+              <Link to={project.href} className="cinema-print optic-entry">
+                <span className="optic-entry-no" aria-hidden="true">{String(project.index).padStart(2, "0")}</span>
                 <div className="cinema-print-image" data-private={!project.image}>
                   {lens === "engineering" ? (
                     <div className="cinema-print-notes">
@@ -127,13 +128,12 @@ export default function ArchiveWork() {
                       <strong>{project.coverTitle}</strong>
                     </div>
                   )}
-                  <span className="cinema-print-tab" aria-hidden="true">GB / 0{project.index}</span>
                 </div>
                 <div className="cinema-print-caption">
-                  <div><span>{project.category}</span><h2>{project.title}</h2></div>
-                  <ArrowUpRight size={23} aria-hidden="true" />
+                  <span>{project.category}</span><h2>{project.title}</h2>
+                  <p>{project.intro}</p>
                 </div>
-                <p className="cinema-print-intro">{project.intro}</p>
+                <ArrowUpRight className="optic-entry-arrow" size={23} aria-hidden="true" />
               </Link>
             </li>
           ))}

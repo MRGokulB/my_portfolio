@@ -6,7 +6,7 @@ import { archiveIdentity, archiveProjects } from "../../data/archivePortfolio";
 import ArchiveProvider from "./ArchiveProvider";
 import LensSwitch from "./LensSwitch";
 const routes = [
-  ["Cover", "/"],
+  ["Bench", "/"],
   ["Work", "/works"],
   ["About", "/about"],
   ["Contact", "/contact"],
@@ -113,7 +113,7 @@ function Shell() {
     };
   }, []);
   return (
-    <div className="archive-shell cinema-shell">
+    <div className="archive-shell cinema-shell optic-shell">
       <a
         className="archive-skip"
         href="#archive-main"
@@ -126,9 +126,9 @@ function Shell() {
       </a>
       <header className="archive-header" ref={header}>
         <Link to="/" className="archive-brand">
-          <span className="cinema-brandmark" aria-hidden="true">gb.</span>
+          <svg className="optic-mark" viewBox="0 0 40 30" width="41" height="32" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2"><ellipse cx="13" cy="15" rx="9" ry="12"/><ellipse cx="21" cy="15" rx="9" ry="12"/><ellipse cx="29" cy="15" rx="7" ry="12"/></g><path stroke="currentColor" d="M0 15h40"/></svg>
           <span>
-            Gangaprasad Boddawar<small>Independent portfolio</small>
+            Gangaprasad Boddawar<small>Software engineering</small>
           </span>
         </Link>
         <nav className="archive-dock" aria-label="Primary navigation">
@@ -155,8 +155,8 @@ function Shell() {
         <motion.div
           key={pathname}
           className="archive-route-content"
-          initial={reduced ? false : { opacity: 0.76 }}
-          animate={{ opacity: 1 }}
+          initial={reduced ? false : { y: 3 }}
+          animate={{ y: 0 }}
           transition={{
             duration: reduced ? 0 : 0.32,
             ease: [0.22, 1, 0.36, 1],
