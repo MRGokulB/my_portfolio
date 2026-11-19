@@ -1,0 +1,26 @@
+.optic-shell .archive-header .fn-monogram {display:inline-flex;align-items:baseline;font:600 24px/.95 'Barlow Condensed',Arial,sans-serif;letter-spacing:-.055em;color:#272526}
+.fn-monogram span{color:#a64534;margin-inline:1px;font-weight:400}
+.fn-home {--fn-paper:#f5f1e8;--fn-dark:#242a2d;--fn-muted:#c4c6bc;--fn-rouge:#ecac91;--fn-gutter:clamp(22px,6.2vw,105px)}
+.fn-cover {background:var(--fn-dark);color:var(--fn-paper);overflow:clip;position:relative}
+.fn-spread {position:relative;isolation:isolate;max-width:1660px;margin:auto;min-height:clamp(575px,calc(83svh - 20px),820px);display:grid;align-items:center;padding:clamp(86px,8vw,130px) var(--fn-gutter) clamp(46px,6vw,96px)}
+.fn-portrait-bleed {position:absolute;inset:0 0 0 43%;z-index:-1;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 29%);background:var(--fn-dark)}
+.fn-portrait-bleed img {width:100%;height:100%;object-fit:cover;object-position:50% 29%;filter:grayscale(.93) contrast(.94);transform-origin:56% 32%}
+.fn-portrait-bleed::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#242a2d 0%,transparent 24%),linear-gradient(90deg,#242a2d 0%,transparent 25%,transparent 82%,#242a2d55);opacity:.85}
+.fn-imprint,.fn-margin-note {font:500 .65rem/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}
+.fn-imprint {position:absolute;top:clamp(28px,3.25vw,54px);left:var(--fn-gutter);display:flex;align-items:center;gap:12px;color:#dbdcd4}
+.fn-imprint i{width:22px;height:3px;background:var(--fn-rouge)}.fn-imprint span{color:#b6aa99}
+.fn-byline{max-width:65%;align-self:center}
+.fn-role{font:500 clamp(14px,1.28vw,22px)/1.25 var(--archive-body);letter-spacing:-.015em;color:#f3bd9f}
+.fn-byline h1{font:400 clamp(70px,8.5vw,147px)/.91 Georgia,'Times New Roman',serif;letter-spacing:-.073em;margin:19px 0 clamp(26px,2.5vw,44px);color:var(--fn-paper)}
+.fn-byline h1 em{font-weight:400;letter-spacing:-.078em}
+.fn-introduction{font:400 clamp(15px,1.15vw,19px)/1.52 var(--archive-body);color:#dddcd4;max-width:39ch}
+.fn-actions{display:flex;align-items:center;gap:clamp(14px,1.7vw,31px);margin-top:clamp(20px,2.3vw,36px)}
+.fn-actions button,.fn-actions a{display:inline-flex;align-items:center;gap:11px;min-height:44px;font:600 .88rem/1.2 var(--archive-body);text-decoration:none}
+.fn-actions button{padding:12px 16px;border:0;background:var(--fn-paper);color:#272728}
+.fn-actions button:is(:hover,:focus-visible){background:#edc9b5}.fn-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.fn-cover :focus-visible{outline-color:#ffba91}
+.fn-margin-note{position:absolute;right:var(--fn-gutter);bottom:25px;color:#f3eee5}
+@media(min-width:1661px){.fn-portrait-bleed{mask-image:linear-gradient(90deg,transparent,#000 24%,#000 92%,transparent)}}
+@media(max-width:960px) and (min-width:681px){.fn-byline{max-width:66%}.fn-introduction{max-width:31ch}.fn-byline h1{font-size:clamp(59px,8.9vw,85px)}.fn-portrait-bleed{left:41%}}
+@media(max-width:680px){.fn-spread{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:clamp(197px,55vw,335px) var(--fn-gutter) 30px}.fn-imprint{top:21px;max-width:44%;align-items:flex-start;flex-wrap:wrap;gap:4px 7px;font-size:.57rem}.fn-imprint i{width:17px;align-self:center}.fn-imprint span{display:none}.fn-portrait-bleed{inset:0 0 auto 17%;height:clamp(306px,80vw,515px);mask-image:linear-gradient(90deg,transparent,#000 25%)}.fn-portrait-bleed img{object-position:50% 27%}.fn-portrait-bleed::after{background:linear-gradient(0deg,#242a2d 1%,#242a2d9e 17%,transparent 40%),linear-gradient(90deg,#242a2d,transparent 29%);opacity:1}.fn-byline{max-width:none;align-self:stretch;position:relative}.fn-role{width:fit-content;color:#f4c5a9;text-shadow:0 1px 4px #1d2326}.fn-byline h1{font-size:clamp(47px,11.6vw,79px);margin:11px 0 19px}.fn-introduction{max-width:40ch}.fn-actions{margin-top:19px}.fn-margin-note{position:static;display:block;margin:26px 0 0;padding-top:12px;border-top:1px solid #676965;color:#c8cac2;font-size:.58rem}}
+@media(prefers-reduced-motion:reduce){.fn-portrait-bleed img{transform:none!important}}

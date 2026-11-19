@@ -6,7 +6,7 @@ import { archiveIdentity, archiveProjects } from "../../data/archivePortfolio";
 import ArchiveProvider from "./ArchiveProvider";
 import LensSwitch from "./LensSwitch";
 const routes = [
-  ["Bench", "/"],
+  ["Home", "/"],
   ["Work", "/works"],
   ["About", "/about"],
   ["Contact", "/contact"],
@@ -126,7 +126,7 @@ function Shell() {
       </a>
       <header className="archive-header" ref={header}>
         <Link to="/" className="archive-brand">
-          <svg className="optic-mark" viewBox="0 0 40 30" width="41" height="32" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2"><ellipse cx="13" cy="15" rx="9" ry="12"/><ellipse cx="21" cy="15" rx="9" ry="12"/><ellipse cx="29" cy="15" rx="7" ry="12"/></g><path stroke="currentColor" d="M0 15h40"/></svg>
+          <span className="fn-monogram" aria-hidden="true">G<span>/</span>B</span>
           <span>
             Gangaprasad Boddawar<small>Software engineering</small>
           </span>
