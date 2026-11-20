@@ -23,7 +23,7 @@ const notes = {
   7: ["Customer & admin", "Meal subscriptions", "QR attendance"],
   8: ["College information", "Administrative uploads", "Deployment & hosting"],
 };
-export const archiveProjects = [1, 9, 7, 11, 10, 2, 3, 6, 8].map(
+export const archiveProjects = [7, 1, 11, 10, 2, 3, 6, 8].map(
   (id, index) => ({
     ...projectStudies[id],
     index: index + 1,

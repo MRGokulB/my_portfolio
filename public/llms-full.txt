@@ -21,19 +21,11 @@
 
 ## Detailed Project Case Studies
 
-### Case Study 1: JavaScript Universe (V8 Engine & Memory Visualizer)
-- Category: Interactive Web / Systems Pedagogy
-- Live URLs: 
-  - Monorepo Hub: https://hub-bay-six-16.vercel.app/
-  - Variables Observatory: https://variables-pi.vercel.app/
-- Source Code: https://github.com/MRGokulB/js-mastery
-- Key Architecture:
-  - Editorial Storytelling Spread: Moving beyond boxy dashboard cards to a fluid, borderless Awwwards-caliber narrative.
-  - Spatial Memory Observatory: Wide 3D memory stage featuring Call Stack frames and V8 Heap objects connected via kinetic dynamic Bezier cables.
-  - Temporal Dead Zone (TDZ) Chamber: Visualizing the two-pass compilation pipeline (Creation Phase hoisting with uninitialized vs undefined state vs Execution Phase).
-  - Mark-and-Sweep Garbage Collection Simulator: Real-time root tracking from Global and Active Stack Frames to demonstrate memory leak prevention.
-  - Coercion Matrix Studio: Interactive type coercion inspector evaluating loose vs strict equality rules down to ECMAScript specification primitives.
-- Technologies: Next.js 16 (Turbopack, App Router), TypeScript, GSAP ScrollTrigger, Framer Motion, Tailwind CSS.
+### Case Study 1: Mane Mess
+- **Live site**: https://www.manemess.in/
+- **Case study**: https://gokulbuilds.tech/#/works/mane-mess
+- **Role**: Full-stack developer for a tiffin service in Karvenagar, Pune.
+- **Contribution**: Built the customer pages and portal, the administrative menu and order tools, and QR-based daily tiffin tracking, using React, Tailwind CSS, Firebase and i18next.
 
 ### Case Study 2: DSA Universe (Hardware-Level Algorithm Visualizer)
 - Category: Interactive Web / Algorithmic Engineering

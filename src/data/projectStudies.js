@@ -208,7 +208,7 @@ const studies = {
       'Use QR codes as the interaction for daily tracking.',
       'Provide multilingual support for the service’s local customer base.',
     ],
-    image: asset('mane-mess-v3.png'),
+    image: asset('cinema/mane-home.webp'),
     imageAlt: 'Mane Mess shows a Royal Thali beside links to the menu and meal plans',
     evidenceLabel: 'Public service website',
     captureNote: 'The Royal Thali gives “View Menu” and “Our Plans” a concrete meal to refer to. QR attendance is part of the service, outside this public view.',

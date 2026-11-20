@@ -18,11 +18,11 @@
 
 ## Flagship Systems & Live Work
 
-### 1. JavaScript Universe (V8 Engine & Memory Visualizer)
-- **URL**: https://hub-bay-six-16.vercel.app/ (Hub) & https://variables-pi.vercel.app/ (Variables & Memory Observatory)
-- **Repository**: https://github.com/MRGokulB/js-mastery
-- **Summary**: An engine-level, hardware-conscious interactive learning platform modeling V8 runtime internals, execution context stacks, heap memory allocations, and closures with cinematic scroll storytelling.
-- **Key Modules**: Physical Mental Models spread, Spatial Memory Observatory (Call Stack vs V8 Heap with live Bezier pointers), Temporal Dead Zone (TDZ) Chamber with bytecode compilation telemetry, Mutation & Clone Studio, and Mark-and-Sweep Garbage Collection Simulator.
+### 1. Mane Mess
+- **Live site**: https://www.manemess.in/
+- **Case study**: https://gokulbuilds.tech/#/works/mane-mess
+- **Role**: Full-stack developer for a tiffin service in Karvenagar, Pune.
+- **Contribution**: Built the customer pages and portal, the administrative menu and order tools, and QR-based daily tiffin tracking, using React, Tailwind CSS, Firebase and i18next.
 
 ### 2. DSA Universe (Hardware-Level Algorithm Visualizer)
 - **URL**: https://home-two-rust.vercel.app/

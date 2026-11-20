@@ -2,7 +2,7 @@ import {useRef} from 'react';
 import {motion, useReducedMotion, useScroll, useTransform} from 'framer-motion';
 import {ArrowDown, ArrowRight, ArrowUpRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
-import ScrollStudy from './ScrollStudy';
+import ManeStudy from './ManeStudy';
 import FieldIndex from './FieldIndex';
 import TreeStudy, {BranchPlate} from './TreeStudy';
 import '../../styles/optic-home.css';
@@ -10,7 +10,7 @@ import '../../styles/field-cover.css';
 import '../../styles/atlas.css';
 
 const portrait = import.meta.env.BASE_URL+'assets/cinema/portrait-';
-const contents=[['01','Production systems','production-work'],['02','Read the first study','first-study'],['03','A search in steps','tree-study']];
+const contents=[['01','Mane Mess','first-study'],['02','Production systems','production-work'],['03','A search in steps','tree-study']];
 export default function FieldHome(){
   const cover=useRef(null),reduced=useReducedMotion();
   const {scrollYProgress}=useScroll({target:cover,offset:['start start','end start']});
@@ -43,8 +43,8 @@ export default function FieldHome(){
         <div className="at-jacket">
           <div className="at-author"><p className="at-kicker">Full-stack &amp; AI engineer</p>
             <h1 id="field-author">Gangaprasad<br/><em>Boddawar.</em></h1>
-            <p className="at-intro">I build full-stack software, from daily meal check-ins in Nanded to lessons that make JavaScript memory visible.</p>
-            <div className="at-actions"><button onClick={()=>read('production-work')}>See production work <ArrowDown size={16}/></button><Link to="/works">All projects <ArrowUpRight size={15}/></Link></div>
+            <p className="at-intro">I build full-stack software for everyday work. At Mane Mess, that means connecting the lunch menu, meal plans and daily tiffin collection.</p>
+            <div className="at-actions"><button onClick={()=>read('first-study')}>Explore Mane Mess <ArrowDown size={16}/></button><Link to="/works">All projects <ArrowUpRight size={15}/></Link></div>
           </div>
           <div className="at-art">
             <figure className="at-portrait">
@@ -59,6 +59,7 @@ export default function FieldHome(){
         <nav className="at-contents" aria-label="In this edition"><span>In this edition</span>{contents.map(([n,title,id])=><button key={n} onClick={()=>read(id)}><small>{n}</small>{title}<ArrowRight size={14}/></button>)}</nav>
       </div>
     </section>
-    <FieldIndex><ScrollStudy/><TreeStudy/></FieldIndex>
+    <ManeStudy/>
+    <FieldIndex><TreeStudy/></FieldIndex>
   </div>;
 }

@@ -5,9 +5,9 @@ import "../../styles/atlas-about.css";
 
 const portraitPrefix = import.meta.env.BASE_URL + "assets/cinema/portrait-";
 const notes = [
-  ["javascript-universe", "Make runtime behavior visible.", "A reader can follow two references to the same object, then change the object and see both names update."],
+  ["mane-mess", "Start with a daily routine.", "Customers browse meals and choose a subscription. Daily tiffin collection is recorded with a QR scan."],
   ["enclavia", "Follow an interface into production.", "The React work continues beyond the screen: prerendered pages, compressed assets and delivery on Cloud Run."],
-  ["mane-mess", "Start with a daily routine.", "A meal subscription in Nanded connects the customer’s daily tiffin to a QR attendance record."],
+  ["dsa-universe", "Make a decision visible.", "A step-by-step tree search shows which comparison sends the reader down the next branch."],
 ];
 
 function Kicker({number, children}) {
@@ -26,7 +26,7 @@ export default function ArchiveAbout() {
           <p className="aa-role">{archiveIdentity.role}</p>
           <h1>Gangaprasad<br/><em>Boddawar.</em></h1>
           <p className="aa-lead">I like building things that make an invisible process easier to understand.</p>
-          <p className="aa-body">Sometimes that means showing where JavaScript stores a value. Sometimes it means connecting a meal subscription to the person collecting lunch. Both are part of my work as an engineer in Nanded.</p>
+          <p className="aa-body">For Mane Mess, I worked on both sides of a lunch service: the customer choosing a plan and the team tracking daily collections. I also build enterprise interfaces and interactive learning tools.</p>
           <div className="aa-actions"><a href={archiveIdentity.resume} target="_blank" rel="noreferrer">Read my résumé <ArrowUpRight size={16}/></a><Link to="/contact">Get in touch <ArrowRight size={16}/></Link></div>
         </div>
       </header>

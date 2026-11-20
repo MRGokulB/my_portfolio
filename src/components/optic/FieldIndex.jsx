@@ -18,18 +18,6 @@ const projects = [
     ],
     note: 'Delivery sequence, reconstructed from the build notes.',
   },
-  {
-    slug: 'mane-mess', marker: 'Service software', location: 'Nanded, Maharashtra',
-    account: 'I built the customer portal and admin tools for a local tiffin service, connecting meal subscriptions with daily QR attendance.',
-    caption: 'The Royal Thali leads customers to the menu and meal plans.',
-    heading: 'One service, two viewpoints.',
-    steps: [
-      ['Customer', 'Browse the menu and manage a meal subscription through the portal.'],
-      ['At the counter', 'A QR scan records daily tiffin attendance.'],
-      ['Administrator', 'Manage menus, track orders and oversee customer accounts.'],
-    ],
-    note: 'Operating roles, illustrated from the project record. The private dashboard is not pictured.',
-  },
 ].map((entry) => ({ ...entry, project: archiveProjects.find((item) => item.slug === entry.slug) }));
 
 function ProjectSpread({ entry, index }) {
@@ -66,8 +54,8 @@ export default function FieldIndex({children}) {
     <section id="production-work" tabIndex="-1" className="fi fi-production" aria-labelledby="fi-production-title">
       <div className="fi-page-width">
         <div className="fi-intro">
-          <div><span className="fi-rubric">Selected production work</span><h2 id="fi-production-title">Built for <em>daily use.</em></h2></div>
-          <p>Two settings for my full-stack work: an enterprise AI platform and a meal service in my hometown.</p>
+          <div><span className="fi-rubric">Selected production work</span><h2 id="fi-production-title">Into <em>production.</em></h2></div>
+          <p>At Enclavia, my work followed the interface beyond the browser and into deployment.</p>
         </div>
         <div className="fi-projects">
           {projects.map((entry, index) => <ProjectSpread key={entry.slug} entry={entry} index={index} />)}

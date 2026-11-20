@@ -1,4 +1,4 @@
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
 import Layout from './components/archive/ArchiveLayout';
 import HomePage from './components/optic/FieldHome';
 import AboutPage from './pages/archive/ArchiveAbout';
@@ -20,6 +20,7 @@ function App() {
             <Route index element={<HomePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="works" element={<WorksPage />} />
+            <Route path="works/javascript-universe" element={<Navigate to="/works" replace />} />
             <Route path="works/:slug" element={<ProjectPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage />} />

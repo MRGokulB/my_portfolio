@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Link2 } from "lucide-react";
 import { archiveIdentity, archiveProjects } from "../../data/archivePortfolio";
 import FolioSurface from "../../components/archive/FolioSurface";
 import TreeStudy from "../../components/optic/TreeStudy";
-import MemoryTrace from "../../components/cinema/MemoryTrace";
+import { maneEvidence } from "../../data/maneEvidence";
 import "../../styles/field-case.css";
 
 const number = value => String(value).padStart(2, "0");
@@ -14,10 +14,6 @@ function External({ href, children }) {
 }
 
 const extraPlates = {
-  "javascript-universe": [
-    ["detail", "Memory detail", "js-light-detail", "The user and alias stack entries each have an arrow to the same heap object."],
-    ["hub", "Topic index", "js-light-hub", "Variables & Memory sits in the JavaScript Universe topic index above its code and memory preview."],
-  ],
   "dsa-universe": [
     ["detail", "Tree detail", "dsa-light-detail", "At step two, the search is at 30. To find 40, the next comparison is on the right."],
   ],
@@ -38,11 +34,12 @@ function SharePlate({ address }) {
 
 function ProjectFigure({ project }) {
   const [params] = useSearchParams();
-  const variants = extraPlates[project.slug];
+  const isMane = project.slug === "mane-mess";
+  const variants = isMane || extraPlates[project.slug];
   const id = params.get("plate");
-  const plates = [
+  const plates = isMane ? maneEvidence : [
     { id: "lesson", label: "Full lesson", image: project.image, alt: project.imageAlt, caption: project.captureNote },
-    ...(variants ?? []).map(([key,label,file,caption])=>({id:key,label,image:import.meta.env.BASE_URL+"assets/cinema/"+file+".webp",alt:caption,caption})),
+    ...(extraPlates[project.slug] ?? []).map(([key,label,file,caption])=>({id:key,label,image:import.meta.env.BASE_URL+"assets/cinema/"+file+".webp",alt:caption,caption})),
   ];
   const plate = plates.find(item=>item.id===id) || plates[0];
   const figure = useRef(null);
@@ -129,7 +126,6 @@ export default function ArchiveStudy() {
             <ol>{project.contribution.map((line, position) => <li key={line}><span aria-hidden="true">{number(position + 1)}</span>{line}</li>)}</ol>
           </section>
         </div>
-        {slug === "javascript-universe" && <MemoryTrace />}
         {slug === "dsa-universe" && <TreeStudy casePage />}
         <div className="fc-notes fc-technical">
           <section className="fc-tools">
