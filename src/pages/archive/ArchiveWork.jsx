@@ -14,20 +14,22 @@ const number = value => String(value).padStart(2, "0");
 
 function RegisterEntry({ project, lead, engineering }) {
   const image = project.indexImage || project.image;
+  const folio = number(project.index);
   return <li className={lead ? "fw-lead" : "fw-entry"}>
     <Link to={project.href} aria-labelledby={`fw-title-${project.id}`}>
       <div className="fw-plate">
+        {lead && <div className="fw-plate-line"><span>Fig. {folio}</span><span>{project.category}</span></div>}
         {image
-          ? <img src={image} alt={project.indexImageAlt || project.imageAlt} loading={lead ? "eager" : "lazy"} decoding="async"/>
+          ? <div className="fw-mount"><img src={image} alt={project.indexImageAlt || project.imageAlt} loading={lead ? "eager" : "lazy"} decoding="async"/></div>
           : <div className="fw-note"><span>From the build notes</span><strong>{project.notes[0]}</strong></div>}
+        {lead && <div className="fw-plate-key"><span>{project.evidenceLabel}</span><i aria-hidden="true"/></div>}
       </div>
       <div className="fw-record">
-        <div className="fw-meta"><span>Study {number(project.index)}</span><i aria-hidden="true"/> {project.category}</div>
+        <div className="fw-meta"><span>{lead ? "Featured study" : "Study"} {folio}</span><i aria-hidden="true"/> {project.category}</div>
         <h2 id={`fw-title-${project.id}`}>{project.title}</h2>
-        <p className="fw-deck">{engineering ? project.contribution[0] : project.intro}</p>
-        <div className="fw-detail"><span>{engineering ? "Inside the build" : "My work"}</span><p>{engineering ? project.notes.join(" · ") : project.contribution[0]}</p></div>
-        <div className="fw-evidence">{project.evidenceLabel}</div>
-        <span className="fw-read">Read study <ArrowRight size={16} aria-hidden="true"/></span>
+        <p className="fw-deck">{lead ? project.intro : project.role}</p>
+        <div className="fw-detail"><span>{engineering ? "Inside the build" : "Contribution"}</span><p>{engineering ? project.notes.join(" · ") : project.contribution[0]}</p></div>
+        <span className="fw-read">Open the study <ArrowRight size={16} aria-hidden="true"/></span>
       </div>
       <ArrowUpRight className="fw-row-arrow" size={22} aria-hidden="true"/>
     </Link>
@@ -49,10 +51,10 @@ export default function ArchiveWork() {
 
   return <section className="fw" aria-labelledby="fw-title">
     <header className="fw-heading">
-      <div className="fw-registerline"><span>Engineering field notes</span><span>Work index</span></div>
+      <div className="fw-registerline"><span>Engineering field notes</span><span>Plates 01—{number(archiveProjects.length)}</span></div>
       <div className="fw-heading-row">
-        <h1 id="fw-title">Project <em>index.</em></h1>
-        <p>Production systems, teaching tools, and the decisions behind them. Each study shows what I built and what you can inspect.</p>
+        <h1 id="fw-title">The work <em>atlas.</em></h1>
+        <p>A field guide to my software: production systems, interactive teaching tools, and the decisions inside each build.</p>
       </div>
     </header>
     <div className="fw-tools">

@@ -1,7 +1,9 @@
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Link2 } from "lucide-react";
 import { archiveIdentity, archiveProjects } from "../../data/archivePortfolio";
 import FolioSurface from "../../components/archive/FolioSurface";
+import TreeStudy from "../../components/optic/TreeStudy";
 import MemoryTrace from "../../components/cinema/MemoryTrace";
 import "../../styles/field-case.css";
 
@@ -11,19 +13,69 @@ function External({ href, children }) {
   return <a href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={16} aria-hidden="true" /></a>;
 }
 
+const extraPlates = {
+  "javascript-universe": [
+    ["detail", "Memory detail", "js-light-detail", "The user and alias stack entries each have an arrow to the same heap object."],
+    ["hub", "Topic index", "js-light-hub", "Variables & Memory sits in the JavaScript Universe topic index above its code and memory preview."],
+  ],
+  "dsa-universe": [
+    ["detail", "Tree detail", "dsa-light-detail", "At step two, the search is at 30. To find 40, the next comparison is on the right."],
+  ],
+};
+
+function SharePlate({ address }) {
+  const [state, setState] = useState("ready");
+  async function copy() {
+    try { await navigator.clipboard.writeText(address); setState("copied"); }
+    catch { setState("manual"); }
+  }
+  return <>
+    <button type="button" className="fc-copy-plate" onClick={copy}><Link2 size={15} aria-hidden="true"/> Copy this view</button>
+    <span className="fc-share-status" role="status">{state==="copied" ? "Link copied." : state==="manual" ? "Select and copy the link below." : ""}</span>
+    {state==="manual" && <input className="fc-share-field" aria-label="Link to this view" value={address} readOnly onFocus={event=>event.target.select()}/>}
+  </>;
+}
+
 function ProjectFigure({ project }) {
+  const [params] = useSearchParams();
+  const variants = extraPlates[project.slug];
+  const id = params.get("plate");
+  const plates = [
+    { id: "lesson", label: "Full lesson", image: project.image, alt: project.imageAlt, caption: project.captureNote },
+    ...(variants ?? []).map(([key,label,file,caption])=>({id:key,label,image:import.meta.env.BASE_URL+"assets/cinema/"+file+".webp",alt:caption,caption})),
+  ];
+  const plate = plates.find(item=>item.id===id) || plates[0];
+  const figure = useRef(null);
+  const enterAtPlate = useRef(Boolean(variants && id && plates.some(item=>item.id===id)));
+  useEffect(()=>{
+    if (!enterAtPlate.current) return;
+    const frame = requestAnimationFrame(()=>figure.current?.scrollIntoView({block:"start",behavior:"instant"}));
+    return ()=>cancelAnimationFrame(frame);
+  },[]);
+  function platePath(which) {
+    const next = new URLSearchParams(params);
+    next.set("plate",which);
+    return project.href+"?"+next.toString();
+  }
+  const share = new URL(window.location.href);
+  share.hash = platePath(plate.id);
   return (
-    <figure className="fc-figure">
+    <figure className="fc-figure" ref={figure}>
       <div className="fc-frame" data-study-image>
-        <FolioSurface key={project.slug} project={project} depth={project.slug === "enclavia"} priority />
+        <FolioSurface key={project.slug} project={plate.id==="lesson" ? project : {...project,image:plate.image,imageAlt:plate.alt}} depth={project.slug === "enclavia"} priority />
       </div>
+      {variants && <nav className="fc-plates" aria-label="Evidence views">{plates.map((item,i)=>
+        <Link key={item.id} replace to={platePath(item.id)} aria-current={item===plate ? "true" : undefined}>
+          <small aria-hidden="true">{number(i+1)}</small>{item.label}
+        </Link>)}</nav>}
       <figcaption>
-        <span className="fc-label">Fig. 01 / {project.evidenceLabel}</span>
-        <p>{project.captureNote}</p>
+        <span className="fc-label">Fig. {number(plates.indexOf(plate)+1)} / {project.evidenceLabel}</span>
+        <p>{plate.caption}</p>
         <div className="fc-links">
           {project.artifactUrl && project.artifactUrl !== project.liveUrl &&
             <External href={project.artifactUrl}>{project.artifactLinkLabel}</External>}
-          {project.image && <External href={project.image}>View full-size image</External>}
+          {plate.image && <External href={plate.image}>View full-size image</External>}
+          {variants && <SharePlate key={plate.id} address={share.href}/>}
         </div>
       </figcaption>
     </figure>
@@ -78,6 +130,7 @@ export default function ArchiveStudy() {
           </section>
         </div>
         {slug === "javascript-universe" && <MemoryTrace />}
+        {slug === "dsa-universe" && <TreeStudy casePage />}
         <div className="fc-notes fc-technical">
           <section className="fc-tools">
             <h2 className="fc-label">The toolkit</h2>
