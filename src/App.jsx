@@ -8,7 +8,9 @@ import ProjectPage from './pages/archive/ArchiveStudy';
 import './styles/archive-pages.css';
 import './styles/cinema-shell.css';
 import './styles/cinema-pages.css';
+import './styles/optic-home.css';
 import './styles/optic-pages.css';
+import './styles/handoffs.css';
 import { MotionConfig } from 'framer-motion';
 
 function App() {

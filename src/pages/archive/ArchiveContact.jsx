@@ -65,22 +65,18 @@ export default function ArchiveContact() {
   }
 
   return (
-    <section className="archive-page contact-page cinema-inner optic-page optic-contact">
+    <section className="archive-page contact-page cinema-inner optic-page optic-contact handoff-contact hi-page">
       <header className="contact-header">
-        <div className="contact-header-register">
-          <span>Contact / Direct</span>
-          <span>Nanded, India</span>
-        </div>
         <div className="cinema-inner-head">
-          <h1 className="contact-title">Let’s talk<span className="optic-period">.</span></h1>
-          <p>Hiring for a team? Send the role and a little about the problem you’re working on. I also welcome questions about the projects here.</p>
+          <h1 className="contact-title">Let’s <em>talk.</em></h1>
+          <p>Hiring for an engineering role? I’d love to hear what your team is building. You can also reach me about a project you’ve seen here.</p>
         </div>
       </header>
 
       <div className="contact-sheet-grid">
         <div className="contact-details-col">
           <div className="contact-email-card">
-            <div className="cinema-note-head"><span className="contact-card-label">Email Gangaprasad</span><span className="optic-connection" aria-hidden="true">↗</span></div>
+            <div className="cinema-note-head"><span className="contact-card-label">Direct email</span></div>
             <a
               href={`mailto:${archiveIdentity.email}`}
               className="contact-email-link"
@@ -174,7 +170,7 @@ export default function ArchiveContact() {
         <div className="contact-form-col">
           <form className="contact-form" onSubmit={handleSubmit} onChange={() => setDraftStatus("")}>
             <div className="contact-form-intro">
-              <h2>Compose a note.</h2>
+              <h2>Write to me.</h2>
               <span>Open a draft in your email app, or copy it to use in webmail.</span>
             </div>
 
@@ -241,7 +237,7 @@ export default function ArchiveContact() {
                 required
                 maxLength={2000}
                 rows={6}
-                placeholder="Describe your project, role scope, timeline, or engineering goals..."
+                placeholder="What are you working on, and where could I help?"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />

@@ -1,34 +1,34 @@
-# Gangaprasad Boddawar · An atlas of working systems
+# Handoffs · Gangaprasad Boddawar
 
-An editorial portfolio built around actual engineering artifacts. Follow Mane Mess from the welcome screen to its menu and meal plans, inspect an enterprise frontend’s delivery notes, or trace a binary search to its result. The case studies have shareable evidence views. [Read the fifteen-site reference review](docs/REFERENCE-ATLAS.md).
+A portfolio for a full-stack and AI engineer in Nanded, India. The opening story follows a physical tiffin collection in Pune back through the Mane Mess application. The illustrated carrier links to three chapters. The local collection example demonstrates how a scan changes the record. The subscription and menu chapters use captures from the public service.
+
+The project index gives direct access to all eight case studies, including Enclavia’s cloud delivery work and the interactive binary tree search in DSA Universe. The profile includes experience and education. The contact composer opens an email draft or copies it for the visitor.
 
 ## Local review
 
-This edition lives on `feat/portfolio-mane-mess` in `D:\FreeLance\Portfolio-Archive`.
+This edition lives on `feat/portfolio-handoff` in `D:\FreeLance\Portfolio-Handoff`.
 
-- [Development](http://127.0.0.1:3072/my_portfolio/)
-- [Production preview](http://127.0.0.1:3071/my_portfolio/)
-
-Start the development server from the worktree:
+- [Production preview](http://127.0.0.1:3074/my_portfolio/)
+- [Development server](http://127.0.0.1:3073/my_portfolio/)
+- [Mane Mess case, meal plan comparison](http://127.0.0.1:3074/my_portfolio/#/works/mane-mess?plate=plans)
 
 ```powershell
-npm run dev -- --host 127.0.0.1 --port 3072 --strictPort
+npm run dev -- --host 127.0.0.1 --port 3073 --strictPort
 ```
 
-To lint, rebuild, and serve a production preview without changing the tracked deployment snapshot:
+To build and serve this branch separately from the tracked deployment snapshot:
 
 ```powershell
 npm run lint
-node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/mane-showcase/build
-node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 3071 --strictPort --outDir .gravitas/sessions/mane-showcase/build
+node node_modules/vite/bin/vite.js build --outDir .gravitas/sessions/handoff/build
+node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 3074 --strictPort --outDir .gravitas/sessions/handoff/build
 ```
 
-## Editing the edition
+With the preview running, `node .gravitas/sessions/handoff/verify.cjs` exercises the homepage workflow, work index, shareable views, contact flow and responsive layouts in Chrome. Set `QA_PACKAGE` to a package.json with `@playwright/test` and `axe-core` if the runner dependencies are in a separate checkout.
 
-The homepage is composed from `FieldHome.jsx` (cover), `ManeStudy.jsx` (Mane Mess application walkthrough), `TreeStudy.jsx` (binary search), and `FieldIndex.jsx` (production work and contact) in `src/components/optic/`. Their styles live in `src/styles/field-cover.css`, `scroll-study.css`, `atlas.css`, and `field-index.css`. Project records are in `src/data/archivePortfolio.js`.
+## Editing
 
-Desktop scroll connects each chapter with its screenshot. Mobile and reduced-motion layouts place each image beside its explanation. A URL such as `#/works/mane-mess?plate=menu` restores the corresponding public screenshot.
-
-With the preview running, `node .gravitas/sessions/mane-showcase/verify.cjs` checks the walkthrough, share links and project index in Chrome. The script resolves `@playwright/test` and `axe-core` from this project or from the `package.json` named by the `QA_PACKAGE` environment variable.
-
-Previous editions: [Optical Bench](docs/V9-OPTICAL-BENCH.md) · [Contact Sheet](docs/PORTFOLIO-V8-README.md).
+- The cover and selected work live in `src/components/optic/FieldHome.jsx`. The interactive workflow is in `HandoffTrace.jsx`, with shared chapter definitions in `src/data/handoffSteps.js`.
+- `src/data/maneEvidence.js` holds the public application images and captions. The steel carrier in `public/assets/handoff/` is an original generated editorial illustration.
+- The inner routes are in `src/pages/archive/`. The edition styles live in `src/styles/handoffs.css` and `src/styles/handoff-pages.css`.
+- [Read the fifteen-site design review](docs/REFERENCE-ATLAS.md). The reference screenshots belong to the research dossier. The portfolio ships its own artwork and project evidence.

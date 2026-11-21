@@ -9,6 +9,17 @@ import "../../styles/field-case.css";
 
 const number = value => String(value).padStart(2, "0");
 
+const handoffs = {
+  "mane-mess": ["Meal subscription", "Daily tiffin collection"],
+  enclavia: ["React interface", "Cloud Run deployment"],
+  "dsa-universe": ["A search target", "A sequence of comparisons"],
+  "proposal-capture": ["Solicitation documents", "A compiled proposal"],
+  "advertisement-compliance": ["Assigned task", "Shared progress"],
+  "gps-management": ["Candidate documents", "Searchable matches"],
+  "herbs-magic": ["Product catalogue", "Customer checkout"],
+  "gcon-nanded": ["Administrator upload", "Student notice"],
+};
+
 function External({ href, children }) {
   return <a href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={16} aria-hidden="true" /></a>;
 }
@@ -85,7 +96,7 @@ export default function ArchiveStudy() {
   const project = archiveProjects[index];
   if (!project) {
     return (
-      <section className="fc fc-missing">
+      <section className="fc fc-missing handoff-case hi-page">
         <p className="fc-label">Project index</p><h1>Project not found.</h1>
         <p>No project in this portfolio uses the address “{slug}”.</p>
         <Link className="fc-back" to="/works"><ArrowLeft size={16} aria-hidden="true" />All projects</Link>
@@ -96,11 +107,11 @@ export default function ArchiveStudy() {
   const email = `mailto:${archiveIdentity.email}?subject=${encodeURIComponent("About " + project.title)}`;
 
   return (
-    <article className="fc">
+    <article className="fc handoff-case hi-page">
       <div className="fc-inner">
         <div className="fc-mast">
           <Link className="fc-back" to="/works"><ArrowLeft size={16} aria-hidden="true" />All projects</Link>
-          <span className="fc-label">Field notes / {number(project.index)} of {number(archiveProjects.length)}</span>
+          <span className="fc-label">Project {number(project.index)} of {number(archiveProjects.length)}</span>
         </div>
         <div className="fc-opening">
           <header>
@@ -116,7 +127,12 @@ export default function ArchiveStudy() {
           </header>
           <ProjectFigure project={project} />
         </div>
-
+        {handoffs[slug] && (
+          <section className="hc-handoff" aria-label="Project handoff">
+            <span className="hi-label">The handoff</span>
+            <p>{handoffs[slug][0]} <ArrowRight aria-label="to" role="img" /> <em>{handoffs[slug][1]}</em></p>
+          </section>
+        )}
         <div className="fc-notes">
           <section className="fc-brief">
             <h2 className="fc-label">The brief</h2><p>{project.problem}</p>
@@ -138,7 +154,7 @@ export default function ArchiveStudy() {
           </section>
         </div>
         <footer className="fc-end">
-          <div><span className="fc-label">Next field note / {number(next.index)}</span><Link className="fc-next" to={next.href}>{next.title}<ArrowRight aria-hidden="true" /></Link></div>
+          <div><span className="fc-label">Next project</span><Link className="fc-next" to={next.href}>{next.title}<ArrowRight aria-hidden="true" /></Link></div>
           <a className="fc-discuss" href={email}>Discuss this project <ArrowUpRight size={17} aria-hidden="true" /></a>
         </footer>
       </div>

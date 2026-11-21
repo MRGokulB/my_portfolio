@@ -30,7 +30,7 @@ function Shell() {
     const link = event.target.closest?.('a');
     if (!link || link.target || !link.hash.startsWith('#/works/')) return;
     const destination = link.hash.slice(1);
-    const image = link.querySelector('img');
+    const image = link.querySelector('img') || link.closest('[data-project-entry]')?.querySelector('img');
     if (!image?.complete || !image.naturalWidth || pathname === destination || transition.current) return;
     event.preventDefault();
     image.style.viewTransitionName = 'selected-print';
@@ -123,7 +123,7 @@ function Shell() {
     };
   }, []);
   return (
-    <div className="archive-shell cinema-shell optic-shell">
+    <div className="archive-shell cinema-shell optic-shell handoff-shell">
       <a
         className="archive-skip"
         href="#archive-main"
@@ -136,9 +136,9 @@ function Shell() {
       </a>
       <header className="archive-header" ref={header}>
         <Link to="/" className="archive-brand">
-          <span className="fn-monogram" aria-hidden="true">G<span>/</span>B</span>
+          <span className="ho-brandmark" aria-hidden="true">gb.</span>
           <span>
-            Gangaprasad Boddawar<small>Software engineering</small>
+            Gangaprasad Boddawar<small>Full-stack &amp; AI engineer</small>
           </span>
         </Link>
         <nav className="archive-dock" aria-label="Primary navigation">
