@@ -10,7 +10,7 @@ export default function AboutPreview() {
           alt="Gangaprasad Boddawar"
           width="896"
           height="1200"
-          loading="lazy"
+          loading="eager"
         />
         <span>
           <MapPin size={15} aria-hidden="true" />

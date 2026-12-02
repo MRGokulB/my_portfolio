@@ -1,11 +1,11 @@
 import WorksDirectory from '../components/sections/WorksDirectory';
-import ContactBanner from '../components/ContactBanner';
+import ClosingAtelier from '../components/atelier/ClosingAtelier';
 
 export default function WorksPage() {
   return (
     <>
       <WorksDirectory />
-      <ContactBanner />
+      <ClosingAtelier />
     </>
   );
 }
