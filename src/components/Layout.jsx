@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, Link, useLocation, useNavigationType } from 'react-router-dom';
 import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
+import ProjectDetailModal from './ProjectDetailModal';
 
 const navigation = [
   { name: 'Home', path: '/' },
@@ -12,7 +13,9 @@ const navigation = [
 ];
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
+  const navigationType = useNavigationType();
+  const scrollPositions = useRef(new Map());
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 32 });
@@ -27,11 +30,22 @@ export default function Layout() {
         ? `${personal.name} · Full Stack & AI Systems Engineer`
         : `${page} · ${personal.name}`;
     if (previousPath.current !== pathname) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      // Back/forward restores where the visitor left off (e.g. a filtered Works archive).
+      const saved = navigationType === 'POP' ? scrollPositions.current.get(key) : undefined;
+      window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
       mainRef.current?.focus({ preventScroll: true });
       previousPath.current = pathname;
     }
-  }, [pathname, personal.name]);
+  }, [pathname, key, navigationType, personal.name]);
+
+  useEffect(() => {
+    // ponytail: in-memory per history entry; sessionStorage if reload restoration is ever needed.
+    const positions = scrollPositions.current;
+    const save = () => positions.set(key, window.scrollY);
+    save(); // record entries that are left without scrolling (e.g. right after a filter change)
+    window.addEventListener('scroll', save, { passive: true });
+    return () => window.removeEventListener('scroll', save);
+  }, [key]);
 
   return (
     <div className="site-shell">
@@ -49,8 +63,8 @@ export default function Layout() {
         Skip to content
       </a>
       <header className="site-header container">
-        <Link className="brand" to="/" aria-label="Gangaprasad Boddawar, home">
-          <span className="brand-mark">
+        <Link className="brand" to="/">
+          <span className="brand-mark" aria-hidden="true">
             gb<span>.</span>
           </span>
           <span className="brand-name">
@@ -58,6 +72,7 @@ export default function Layout() {
             <br />
             Boddawar
           </span>
+          <span className="sr-only">, home</span>
         </Link>
         <nav className="navigation" aria-label="Primary navigation">
           {navigation.map((item) => (
@@ -100,6 +115,7 @@ export default function Layout() {
           <Outlet />
         </motion.div>
       </main>
+      <ProjectDetailModal />
       <footer className="site-footer container">
         <Link to="/" className="footer-name">
           Gangaprasad Boddawar<span>Interfaces, intelligence, and the systems underneath.</span>

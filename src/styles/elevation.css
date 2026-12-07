@@ -1,0 +1,721 @@
+/* Editorial elevation layer — mono metadata, evidence tags, traced architecture, darkroom chapter,
+ * specimen index and native <dialog> case files. Mechanics distilled from referenceUI (heatbureau
+ * bracketed mono tags, bleibtgleich 0s-in / 400ms-out hover, 2xa parenthesised indexing) on native scroll. */
+
+/* ---------- Paper stock (Higgsfield cotton-rag texture, 2.8 KB tile) ---------- */
+body {
+  background-image: url('../assets/paper-fiber.webp');
+  background-size: 320px;
+  background-blend-mode: multiply;
+}
+
+/* ---------- Illustrative plates (Higgsfield still lifes for private systems) ---------- */
+.illustrative-plate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.illustrative-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.illustrative-plate figcaption {
+  position: absolute;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+  max-width: calc(100% - 2 * var(--space-sm));
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-meta);
+}
+.project-modal-media .illustrative-plate img {
+  aspect-ratio: 16 / 10;
+}
+
+/* ---------- Mono metadata layer ---------- */
+.eyebrow,
+.project-meta,
+.project-count,
+.job-period,
+.page-heading-aside,
+.trace-meta,
+.trace-index,
+.specimen-head,
+.specimen-no,
+.specimen-year,
+.brief-grid dt,
+.case-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  font-variant-numeric: tabular-nums;
+}
+.eyebrow {
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+.project-meta,
+.case-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+}
+.case-kicker {
+  margin: 0 0 var(--space-xs);
+}
+.evidence {
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+.evidence-live {
+  color: var(--color-live);
+}
+.project-role,
+.case-role {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+.project-links {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: var(--space-xl);
+}
+.inspect-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--color-rule);
+  transition: text-decoration-color var(--dur-release) var(--ease-release);
+}
+.inspect-link:hover {
+  text-decoration-color: currentColor;
+  transition-duration: 0s;
+}
+
+/* ---------- Copy buttons ---------- */
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+}
+.button.copy-button {
+  gap: var(--space-xs);
+}
+.button-ghost {
+  background: transparent;
+  color: var(--color-darkroom-ink);
+  border: 1px solid var(--color-darkroom-rule);
+}
+.button-ghost:hover {
+  border-color: var(--color-darkroom-ink);
+}
+
+/* ---------- Recruiter brief ---------- */
+.recruiter-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-lg) var(--gap-columns);
+  padding-block: var(--space-lg);
+  border-block: 1px solid var(--color-rule);
+}
+.brief-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--space-md) var(--space-xl);
+  margin: 0;
+}
+.brief-grid dt {
+  color: var(--color-muted);
+  margin-bottom: var(--space-2xs);
+}
+.brief-grid dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.brief-actions .button {
+  min-height: 44px;
+  gap: var(--space-xs);
+  padding-inline: var(--space-md);
+}
+
+/* ---------- Traced architecture ---------- */
+.trace {
+  --trace-ink: var(--color-ink);
+  --trace-muted: var(--color-muted);
+  --trace-rule: var(--color-rule);
+  --trace-surface: var(--color-paper-2);
+  position: relative;
+  color: var(--trace-ink);
+}
+.trace-darkroom {
+  --trace-ink: var(--color-darkroom-ink);
+  --trace-muted: var(--color-darkroom-muted);
+  --trace-rule: var(--color-darkroom-rule);
+  --trace-surface: var(--color-darkroom-2);
+}
+.layer-interface {
+  --layer: var(--color-interface);
+}
+.layer-intelligence {
+  --layer: var(--color-intelligence);
+}
+.layer-infrastructure {
+  --layer: var(--color-infrastructure);
+}
+.trace-rail {
+  position: absolute;
+  top: 22px;
+  left: calc(50% / var(--trace-count));
+  right: calc(50% / var(--trace-count));
+  height: 1px;
+  background: var(--trace-rule);
+}
+.trace-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleX(var(--trace-progress));
+  transform-origin: left center;
+}
+.trace-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--trace-count), minmax(0, 1fr));
+}
+.trace-stage {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  padding: 15px var(--space-2xs) var(--space-md);
+  border: 0;
+  background: transparent;
+  color: var(--trace-muted);
+  text-align: center;
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  transition: color var(--dur-release) var(--ease-release);
+}
+.trace-stage:hover,
+.trace-stage[aria-selected='true'] {
+  color: var(--trace-ink);
+  transition-duration: 0s;
+}
+.trace-node {
+  width: 15px;
+  height: 15px;
+  margin-bottom: var(--space-xs);
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: var(--trace-surface);
+  transition:
+    background-color var(--dur-release) var(--ease-release),
+    transform var(--dur-release) var(--ease-release);
+}
+.trace-stage.is-passed .trace-node {
+  background: color-mix(in oklab, var(--color-accent) 60%, var(--trace-surface));
+  border-color: transparent;
+}
+.trace-stage[aria-selected='true'] .trace-node {
+  background: var(--layer);
+  border-color: var(--trace-ink);
+  transform: scale(1.35);
+  transition-duration: 0s;
+}
+.trace-index {
+  color: var(--trace-muted);
+}
+.trace-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.trace-panel {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--trace-rule);
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+  background: color-mix(in oklab, var(--trace-surface) 70%, transparent);
+}
+.trace-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--trace-muted);
+}
+.trace-layer {
+  color: var(--trace-ink);
+}
+.trace-layer::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-xs);
+  border-radius: 2px;
+  background: var(--layer);
+}
+.trace-detail {
+  margin-top: var(--space-md);
+  max-width: 52ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* ---------- Darkroom chapter ---------- */
+.systems-chapter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--space-3xl);
+  background: var(--color-darkroom);
+  color: var(--color-darkroom-ink);
+}
+.systems-plate {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: clamp(440px, 46vw, 700px);
+  overflow: hidden;
+}
+.systems-plate img,
+.systems-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%; /* crop the empty left, never the last block */
+}
+.systems-loop {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+}
+.systems-loop.is-playing {
+  opacity: 1;
+}
+/* Fade the plate into the darkroom: left for headline legibility, bottom into the trace. */
+.systems-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-darkroom) 8%, color-mix(in oklab, var(--color-darkroom) 55%, transparent) 34%, transparent 62%),
+    linear-gradient(180deg, transparent 50%, var(--color-darkroom) 96%);
+}
+.systems-chapter :focus-visible {
+  outline-color: var(--color-darkroom-ink);
+}
+.systems-inner {
+  display: grid;
+  gap: var(--space-2xl);
+  padding-block: var(--space-4xl);
+}
+.systems-head {
+  display: grid;
+  grid-template-columns: minmax(0, 36rem);
+  gap: var(--space-md);
+  min-height: clamp(260px, 26vw, 400px);
+  align-content: start;
+}
+.systems-head .eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-darkroom-muted);
+}
+.systems-head h2 {
+  font-size: var(--text-section);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+}
+.systems-head > p:last-child {
+  max-width: 40ch;
+  color: var(--color-darkroom-muted);
+}
+.systems-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.systems-switch button {
+  display: grid;
+  gap: 2px;
+  min-height: 52px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-darkroom-rule);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-darkroom-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-release) var(--ease-release),
+    color var(--dur-release) var(--ease-release);
+}
+.systems-switch button small {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-darkroom-muted);
+}
+.systems-switch button:hover {
+  border-color: var(--color-darkroom-ink);
+  transition-duration: 0s;
+}
+.systems-switch button[aria-pressed='true'] {
+  background: var(--color-darkroom-ink);
+  color: var(--color-darkroom);
+  transition-duration: 0s;
+}
+.systems-switch button[aria-pressed='true'] small {
+  color: color-mix(in oklab, var(--color-darkroom) 70%, transparent);
+}
+.systems-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------- Specimen index (Works › Index view) ---------- */
+.specimen-index {
+  --specimen-cols: 4.25rem minmax(0, 1.5fr) minmax(0, 1.5fr) 5.5rem minmax(0, 1.7fr) 10.5rem;
+  border-top: 1px solid var(--color-ink);
+}
+.specimen-index ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.specimen-head,
+.specimen-row {
+  display: grid;
+  grid-template-columns: var(--specimen-cols);
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-md) var(--space-sm);
+}
+.specimen-head {
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-rule);
+}
+.specimen-row {
+  position: relative;
+  min-height: 64px;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  transition:
+    background-color var(--dur-release) var(--ease-release),
+    color var(--dur-release) var(--ease-release);
+}
+.specimen-row:hover,
+.specimen-row:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transition-duration: 0s;
+}
+.specimen-row:hover .evidence,
+.specimen-row:focus-visible .evidence,
+.specimen-row:hover .specimen-no,
+.specimen-row:focus-visible .specimen-no {
+  color: inherit;
+}
+.specimen-no {
+  color: var(--color-muted);
+}
+.specimen-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+.specimen-role,
+.specimen-stack {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.specimen-evidence,
+.specimen-row .evidence {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  white-space: normal;
+}
+.specimen-thumb {
+  position: absolute;
+  /* sits over the Stack column (evidence col + gap + padding from the right edge) */
+  right: calc(10.5rem + var(--space-md) + var(--space-sm));
+  top: 50%;
+  z-index: var(--z-raised);
+  width: 220px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(-2deg) scale(0.96);
+  transition:
+    opacity var(--dur-release) var(--ease-release),
+    transform var(--dur-release) var(--ease-release);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1101px) {
+  .specimen-row:hover .specimen-stack {
+    visibility: hidden;
+  }
+  .specimen-row:hover .specimen-thumb {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-2deg) scale(1);
+    transition-duration: 0.18s;
+  }
+}
+
+/* ---------- Case-file dialog (native <dialog>) ---------- */
+body:has(.case-dialog[open]) {
+  overflow: hidden;
+}
+.case-dialog {
+  width: min(840px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(92dvh, 1100px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 32px 80px oklch(20% 0.01 45 / 0.28);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.case-dialog::backdrop {
+  background: var(--color-modal-backdrop);
+  backdrop-filter: blur(3px);
+}
+.case-dialog-body {
+  padding: var(--space-xl);
+}
+.case-dialog h2:focus {
+  outline: none;
+}
+.case-dialog .project-modal-header h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+}
+.case-trace {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+}
+.case-section-title {
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: var(--tracking-meta);
+  color: var(--color-muted);
+}
+.case-section-title::before {
+  content: '(';
+}
+.case-section-title::after {
+  content: ')';
+}
+.case-dialog .project-tags li {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+}
+
+/* ---------- Motion (opt-in only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .trace-rail-fill {
+    transition: transform 0.6s var(--ease-wipe);
+  }
+  .trace-detail {
+    animation: trace-in 0.42s var(--ease-out) both;
+  }
+  .case-dialog[open] {
+    animation: case-in 0.42s var(--ease-out) both;
+  }
+  .case-dialog[open]::backdrop {
+    animation: fade-in 0.3s var(--ease-out) both;
+  }
+}
+@keyframes trace-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes case-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-stage[aria-selected='true'] .trace-node {
+    transform: none;
+  }
+  .specimen-thumb {
+    transition: none !important;
+  }
+  .systems-loop {
+    display: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 761px) and (max-width: 1200px) {
+  /* Blocks drift under the headline column on narrower desktops: deepen the left scrim. */
+  .systems-plate::after {
+    background:
+      linear-gradient(90deg, var(--color-darkroom) 30%, color-mix(in oklab, var(--color-darkroom) 72%, transparent) 62%, transparent 92%),
+      linear-gradient(180deg, transparent 50%, var(--color-darkroom) 96%);
+  }
+}
+@media (max-width: 1100px) {
+  .recruiter-brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brief-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .specimen-index {
+    --specimen-cols: 3.5rem minmax(0, 1.4fr) minmax(0, 1.3fr) 5rem 9rem;
+  }
+  .specimen-head span:nth-child(5),
+  .specimen-stack {
+    display: none;
+  }
+  .specimen-thumb {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .brief-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brief-actions .button {
+    flex: 1 1 auto;
+  }
+  .systems-inner {
+    padding-block: var(--space-3xl);
+    gap: var(--space-xl);
+  }
+  .systems-plate {
+    position: relative;
+    z-index: auto;
+    height: 210px;
+  }
+  .systems-plate img {
+    object-position: 78% 50%;
+  }
+  .systems-loop {
+    display: none; /* window narrowed after mount: keep the aligned still */
+  }
+  .systems-plate::after {
+    background: linear-gradient(180deg, transparent 45%, var(--color-darkroom) 100%);
+  }
+  .systems-plate + .systems-inner {
+    padding-top: var(--space-md);
+  }
+  .systems-head {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .systems-switch button {
+    flex: 1 1 calc(50% - var(--space-xs));
+  }
+  /* Vertical trace on phones: the stage list's left border becomes the rail. */
+  .trace-rail {
+    display: none;
+  }
+  .trace-stages {
+    grid-template-columns: minmax(0, 1fr);
+    border-left: 1px solid var(--trace-rule);
+    margin-left: 19px;
+  }
+  .trace-stage {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-left: -8px;
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) 0;
+    text-align: left;
+  }
+  .trace-node {
+    margin: 0;
+  }
+  .trace-panel {
+    padding: var(--space-md);
+  }
+  .specimen-head {
+    display: none;
+  }
+  .specimen-row {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'no name year'
+      'no role role'
+      'no evidence evidence';
+    row-gap: var(--space-2xs);
+  }
+  .specimen-no {
+    grid-area: no;
+    align-self: start;
+  }
+  .specimen-name {
+    grid-area: name;
+  }
+  .specimen-year {
+    grid-area: year;
+  }
+  .specimen-role {
+    grid-area: role;
+    color: inherit;
+  }
+  .specimen-row .evidence {
+    grid-area: evidence;
+  }
+  .case-dialog {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .case-dialog-body {
+    padding: var(--space-lg) var(--space-md);
+  }
+}

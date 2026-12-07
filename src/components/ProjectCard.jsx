@@ -1,6 +1,10 @@
-import { ArrowUpRight, Github, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Github, ChevronRight, ScanSearch } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { projectGroups } from '../data/projectGroups';
+import { caseFiles, evidenceFor } from '../data/caseFiles';
+import { useCaseFile } from '../hooks/useCaseFile';
+import IllustrativePlate from './IllustrativePlate';
 
 const newScreenshots = {
   9: 'js-universe-v3.png',
@@ -39,6 +43,8 @@ function ProjectArtwork({ project }) {
         height="900"
       />
     );
+  const plate = caseFiles[project.id]?.plate;
+  if (plate) return <IllustrativePlate name={plate} />;
   const data = diagrams[project.id];
   const category = projectGroups[project.id];
   return (
@@ -70,8 +76,10 @@ function ProjectArtwork({ project }) {
 
 export default function ProjectCard({ project, featured = false }) {
   const title = project.title.split('(')[0].trim();
-  const hasRepository =
-    project.githubUrl && project.githubUrl !== portfolioData.personal.social.github;
+  const { hrefFor } = useCaseFile();
+  const file = caseFiles[project.id] || {};
+  const evidence = evidenceFor(project, portfolioData.personal.social.github);
+  const hasRepository = evidence.source;
   return (
     <article
       className={`project-card${featured ? ' project-featured' : ''}`}
@@ -82,7 +90,14 @@ export default function ProjectCard({ project, featured = false }) {
       </div>
       <div className="project-details">
         <h3>{title}</h3>
-        <span className="project-category">{projectGroups[project.id]}</span>
+        <p className="project-meta">
+          <span>{projectGroups[project.id]}</span>
+          {file.period && <span>{file.period}</span>}
+          <span className={evidence.live ? 'evidence evidence-live' : 'evidence'}>
+            {evidence.live ? '[Live]' : '[Private build]'}
+          </span>
+        </p>
+        {file.role && <p className="project-role">{file.role}</p>}
         <p>{project.description}</p>
         <ul className="project-tags" aria-label="Technologies">
           {project.tags.slice(0, featured ? 4 : 3).map((tag) => (
@@ -90,15 +105,19 @@ export default function ProjectCard({ project, featured = false }) {
           ))}
         </ul>
         <div className="project-links">
+          <Link className="inspect-link" to={hrefFor(project)} state={{ caseFile: true }}>
+            <ScanSearch size={17} aria-hidden="true" />
+            {file.steps ? 'Inspect the build' : 'Open case file'}
+            <span className="sr-only">: {title}</span>
+          </Link>
           {project.liveUrl ? (
             <a
               className="text-link"
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`View ${title} live`}
             >
-              View project
+              View live<span className="sr-only">: {title}</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           ) : (
@@ -106,7 +125,7 @@ export default function ProjectCard({ project, featured = false }) {
               className="text-link"
               href={`mailto:${portfolioData.personal.email}?subject=${encodeURIComponent('Tell me about ' + title)}`}
             >
-              Discuss this project
+              Discuss this project<span className="sr-only">: {title}</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           )}

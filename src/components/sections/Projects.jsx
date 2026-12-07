@@ -1,24 +1,26 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import ProjectCard from '../ProjectCard';
 import ProjectFolioFolder from '../visuals/ProjectFolioFolder';
-import ProjectDetailModal from '../ProjectDetailModal';
+import { useCaseFile } from '../../hooks/useCaseFile';
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const { open } = useCaseFile();
   const flagship = portfolioData.projects.find((project) => project.id === 1);
 
   return (
     <section id="projects" className="selected-work">
       <div className="container section">
         <div className="section-heading">
-          <h2>
-            Different problems.
-            <br />
-            Built all the way through.
-          </h2>
+          <div>
+            <p className="eyebrow">(01) Selected work</p>
+            <h2>
+              Different problems.
+              <br />
+              Built all the way through.
+            </h2>
+          </div>
           <p className="section-aside">
             A closer look at the interfaces, intelligence, and infrastructure I’ve shipped.
           </p>
@@ -39,7 +41,7 @@ export default function Projects() {
             </div>
           </div>
           <ProjectFolioFolder
-            onSelectProject={setSelectedProject}
+            onSelectProject={open}
             surface="field"
             autoOpen
           />
@@ -52,7 +54,6 @@ export default function Projects() {
           </Link>
         </div>
       </div>
-      <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }
