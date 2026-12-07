@@ -2,15 +2,18 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
 import ProjectCard from '../ProjectCard';
+import ProjectFolioFolder from '../visuals/ProjectFolioFolder';
+import ProjectDetailModal from '../ProjectDetailModal';
 import { projectGroups } from '../../data/projectGroups';
 import PageHeading from '../PageHeading';
-import { Grid2X2, List } from 'lucide-react';
+import { FolderOpen, Grid2X2, List } from 'lucide-react';
 
 const categories = ['All work', 'AI systems', 'Full stack', 'Interactive web'];
 
 export default function WorksDirectory() {
   const [filter, setFilter] = useState('All work');
   const [view, setView] = useState('grid');
+  const [selectedProject, setSelectedProject] = useState(null);
   const reducedMotion = useReducedMotion();
   const projects = portfolioData.projects.filter(
     (project) => filter === 'All work' || projectGroups[project.id] === filter
@@ -60,21 +63,39 @@ export default function WorksDirectory() {
             >
               <List size={19} aria-hidden="true" />
             </button>
+            <button
+              type="button"
+              aria-label="Folder view"
+              aria-pressed={view === 'folder'}
+              onClick={() => setView('folder')}
+            >
+              <FolderOpen size={17} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
       <h2 className="sr-only">Projects</h2>
-      <motion.div
-        key={filter}
-        className={`project-grid ${view === 'list' ? 'project-list' : ''}`}
-        initial={{ opacity: reducedMotion ? 1 : 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.25 }}
-      >
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </motion.div>
+      {view === 'folder' ? (
+        <ProjectFolioFolder
+          initialCategory={filter}
+          surface="paper"
+          autoOpen
+          onSelectProject={setSelectedProject}
+        />
+      ) : (
+        <motion.div
+          key={`${filter}-${view}`}
+          className={`project-grid ${view === 'list' ? 'project-list' : ''}`}
+          initial={reducedMotion ? false : { y: 12 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </motion.div>
+      )}
+      <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }

@@ -34,7 +34,7 @@ function ProjectArtwork({ project }) {
         className="project-image"
         src={src}
         alt={`${project.title.split('(')[0].trim()} website screenshot`}
-        loading="lazy"
+        loading="eager"
         width="1280"
         height="900"
       />

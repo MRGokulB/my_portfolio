@@ -4,22 +4,41 @@ import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import BuildStack from '../visuals/BuildStack';
 
+const heroEase = [0.16, 1, 0.3, 1];
+
 export default function Hero() {
   const reduced = useReducedMotion();
   return (
     <section className="hero container" aria-labelledby="hero-title">
-      <motion.div
-        className="hero-heading"
-        initial={{ y: reduced ? 0 : 12 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      >
+      <div className="hero-heading">
         <h1 id="hero-title">
-          From first click
-          <br />
-          to final deploy.
+          <span className="hero-line-mask">
+            <motion.span
+              className="hero-line-inner"
+              initial={reduced ? false : { y: '108%' }}
+              animate={{ y: '0%' }}
+              transition={{ duration: 0.65, ease: heroEase }}
+            >
+              From first click
+            </motion.span>
+          </span>
+          <span className="hero-line-mask">
+            <motion.span
+              className="hero-line-inner"
+              initial={reduced ? false : { y: '108%' }}
+              animate={{ y: '0%' }}
+              transition={{ duration: 0.72, delay: 0.08, ease: heroEase }}
+            >
+              to final deploy.
+            </motion.span>
+          </span>
         </h1>
-        <div className="hero-intro">
+        <motion.div
+          className="hero-intro"
+          initial={reduced ? false : { y: 14 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.68, delay: 0.14, ease: heroEase }}
+        >
           <p>I’m Gangaprasad. I build interfaces, AI, and the cloud systems underneath.</p>
           <div className="hero-actions">
             <Link to="/works" className="button button-primary">
@@ -35,8 +54,8 @@ export default function Hero() {
               View résumé
             </a>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
       <BuildStack />
       <div className="hero-bottom">
         <span>Full stack engineer. Based in India.</span>

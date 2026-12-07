@@ -1,23 +1,50 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
+import Reveal from '../motion/Reveal';
 
 export default function AboutPreview() {
+  const reduced = useReducedMotion();
+  const frameRef = useRef(null);
+
+  const onMove = (event) => {
+    if (reduced || event.pointerType !== 'mouse' || !frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
+    const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    frameRef.current.style.transform = `perspective(900px) rotateY(${(nx * 4.5).toFixed(2)}deg) rotateX(${(-ny * 3.5).toFixed(2)}deg)`;
+  };
+
+  const onLeave = () => {
+    if (frameRef.current) {
+      frameRef.current.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    }
+  };
+
   return (
     <section className="about-preview container">
-      <div className="about-preview-portrait">
-        <img
-          src={`${import.meta.env.BASE_URL}profile.jpg`}
-          alt="Gangaprasad Boddawar"
-          width="896"
-          height="1200"
-          loading="lazy"
-        />
-        <span>
-          <MapPin size={15} aria-hidden="true" />
-          Nanded, India
-        </span>
-      </div>
-      <div className="about-preview-copy">
+      <Reveal className="about-preview-frame-wrap">
+        <div
+          ref={frameRef}
+          className="about-preview-portrait"
+          onPointerMove={onMove}
+          onPointerLeave={onLeave}
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}profile.jpg`}
+            alt="Gangaprasad Boddawar"
+            width="896"
+            height="1200"
+            loading="eager"
+          />
+          <span>
+            <MapPin size={15} aria-hidden="true" />
+            Nanded, India
+          </span>
+        </div>
+      </Reveal>
+      <Reveal className="about-preview-copy" delay={0.08}>
         <h2>
           The human
           <br />
@@ -36,7 +63,7 @@ export default function AboutPreview() {
           A little more about me
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
-      </div>
+      </Reveal>
     </section>
   );
 }

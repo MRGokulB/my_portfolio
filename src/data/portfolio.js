@@ -102,8 +102,7 @@ export const portfolioData = {
       title: "Advertisement Compliance Management System",
       description:
         "A task management and compliance tracking platform with multi-role access, real-time collaboration, and enterprise-grade security.",
-      image:
-        "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?w=800&h=600&fit=crop",
+      image: null,
       tags: ["React.js", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "Prisma", "Socket.io", "AWS S3"],
       liveUrl: "",
       githubUrl: "https://github.com/MRGokulB",
@@ -114,8 +113,7 @@ export const portfolioData = {
       title: "GPS Management System",
       description:
         "An AI-powered tender and GPS management system with smart document processing, keyword extraction, and candidate matching.",
-      image:
-        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=600&fit=crop",
+      image: null,
       tags: ["React.js", "FastAPI", "MongoDB", "OpenAI API", "AWS Lambda", "Vercel"],
       liveUrl: "",
       githubUrl: "https://github.com/MRGokulB",
@@ -126,8 +124,7 @@ export const portfolioData = {
       title: "Herbs Magic (E-commerce Frontend)",
       description:
         "A modern e-commerce interface designed to improve engagement and performance using React.js and Tailwind CSS.",
-      image:
-        "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=800&h=600&fit=crop",
+      image: `${import.meta.env.BASE_URL}assets/herbs-magic-v3.png`,
       tags: ["React.js", "Tailwind CSS", "REST API", "React Router", "UI Optimization"],
       liveUrl: "https://www.theherbsmagic.com/",
       githubUrl: "https://github.com/MRGokulB",
@@ -138,8 +135,7 @@ export const portfolioData = {
       title: "Mane Mess (Smart Tiffin Service)",
       description:
         "A complete digital ecosystem for a tiffin service, featuring user/admin portals, subscription management, and QR-based daily tracking.",
-      image:
-        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop",
+      image: `${import.meta.env.BASE_URL}assets/mane-mess-v3.png`,
       tags: ["React.js", "Firebase", "Tailwind CSS", "Framer Motion", "i18next"],
       liveUrl: "https://manemess.in",
       githubUrl: "https://github.com/MRGokulB",
@@ -150,8 +146,7 @@ export const portfolioData = {
       title: "GCON Nanded (Government College Website)",
       description:
         "Designed, developed, and hosted the official website for Government College of Nursing, Nanded, ensuring an accessible and modern user experience.",
-      image:
-        "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=800&auto=format&fit=crop",
+      image: `${import.meta.env.BASE_URL}assets/gcon-nanded-v3.png`,
       tags: ["React.js", "Tailwind CSS", "Node.js", "Full Stack Development", "Responsive Design"],
       liveUrl: "https://gconnanded.in",
       githubUrl: "https://github.com/MRGokulB",
