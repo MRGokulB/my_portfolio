@@ -1,4 +1,4 @@
-/* Editorial elevation layer — mono metadata, evidence tags, traced architecture, darkroom chapter,
+/* Editorial elevation layer — mono metadata, evidence tags, traced architecture,
  * specimen index and native <dialog> case files. Mechanics distilled from referenceUI (heatbureau
  * bracketed mono tags, bleibtgleich 0s-in / 400ms-out hover, 2xa parenthesised indexing) on native scroll. */
 
@@ -118,14 +118,6 @@ body {
 .button.copy-button {
   gap: var(--space-xs);
 }
-.button-ghost {
-  background: transparent;
-  color: var(--color-darkroom-ink);
-  border: 1px solid var(--color-darkroom-rule);
-}
-.button-ghost:hover {
-  border-color: var(--color-darkroom-ink);
-}
 
 /* ---------- Recruiter brief ---------- */
 .recruiter-brief {
@@ -170,12 +162,6 @@ body {
   --trace-surface: var(--color-paper-2);
   position: relative;
   color: var(--trace-ink);
-}
-.trace-darkroom {
-  --trace-ink: var(--color-darkroom-ink);
-  --trace-muted: var(--color-darkroom-muted);
-  --trace-rule: var(--color-darkroom-rule);
-  --trace-surface: var(--color-darkroom-2);
 }
 .layer-interface {
   --layer: var(--color-interface);
@@ -291,118 +277,6 @@ body {
   text-wrap: pretty;
 }
 
-/* ---------- Darkroom chapter ---------- */
-.systems-chapter {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-top: var(--space-3xl);
-  background: var(--color-darkroom);
-  color: var(--color-darkroom-ink);
-}
-.systems-plate {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: clamp(440px, 46vw, 700px);
-  overflow: hidden;
-}
-.systems-plate img,
-.systems-loop {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 100% 50%; /* crop the empty left, never the last block */
-}
-.systems-loop {
-  opacity: 0;
-  transition: opacity 0.9s var(--ease-out);
-}
-.systems-loop.is-playing {
-  opacity: 1;
-}
-/* Fade the plate into the darkroom: left for headline legibility, bottom into the trace. */
-.systems-plate::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--color-darkroom) 8%, color-mix(in oklab, var(--color-darkroom) 55%, transparent) 34%, transparent 62%),
-    linear-gradient(180deg, transparent 50%, var(--color-darkroom) 96%);
-}
-.systems-chapter :focus-visible {
-  outline-color: var(--color-darkroom-ink);
-}
-.systems-inner {
-  display: grid;
-  gap: var(--space-2xl);
-  padding-block: var(--space-4xl);
-}
-.systems-head {
-  display: grid;
-  grid-template-columns: minmax(0, 36rem);
-  gap: var(--space-md);
-  min-height: clamp(260px, 26vw, 400px);
-  align-content: start;
-}
-.systems-head .eyebrow {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--color-darkroom-muted);
-}
-.systems-head h2 {
-  font-size: var(--text-section);
-  line-height: 1.02;
-  letter-spacing: var(--tracking-display);
-}
-.systems-head > p:last-child {
-  max-width: 40ch;
-  color: var(--color-darkroom-muted);
-}
-.systems-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-}
-.systems-switch button {
-  display: grid;
-  gap: 2px;
-  min-height: 52px;
-  padding: var(--space-xs) var(--space-md);
-  border: 1px solid var(--color-darkroom-rule);
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-darkroom-ink);
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--dur-release) var(--ease-release),
-    color var(--dur-release) var(--ease-release);
-}
-.systems-switch button small {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-darkroom-muted);
-}
-.systems-switch button:hover {
-  border-color: var(--color-darkroom-ink);
-  transition-duration: 0s;
-}
-.systems-switch button[aria-pressed='true'] {
-  background: var(--color-darkroom-ink);
-  color: var(--color-darkroom);
-  transition-duration: 0s;
-}
-.systems-switch button[aria-pressed='true'] small {
-  color: color-mix(in oklab, var(--color-darkroom) 70%, transparent);
-}
-.systems-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
 
 /* ---------- Specimen index (Works › Index view) ---------- */
 .specimen-index {
@@ -592,20 +466,9 @@ body:has(.case-dialog[open]) {
   .specimen-thumb {
     transition: none !important;
   }
-  .systems-loop {
-    display: none;
-  }
 }
 
 /* ---------- Responsive ---------- */
-@media (min-width: 761px) and (max-width: 1200px) {
-  /* Blocks drift under the headline column on narrower desktops: deepen the left scrim. */
-  .systems-plate::after {
-    background:
-      linear-gradient(90deg, var(--color-darkroom) 30%, color-mix(in oklab, var(--color-darkroom) 72%, transparent) 62%, transparent 92%),
-      linear-gradient(180deg, transparent 50%, var(--color-darkroom) 96%);
-  }
-}
 @media (max-width: 1100px) {
   .recruiter-brief {
     grid-template-columns: minmax(0, 1fr);
@@ -630,34 +493,6 @@ body:has(.case-dialog[open]) {
   }
   .brief-actions .button {
     flex: 1 1 auto;
-  }
-  .systems-inner {
-    padding-block: var(--space-3xl);
-    gap: var(--space-xl);
-  }
-  .systems-plate {
-    position: relative;
-    z-index: auto;
-    height: 210px;
-  }
-  .systems-plate img {
-    object-position: 78% 50%;
-  }
-  .systems-loop {
-    display: none; /* window narrowed after mount: keep the aligned still */
-  }
-  .systems-plate::after {
-    background: linear-gradient(180deg, transparent 45%, var(--color-darkroom) 100%);
-  }
-  .systems-plate + .systems-inner {
-    padding-top: var(--space-md);
-  }
-  .systems-head {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
-  .systems-switch button {
-    flex: 1 1 calc(50% - var(--space-xs));
   }
   /* Vertical trace on phones: the stage list's left border becomes the rail. */
   .trace-rail {

@@ -5,7 +5,7 @@ const pad = (n) => String(n).padStart(2, '0');
 
 // Inspectable architecture: a WAI-ARIA tablist of pipeline stages. Arrow keys / Home / End move
 // between stages; the selected stage is owned by the caller (URL or local state).
-export default function SystemTrace({ steps, step, onStep, title, tone = 'paper' }) {
+export default function SystemTrace({ steps, step, onStep, title }) {
   const id = useId();
   const tabs = useRef([]);
   const active = steps[step - 1];
@@ -25,7 +25,7 @@ export default function SystemTrace({ steps, step, onStep, title, tone = 'paper'
   };
 
   return (
-    <div className={`trace trace-${tone}`} style={{ '--trace-progress': progress, '--trace-count': steps.length }}>
+    <div className="trace" style={{ '--trace-progress': progress, '--trace-count': steps.length }}>
       <div className="trace-rail" aria-hidden="true">
         <span className="trace-rail-fill" />
       </div>
