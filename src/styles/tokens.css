@@ -83,11 +83,12 @@
   --z-tooltip: 600;
   --tracking-display: -0.035em;
   /* Editorial layer: mono metadata, hairlines (referenceUI audit: heatbureau, bleibtgleich, 2xa) */
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
   --text-meta: 0.75rem;
   --tracking-meta: 0.02em;
   --color-hairline: oklch(25% 0.009 45 / 0.12);
   --color-live: oklch(44% 0.11 150);
+  --color-route: oklch(58% 0.19 35); /* brand coral, >=3:1 on paper for graphics */
   --ease-release: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
   --dur-release: 400ms;

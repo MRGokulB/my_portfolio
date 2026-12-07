@@ -10,7 +10,7 @@ export default function Experience() {
     <section className="experience section container" aria-labelledby="experience-title">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">(02) Experience</p>
+          <p className="eyebrow">(03) Experience</p>
           <h2 id="experience-title">Where I’ve been building.</h2>
         </div>
         <p className="section-aside">
