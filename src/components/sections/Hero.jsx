@@ -1,77 +1,79 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
-import BuildStack from '../visuals/BuildStack';
-
-const heroEase = [0.16, 1, 0.3, 1];
 
 export default function Hero() {
-  const reduced = useReducedMotion();
+  const cover = import.meta.env.BASE_URL + 'assets/plates/registration';
   return (
-    <section className="hero container" aria-labelledby="hero-title">
-      <div className="hero-heading">
-        <h1 id="hero-title">
-          <span className="hero-line-mask">
-            <motion.span
-              className="hero-line-inner"
-              initial={reduced ? false : { y: '108%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 0.65, ease: heroEase }}
-            >
-              From first click
-            </motion.span>
-          </span>
-          <span className="hero-line-mask">
-            <motion.span
-              className="hero-line-inner"
-              initial={reduced ? false : { y: '108%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 0.72, delay: 0.08, ease: heroEase }}
-            >
-              to final deploy.
-            </motion.span>
-          </span>
-        </h1>
-        <motion.div
-          className="hero-intro"
-          initial={reduced ? false : { y: 14 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.68, delay: 0.14, ease: heroEase }}
-        >
-          <p>I’m Gangaprasad. I build interfaces, AI, and the cloud systems underneath.</p>
-          <div className="hero-actions">
-            <Link to="/works" className="button button-primary">
-              Explore my work
-              <ArrowUpRight size={18} aria-hidden="true" />
+    <section className="cover container" aria-labelledby="cover-title">
+      <div className="cover-spread">
+        <div className="cover-type">
+          <p className="cover-byline">
+            Gangaprasad Boddawar <span>/ Engineering portfolio</span>
+          </p>
+          <h1 id="cover-title">
+            Software
+            <br />
+            <span className="title-line">in practice.</span>
+          </h1>
+          <p className="cover-intro">
+            I’m a full stack and AI engineer in Nanded, India. I build the interfaces people use and
+            the systems that keep them running.
+          </p>
+          <div className="cover-actions">
+            <Link className="button button-primary" to="/works">
+              Explore the work <ArrowDownRight size={18} aria-hidden="true" />
             </Link>
             <a
+              className="resume-link"
               href={portfolioData.personal.resume}
               target="_blank"
               rel="noreferrer"
-              className="resume-link"
             >
-              View résumé
+              View résumé <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
-        </motion.div>
-      </div>
-      <BuildStack />
-      <div className="hero-bottom">
-        <span>Full stack engineer. Based in India.</span>
-        <button
-          className="scroll-prompt"
-          type="button"
-          onClick={() =>
-            document
-              .getElementById('projects')
-              ?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })
-          }
+        </div>
+        <Link
+          to="/?project=proposal-engine&step=compile"
+          state={{ inspection: true }}
+          className="cover-plate"
         >
-          A few things I’ve built
-          <ArrowDown size={16} aria-hidden="true" />
-        </button>
+          <div className="plate-frame">
+            <img
+              src={cover + '-1168.webp'}
+              srcSet={cover + '-640.webp 640w, ' + cover + '-1168.webp 1168w'}
+              sizes="(max-width: 760px) 94vw, 49vw"
+              fetchPriority="high"
+              width="1168"
+              height="880"
+              alt="An editorial illustration of registration plates aligned above a metal base."
+            />
+          </div>
+          <div className="plate-caption">
+            <div>
+              <span>Cover illustration</span>
+              <strong>Proposal Capture Engine</strong>
+            </div>
+            <span className="sr-only">Inspect the PDF compilation stage</span>
+            <ArrowUpRight size={21} aria-hidden="true" />
+          </div>
+        </Link>
       </div>
+      <dl className="cover-facts">
+        <div>
+          <dt>Practice</dt>
+          <dd>Full stack & AI engineering</dd>
+        </div>
+        <div>
+          <dt>Core tools</dt>
+          <dd>React, FastAPI, PostgreSQL</dd>
+        </div>
+        <div>
+          <dt>Working hours</dt>
+          <dd>India, with US Eastern overlap</dd>
+        </div>
+      </dl>
     </section>
   );
 }

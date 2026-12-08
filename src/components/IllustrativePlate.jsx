@@ -1,21 +1,15 @@
-import { plateSources } from '../data/caseFiles';
-
-// Clearly labelled so nobody mistakes the still life for a product screenshot.
-export default function IllustrativePlate({ name, sizes = '(max-width: 760px) 100vw, 50vw', eager = false }) {
-  const { src, srcSet } = plateSources(name);
+export default function IllustrativePlate({ name }) {
+  const base = import.meta.env.BASE_URL + 'assets/plates/' + name;
   return (
-    <figure className="illustrative-plate">
-      <img
-        src={src}
-        srcSet={srcSet}
-        sizes={sizes}
-        alt=""
-        width="1600"
-        height="1194"
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-      />
-      <figcaption>[Illustrative plate · private system, no public screenshots]</figcaption>
-    </figure>
+    <img
+      src={base + '.webp'}
+      srcSet={base + '-800.webp 800w, ' + base + '.webp 1600w'}
+      sizes="(max-width: 760px) 100vw, 50vw"
+      alt=""
+      width="1600"
+      height="1194"
+      loading="lazy"
+      decoding="async"
+    />
   );
 }

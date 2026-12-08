@@ -8,9 +8,9 @@ export default function About() {
   return (
     <section className="about-section section container">
       <PageHeading
-        title="The person behind"
-        accent="the pull requests."
-        aside="Gangaprasad Boddawar"
+        title="Gangaprasad"
+        accent="Boddawar."
+        aside="Full stack & AI engineer"
       />
       <div className="about-grid">
         <Reveal className="portrait-frame">
@@ -52,8 +52,8 @@ export default function About() {
               <strong>Web, AI & cloud</strong>
             </div>
             <div>
-              <span>Approach</span>
-              <strong>Build. Learn. Refine.</strong>
+              <span>Remote hours</span>
+              <strong>US Eastern overlap</strong>
             </div>
           </div>
           <a

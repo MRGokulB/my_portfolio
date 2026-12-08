@@ -1,58 +1,40 @@
-import { Braces, Cpu, Cloud, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import Reveal from '../motion/Reveal';
-
-const nodes = [
-  {
-    tone: 'interface',
-    Icon: Braces,
-    title: 'What people use',
-    detail: 'React interfaces and product experiences',
-  },
-  {
-    tone: 'intelligence',
-    Icon: Cpu,
-    title: 'What makes it useful',
-    detail: 'FastAPI, retrieval, and structured AI outputs',
-  },
-  {
-    tone: 'infrastructure',
-    Icon: Cloud,
-    title: 'What keeps it running',
-    detail: 'Docker, Cloud Run, and deployment pipelines',
-  },
-];
+import { ArrowUpRight } from 'lucide-react';
+import { records } from '../../data/projectRecords';
 
 export default function Introduction() {
+  const record = records[11];
   return (
-    <section className="introduction container">
-      <Reveal className="intro-statement">
-        <h2>The interface is just the beginning.</h2>
+    <section className="build-note container">
+      <div className="note-intro">
+        <h2>
+          From solicitation
+          <br />
+          to compiled PDF.
+        </h2>
         <p>
-          At Enclavia, my work connects React interfaces, AI workflows, and containerized services.
-          I like knowing how the whole thing fits together.
+          At Enclavia I built a capture desk that reads requirements, retrieves supporting material
+          and compiles a proposal. Each stage has a different job.
         </p>
-        <Link className="text-link" to="/about">
-          Meet the engineer
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
-      </Reveal>
-      <Reveal className="system-diagram" delay={0.08} aria-label="Technologies used in my Enclavia work">
-        {nodes.map((item) => {
-          const Icon = item.Icon;
-          return (
-            <div key={item.title} className={`system-node node-${item.tone}`}>
-              <span className={`system-node-icon icon-${item.tone}`} aria-hidden="true">
-                <Icon size={22} />
-              </span>
-              <div>
-                <strong>{item.title}</strong>
-                <span>{item.detail}</span>
-              </div>
-            </div>
-          );
-        })}
-      </Reveal>
+      </div>
+      <div className="note-steps">
+        {record.steps.map(([key, label, input, output], i) => (
+          <Link
+            key={key}
+            state={{ inspection: true }}
+            to={'/?project=' + record.slug + '&step=' + key}
+          >
+            <span className="note-count">{String(i + 1).padStart(2, '0')}</span>
+            <span>
+              <strong>{label}</strong>
+              <small>
+                {input} to {output.toLowerCase()}
+              </small>
+            </span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

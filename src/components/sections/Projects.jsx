@@ -2,56 +2,24 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import ProjectCard from '../ProjectCard';
-import ProjectFolioFolder from '../visuals/ProjectFolioFolder';
-import { useCaseFile } from '../../hooks/useCaseFile';
+
+const selected = [1, 7, 9, 10].map((id) => portfolioData.projects.find((p) => p.id === id));
 
 export default function Projects() {
-  const { open } = useCaseFile();
-  const flagship = portfolioData.projects.find((project) => project.id === 1);
-
   return (
-    <section id="projects" className="selected-work">
-      <div className="container section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">(01) Selected work</p>
-            <h2>
-              Different problems.
-              <br />
-              Built all the way through.
-            </h2>
-          </div>
-          <p className="section-aside">
-            A closer look at the interfaces, intelligence, and infrastructure I’ve shipped.
-          </p>
-        </div>
-        {flagship && (
-          <div className="project-spotlight">
-            <ProjectCard project={flagship} featured />
-          </div>
-        )}
-        <div className="folio-section-wrap">
-          <div className="folio-section-intro">
-            <div>
-              <h3>Explore the complete build archive</h3>
-              <p>
-                Switch between AI systems, interactive web, and full stack volumes. Open any plate
-                for architecture details.
-              </p>
-            </div>
-          </div>
-          <ProjectFolioFolder
-            onSelectProject={open}
-            surface="field"
-            autoOpen
-          />
-        </div>
-        <div className="work-footer">
-          <span>Platforms, experiments, and a few things closer to home.</span>
-          <Link to="/works" className="button button-light">
-            Explore all {portfolioData.projects.length} projects
-            <ArrowUpRight size={18} aria-hidden="true" />
+    <section id="projects" className="highlights">
+      <div className="section container">
+        <div className="ledger-heading">
+          <h2>Selected work</h2>
+          <Link to="/works" className="text-link">
+            All {portfolioData.projects.length} projects{' '}
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
+        </div>
+        <div className="record-grid">
+          {selected.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { NavLink, Outlet, Link, useLocation, useNavigationType } from 'react-rou
 import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
+import { findProject } from '../data/projectRecords';
 import ProjectDetailModal from './ProjectDetailModal';
 
 const navigation = [
@@ -13,7 +14,7 @@ const navigation = [
 ];
 
 export default function Layout() {
-  const { pathname, key } = useLocation();
+  const { pathname, search, key } = useLocation();
   const navigationType = useNavigationType();
   const scrollPositions = useRef(new Map());
   const reducedMotion = useReducedMotion();
@@ -24,7 +25,8 @@ export default function Layout() {
   const { personal } = portfolioData;
 
   useEffect(() => {
-    const page = navigation.find((item) => item.path === pathname)?.name || 'Home';
+    const project = findProject(new URLSearchParams(search).get('project'));
+    const page = project?.title || navigation.find((item) => item.path === pathname)?.name || 'Home';
     document.title =
       page === 'Home'
         ? `${personal.name} · Full Stack & AI Systems Engineer`
@@ -36,7 +38,7 @@ export default function Layout() {
       mainRef.current?.focus({ preventScroll: true });
       previousPath.current = pathname;
     }
-  }, [pathname, key, navigationType, personal.name]);
+  }, [pathname, search, key, navigationType, personal.name]);
 
   useEffect(() => {
     // ponytail: in-memory per history entry; sessionStorage if reload restoration is ever needed.
@@ -101,9 +103,15 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
-        <Link to="/contact" className="header-contact">
-          Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        {pathname === '/contact' ? (
+          <a className="header-contact" href={personal.resume} target="_blank" rel="noreferrer">
+            View résumé <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        ) : (
+          <Link to="/contact" className="header-contact">
+            Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        )}
       </header>
       <main id="main-content" ref={mainRef} tabIndex={-1}>
         <motion.div

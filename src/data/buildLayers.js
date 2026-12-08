@@ -7,7 +7,7 @@ export const buildLayers = [
     description: 'Interactive explanations of V8, execution stacks, and memory.',
     projectId: 9,
     projectName: 'JavaScript Universe',
-    image: 'js-universe-v3.png',
+    image: 'javascript-universe-hero.webp',
     tools: ['React', 'Next.js', 'TypeScript'],
     detail: 'From a first interaction to a clearer understanding.',
   },

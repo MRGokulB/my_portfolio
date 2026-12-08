@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
 import { projectGroups } from '../../data/projectGroups';
+import ProjectImage from '../ProjectImage';
 
 const ASPECT = 0.78;
 const SPINE = 0.07;
@@ -228,6 +229,8 @@ function poseFor(L, S, lift) {
 export default function ProjectFolioFolder({
   onSelectProject,
   initialCategory,
+  volume,
+  onVolumeChange,
   surface = 'field',
   autoOpen = true,
 }) {
@@ -244,14 +247,11 @@ export default function ProjectFolioFolder({
   const glossRef = useRef(null);
   const lightRef = useRef(null);
 
-  const defaultVol =
-    VOLUMES.find((v) => v.id === initialCategory)?.id || VOLUMES[0].id;
-  const [volumeId, setVolumeId] = useState(defaultVol);
   const [open, setOpen] = useState(Boolean(reduced));
   const [size, setSize] = useState({ w: 0, h: 0 });
   const hasAutoOpened = useRef(false);
 
-  const activeCategory = initialCategory && initialCategory !== 'All work' ? initialCategory : volumeId;
+  const activeCategory = initialCategory && initialCategory !== 'All work' ? initialCategory : volume;
   const activeVolume = VOLUMES.find((v) => v.id === activeCategory) || VOLUMES[0];
 
   const sheets = useMemo(() => {
@@ -274,12 +274,6 @@ export default function ProjectFolioFolder({
     raf: 0,
     last: 0,
   });
-
-  useEffect(() => {
-    if (initialCategory && initialCategory !== 'All work') {
-      setVolumeId(initialCategory);
-    }
-  }, [initialCategory]);
 
   const paint = useCallback(() => {
     const s = m.current;
@@ -376,6 +370,8 @@ export default function ProjectFolioFolder({
   useEffect(() => {
     m.current.reduced = Boolean(reduced);
     if (reduced) {
+      cancelAnimationFrame(m.current.raf);
+      m.current.raf = 0;
       m.current.open = true;
       m.current.S = restState(sheets.length, true);
       setOpen(true);
@@ -404,9 +400,10 @@ export default function ProjectFolioFolder({
   }, [autoOpen, reduced, kick]);
 
   useEffect(() => {
-    const rafId = m.current.raf;
+    const state = m.current;
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      cancelAnimationFrame(state.raf);
+      state.raf = 0;
     };
   }, []);
 
@@ -425,7 +422,7 @@ export default function ProjectFolioFolder({
 
   const switchVolume = (id) => {
     if (id === activeVolume.id) return;
-    setVolumeId(id);
+    onVolumeChange(id);
     m.current.S = restState(3, true);
     m.current.open = true;
     setOpen(true);
@@ -451,15 +448,14 @@ export default function ProjectFolioFolder({
     <div className={`folio-explorer folio-surface-${surface}`}>
       <div className="folio-toolbar">
         {(!initialCategory || initialCategory === 'All work') && (
-          <div className="folio-volumes" role="tablist" aria-label="Project archive volumes">
+          <div className="folio-volumes" role="group" aria-label="Project archive volumes">
             {VOLUMES.map((vol) => {
               const selected = vol.id === activeVolume.id;
               return (
                 <button
                   key={vol.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
+                  aria-pressed={selected}
                   className={`folio-volume-tab tab-${vol.accent}${selected ? ' is-selected' : ''}`}
                   onClick={() => switchVolume(vol.id)}
                 >
@@ -509,6 +505,7 @@ export default function ProjectFolioFolder({
         }}
         onPointerLeave={() => {
           const s = m.current;
+          if (s.reduced) return;
           s.mx = 0;
           s.my = 0;
           s.hover = 0;
@@ -577,14 +574,7 @@ export default function ProjectFolioFolder({
                   <div className="folio-plate">
                     <div className="folio-plate-media">
                       {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={`${title} website preview`}
-                          width="640"
-                          height="450"
-                          decoding="async"
-                          draggable={false}
-                        />
+                        <ProjectImage project={project} alt={title + ' website preview'} loading="lazy" draggable={false} />
                       ) : spec ? (
                         <div className={`folio-plate-spec spec-${tone}`} aria-hidden="true">
                           <strong>{spec.mark}</strong>

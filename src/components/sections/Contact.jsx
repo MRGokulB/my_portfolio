@@ -28,8 +28,8 @@ export default function Contact() {
   return (
     <section className="contact-page section container">
       <PageHeading
-        title="Let’s build"
-        accent="something worth using."
+        title="Get in"
+        accent="touch."
         aside="Open to projects & opportunities"
       >
         A web product, an AI workflow, or a place on your team. Tell me what you’re working on.

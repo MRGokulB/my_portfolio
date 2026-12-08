@@ -1,15 +1,19 @@
 :root {
-  --color-paper: oklch(97% 0.006 270);
-  --color-paper-2: oklch(94% 0.008 270);
-  --color-paper-3: oklch(90% 0.012 270);
-  --color-ink: oklch(25% 0.009 45);
-  --color-ink-2: oklch(39% 0.01 45);
-  --color-muted: oklch(48% 0.009 270);
-  --color-rule: oklch(84% 0.009 270);
+  --color-paper: #f6f3ea;
+  --color-paper-2: #eeebe1;
+  --color-paper-3: #dedbd0;
+  --color-ink: #1a2421;
+  --color-ink-2: #36443e;
+  --color-muted: #536057;
+  --color-rule: #b9b9ad;
+  --color-night: #102522;
+  --color-night-rule: #798780;
+  --color-light: #f6f3ea;
+  --color-light-muted: #c3cfc7;
   --color-field: oklch(91% 0.035 160);
   --color-accent: oklch(68% 0.18 35);
   --color-accent-ink: oklch(22% 0.025 35);
-  --color-focus: oklch(46% 0.19 35);
+  --color-focus: #a6371e;
   --color-interface: oklch(80% 0.09 305);
   --color-intelligence: oklch(88% 0.11 90);
   --color-infrastructure: oklch(83% 0.06 165);
@@ -33,9 +37,10 @@
   --color-aura-interface: oklch(80% 0.09 305 / 0.22);
   --color-aura-intelligence: oklch(88% 0.11 90 / 0.24);
   --color-aura-infrastructure: oklch(83% 0.06 165 / 0.26);
-  --font-display: 'Clash Grotesk', 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-code: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-code: ui-monospace, 'Consolas', monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;
@@ -63,8 +68,8 @@
   --section-gap-s: 96px;
   --section-gap: 128px;
   --section-gap-l: 160px;
-  --radius-card: 16px;
-  --radius-control: 10px;
+  --radius-card: 2px;
+  --radius-control: 3px;
   --radius-pill: 999px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -82,14 +87,4 @@
   --z-toast: 500;
   --z-tooltip: 600;
   --tracking-display: -0.035em;
-  /* Editorial layer: mono metadata, hairlines (referenceUI audit: heatbureau, bleibtgleich, 2xa) */
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
-  --text-meta: 0.75rem;
-  --tracking-meta: 0.02em;
-  --color-hairline: oklch(25% 0.009 45 / 0.12);
-  --color-live: oklch(44% 0.11 150);
-  --color-route: oklch(58% 0.19 35); /* brand coral, >=3:1 on paper for graphics */
-  --ease-release: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur-release: 400ms;
 }

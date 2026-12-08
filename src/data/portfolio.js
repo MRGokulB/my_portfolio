@@ -69,7 +69,8 @@ export const portfolioData = {
       title: "JavaScript Universe",
       description:
         "An engine-level, hardware-conscious interactive learning platform modeling V8 runtime internals, execution context stacks, heap memory allocations, and closures with cinematic scroll storytelling.",
-      image: `${import.meta.env.BASE_URL}assets/js-universe-v3.png`,
+      image: `${import.meta.env.BASE_URL}assets/javascript-universe-hero.webp`,
+      mobileImage: `${import.meta.env.BASE_URL}assets/javascript-universe-mobile-hero.webp`,
       tags: ["Next.js 16", "TypeScript", "GSAP ScrollTrigger", "Tailwind CSS", "V8 Internals", "Micro-Frontends"],
       liveUrl: "https://hub-bay-six-16.vercel.app/",
       githubUrl: "https://github.com/MRGokulB/js-mastery",
@@ -80,7 +81,8 @@ export const portfolioData = {
       title: "DSA Universe",
       description:
         "A decoupled micro-frontend monorepo presenting algorithmic mechanics through reactive animations, silicon-level contiguous memory allocation, pointer arithmetic, and cycle detection.",
-      image: `${import.meta.env.BASE_URL}assets/dsa-universe-v3.png`,
+      image: `${import.meta.env.BASE_URL}assets/dsa-universe-hero.webp`,
+      mobileImage: `${import.meta.env.BASE_URL}assets/dsa-universe-mobile-hero.webp`,
       tags: ["Next.js 16", "TypeScript", "GSAP Animations", "Tailwind CSS", "Data Structures", "Micro-Frontends"],
       liveUrl: "https://home-two-rust.vercel.app",
       githubUrl: "https://github.com/MRGokulB/dsa-universe",

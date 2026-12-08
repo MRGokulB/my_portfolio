@@ -1,124 +1,78 @@
-import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useSearchParams } from 'react-router-dom';
+import { FolderOpen, Grid2X2, List } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
+import { projectGroups } from '../../data/projectGroups';
+import { records } from '../../data/projectRecords';
 import ProjectCard from '../ProjectCard';
 import ProjectFolioFolder from '../visuals/ProjectFolioFolder';
-import { projectGroups } from '../../data/projectGroups';
-import { caseFiles, evidenceFor, plateSources } from '../../data/caseFiles';
-import { useCaseFile } from '../../hooks/useCaseFile';
 import PageHeading from '../PageHeading';
-import { FolderOpen, Grid2X2, List } from 'lucide-react';
 
 const categories = [
-  { label: 'All work', slug: '' },
-  { label: 'AI systems', slug: 'ai' },
-  { label: 'Full stack', slug: 'full-stack' },
-  { label: 'Interactive web', slug: 'interactive' },
+  ['', 'All work'],
+  ['ai', 'AI systems'],
+  ['full-stack', 'Full stack'],
+  ['interactive', 'Interactive web'],
 ];
 const views = [
-  { id: 'grid', label: 'Grid view', Icon: Grid2X2 },
-  { id: 'index', label: 'Index view', Icon: List },
-  { id: 'folder', label: 'Folder view', Icon: FolderOpen },
+  ['index', 'Index', List],
+  ['grid', 'Grid', Grid2X2],
+  ['folder', 'Folder', FolderOpen],
 ];
-const pad = (n) => String(n).padStart(2, '0');
-
-function ProjectIndex({ projects, hrefFor }) {
-  return (
-    <div className="specimen-index">
-      <div className="specimen-head" aria-hidden="true">
-        <span>No.</span>
-        <span>Project</span>
-        <span>Role</span>
-        <span>Year</span>
-        <span>Stack</span>
-        <span>Evidence</span>
-      </div>
-      <ol>
-        {projects.map((project, index) => {
-          const file = caseFiles[project.id] || {};
-          const evidence = evidenceFor(project, portfolioData.personal.social.github);
-          return (
-            <li key={project.id}>
-              <Link className="specimen-row" to={hrefFor(project)} state={{ caseFile: true }}>
-                <span className="specimen-no">({pad(index + 1)})</span>
-                <span className="specimen-name">{file.short || project.title}</span>
-                <span className="specimen-role">{file.role}</span>
-                <span className="specimen-year">{file.period || '—'}</span>
-                <span className="specimen-stack">{project.tags.slice(0, 3).join(' · ')}</span>
-                <span className={evidence.live ? 'evidence evidence-live' : 'evidence'}>
-                  {evidence.live ? '[Live]' : '[Private]'}
-                  {evidence.source && ' [Source]'}
-                  {file.steps && ' [Trace]'}
-                </span>
-                {(project.image || file.plate) && (
-                  <img
-                    className="specimen-thumb"
-                    src={project.image || plateSources(file.plate).small}
-                    alt=""
-                    loading="lazy"
-                    width="320"
-                    height="200"
-                  />
-                )}
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  );
-}
 
 export default function WorksDirectory() {
-  const { params, write, hrefFor, open } = useCaseFile();
-  const reducedMotion = useReducedMotion();
-  // Filter + view live in the URL (replace, not push): shareable and restored on Back.
-  const category = categories.find((item) => item.slug === (params.get('filter') || '')) || categories[0];
-  const view = views.some((item) => item.id === params.get('view')) ? params.get('view') : 'grid';
-  const filter = category.label;
+  const [params, setParams] = useSearchParams();
+  const filter = categories.find(([slug]) => slug === params.get('filter'))?.[1] || 'All work';
+  const volume = categories.find(([slug]) => slug === params.get('volume'))?.[1];
+  const view = views.find(([id]) => id === params.get('view'))?.[0] || 'index';
   const projects = portfolioData.projects.filter(
-    (project) => filter === 'All work' || projectGroups[project.id] === filter
+    (p) => filter === 'All work' || projectGroups[p.id] === filter
   );
+  function update(key, value, open = false) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: !open, state: open ? { inspection: true } : null });
+  }
   return (
     <section className="directory section container">
       <PageHeading
-        title="Things I’ve"
-        accent="made work."
-        aside={`${portfolioData.projects.length} projects across web, AI & cloud`}
+        title="Project"
+        accent="index."
+        aside={portfolioData.projects.length + ' project records'}
       >
-        Enterprise AI, learning tools, and everyday services. Different problems, built from the
-        interface down to the infrastructure.
+        Production platforms, independent experiments and software for everyday services.
       </PageHeading>
       <div className="filter-toolbar">
         <div className="project-filters" role="group" aria-label="Filter projects">
-          {categories.map((item) => (
+          {categories.map(([slug, label]) => (
             <button
-              key={item.label}
+              key={label}
               type="button"
-              aria-pressed={filter === item.label}
-              onClick={() => write({ filter: item.slug }, { replace: true })}
-              className={filter === item.label ? 'filter-active' : ''}
+              aria-pressed={label === filter}
+              className={label === filter ? 'filter-active' : ''}
+              onClick={() => update('filter', slug)}
             >
-              {item.label}
+              {label}
             </button>
           ))}
         </div>
         <div className="directory-tools">
           <p className="project-count" role="status">
             {projects.length} projects
+            {view === 'folder' && filter === 'All work' && ' in 3 folders'}
           </p>
           <div className="view-switch" role="group" aria-label="Project layout">
-            {views.map((item) => {
-              const Icon = item.Icon;
+            {views.map((option) => {
+              const [id, label, Icon] = option;
               return (
                 <button
-                  key={item.id}
+                  key={id}
                   type="button"
-                  aria-label={item.label}
-                  aria-pressed={view === item.id}
-                  onClick={() => write({ view: item.id === 'grid' ? null : item.id }, { replace: true })}
+                  aria-label={label + ' view'}
+                  aria-pressed={view === id}
+                  onClick={() => update('view', id)}
                 >
-                  <Icon size={item.id === 'index' ? 19 : 17} aria-hidden="true" />
+                  <Icon size={17} aria-hidden="true" />
                 </button>
               );
             })}
@@ -127,24 +81,22 @@ export default function WorksDirectory() {
       </div>
       <h2 className="sr-only">Projects</h2>
       {view === 'folder' ? (
-        <ProjectFolioFolder initialCategory={filter} surface="paper" autoOpen onSelectProject={open} />
+        <ProjectFolioFolder
+          initialCategory={filter}
+          volume={volume}
+          onVolumeChange={(label) =>
+            update('volume', categories.find((entry) => entry[1] === label)[0])
+          }
+          surface="paper"
+          autoOpen
+          onSelectProject={(project) => update('project', records[project.id].slug, true)}
+        />
       ) : (
-        <motion.div
-          key={`${filter}-${view}`}
-          initial={reducedMotion ? false : { y: 12 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {view === 'index' ? (
-            <ProjectIndex projects={projects} hrefFor={hrefFor} />
-          ) : (
-            <div className="project-grid">
-              {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          )}
-        </motion.div>
+        <div className={view === 'grid' ? 'record-grid' : 'record-index'}>
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       )}
     </section>
   );

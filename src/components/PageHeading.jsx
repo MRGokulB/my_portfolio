@@ -9,7 +9,7 @@ export default function PageHeading({ label, title, accent, children, aside }) {
           {accent && (
             <>
               <br />
-              <span>{accent}</span>
+              <span className="title-line">{accent}</span>
             </>
           )}
         </h1>
