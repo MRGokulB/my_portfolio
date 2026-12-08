@@ -3,20 +3,24 @@ import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import ProjectCard from '../ProjectCard';
 
-const selected = [1, 7, 9, 10].map((id) => portfolioData.projects.find((p) => p.id === id));
+const selected = [1, 7, 9, 10].map((id) =>
+  portfolioData.projects.find((project) => project.id === id)
+);
 
 export default function Projects() {
   return (
-    <section id="projects" className="highlights">
-      <div className="section container">
-        <div className="ledger-heading">
-          <h2>Selected work</h2>
-          <Link to="/works" className="text-link">
-            All {portfolioData.projects.length} projects{' '}
-            <ArrowUpRight size={16} aria-hidden="true" />
+    <section id="projects" className="poster-wall">
+      <div className="container">
+        <header className="wall-heading">
+          <h2>
+            Selected <span className="title-line">work.</span>
+          </h2>
+          <Link to="/works">
+            Full index ({portfolioData.projects.length}){' '}
+            <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
-        </div>
-        <div className="record-grid">
+        </header>
+        <div className="poster-spreads">
           {selected.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

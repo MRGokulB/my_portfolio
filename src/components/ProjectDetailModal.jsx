@@ -46,12 +46,16 @@ function Inspection({ project, params, location }) {
     const panel = dialog.current;
     const previous = document.activeElement;
     const previousOverflow = document.body.style.overflow;
+    const root = document.documentElement;
+    const previousGutter = root.style.scrollbarGutter;
+    if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = 'stable';
     panel.showModal();
     heading.current.focus();
     document.body.style.overflow = 'hidden';
     return () => {
       panel.close();
       document.body.style.overflow = previousOverflow;
+      root.style.scrollbarGutter = previousGutter;
       const target =
         previous?.isConnected && previous !== document.body
           ? previous
@@ -141,7 +145,12 @@ function Inspection({ project, params, location }) {
             <div className="inspection-pane" aria-live="polite" aria-atomic="true">
               {step ? (
                 <section className="handoff" key={step[0]}>
-                  <h3>{step[1]}</h3>
+                  <header className="handoff-title">
+                    <h3>{step[1]}</h3>
+                    <span>
+                      Stage {steps.indexOf(step) + 1} of {steps.length}
+                    </span>
+                  </header>
                   <dl>
                     <div>
                       <dt>Input</dt>

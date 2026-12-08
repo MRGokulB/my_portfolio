@@ -1,79 +1,137 @@
+import { useRef, useState } from 'react';
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
+import { records } from '../../data/projectRecords';
+
+const channels = [9, 10, 1].map((id) =>
+  portfolioData.projects.find((project) => project.id === id)
+);
+const monitor = import.meta.env.BASE_URL + 'assets/studio/monitor';
 
 export default function Hero() {
-  const cover = import.meta.env.BASE_URL + 'assets/plates/registration';
+  const [channel, setChannel] = useState(0);
+  const rig = useRef(null);
+  const stage = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: stage, offset: ['start start', 'end start'] });
+  const lift = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const project = channels[channel];
+  const record = records[project.id];
+  const destination = '/?project=' + record.slug;
+
+  function tilt(event) {
+    if (reduced || event.pointerType !== 'mouse') return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    rig.current.style.setProperty('--turn', (x * 6).toFixed(2) + 'deg');
+    rig.current.style.setProperty('--pitch', (-y * 5).toFixed(2) + 'deg');
+  }
+  function resetTilt() {
+    rig.current.style.removeProperty('--turn');
+    rig.current.style.removeProperty('--pitch');
+  }
+  function tune(direction) {
+    setChannel((current) => (current + direction + channels.length) % channels.length);
+  }
+
   return (
-    <section className="cover container" aria-labelledby="cover-title">
-      <div className="cover-spread">
-        <div className="cover-type">
-          <p className="cover-byline">
-            Gangaprasad Boddawar <span>/ Engineering portfolio</span>
+    <section ref={stage} className="broadcast" aria-labelledby="broadcast-title">
+      <div className="broadcast-stage container">
+        <div className="broadcast-copy">
+          <p className="broadcast-byline">
+            <span aria-hidden="true" /> Nanded, India / Engineering portfolio
           </p>
-          <h1 id="cover-title">
-            Software
-            <br />
-            <span className="title-line">in practice.</span>
+          <h1 id="broadcast-title">
+            <span>Full stack</span>
+            <span className="title-line">engineer.</span>
           </h1>
-          <p className="cover-intro">
-            I’m a full stack and AI engineer in Nanded, India. I build the interfaces people use and
-            the systems that keep them running.
+          <p className="broadcast-intro">
+            I’m Gangaprasad. I build interfaces, AI pipelines and the cloud services that connect
+            them.
           </p>
-          <div className="cover-actions">
-            <Link className="button button-primary" to="/works">
-              Explore the work <ArrowDownRight size={18} aria-hidden="true" />
+          <div className="broadcast-actions">
+            <Link className="button studio-primary" to="/works">
+              Explore my work <ArrowDownRight size={18} aria-hidden="true" />
             </Link>
             <a
-              className="resume-link"
+              className="studio-resume"
               href={portfolioData.personal.resume}
               target="_blank"
               rel="noreferrer"
             >
-              View résumé <ArrowUpRight size={15} aria-hidden="true" />
+              Résumé <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
         </div>
-        <Link
-          to="/?project=proposal-engine&step=compile"
-          state={{ inspection: true }}
-          className="cover-plate"
-        >
-          <div className="plate-frame">
-            <img
-              src={cover + '-1168.webp'}
-              srcSet={cover + '-640.webp 640w, ' + cover + '-1168.webp 1168w'}
-              sizes="(max-width: 760px) 94vw, 49vw"
-              fetchPriority="high"
-              width="1168"
-              height="880"
-              alt="An editorial illustration of registration plates aligned above a metal base."
-            />
-          </div>
-          <div className="plate-caption">
-            <div>
-              <span>Cover illustration</span>
-              <strong>Proposal Capture Engine</strong>
+        <div className="broadcast-instrument">
+          <Link className="monitor-link" to={destination} state={{ inspection: true }}>
+            <motion.div
+              className="monitor-field"
+              style={{ y: reduced ? 0 : lift }}
+              onPointerMove={tilt}
+              onPointerLeave={resetTilt}
+            >
+              <div className="orbit-rings" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+              <div className="monitor-rig" ref={rig}>
+                <img
+                  className="monitor-shell"
+                  src={monitor + '-960.webp'}
+                  srcSet={monitor + '-540.webp 540w, ' + monitor + '-960.webp 960w'}
+                  sizes="(max-width: 740px) 94vw, 52vw"
+                  width="960"
+                  height="720"
+                  alt=""
+                  fetchPriority="high"
+                />
+                <div className="monitor-glass" aria-hidden="true">
+                  <img key={project.id} src={project.image} alt="" width="1440" height="900" />
+                </div>
+              </div>
+            </motion.div>
+            <div className="tuner">
+              <div className="tuner-meta">
+                <span className="tuner-counter" aria-hidden="true">
+                  CH. {String(channel + 1).padStart(2, '0')} / 03
+                </span>
+                <span className="tuner-title">
+                  <span aria-live="polite" aria-atomic="true">
+                    {record.title}
+                  </span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </span>
+              </div>
             </div>
-            <span className="sr-only">Inspect the PDF compilation stage</span>
-            <ArrowUpRight size={21} aria-hidden="true" />
+          </Link>
+          <div className="tuner-controls" role="group" aria-label="Change project on the monitor">
+            <button type="button" aria-label="Previous project on monitor" onClick={() => tune(-1)}>
+              <ArrowLeft size={19} />
+            </button>
+            <button type="button" aria-label="Next project on monitor" onClick={() => tune(1)}>
+              <ArrowRight size={19} />
+            </button>
           </div>
-        </Link>
+        </div>
       </div>
-      <dl className="cover-facts">
-        <div>
-          <dt>Practice</dt>
-          <dd>Full stack & AI engineering</dd>
-        </div>
-        <div>
-          <dt>Core tools</dt>
-          <dd>React, FastAPI, PostgreSQL</dd>
-        </div>
-        <div>
-          <dt>Working hours</dt>
-          <dd>India, with US Eastern overlap</dd>
-        </div>
-      </dl>
+      <div className="discipline-rail">
+        <nav className="container" aria-label="Browse work by discipline">
+          <Link to="/works?filter=interactive">
+            Interactive web <ArrowUpRight aria-hidden="true" />
+          </Link>
+          <Link to="/works?filter=ai">
+            AI systems <ArrowUpRight aria-hidden="true" />
+          </Link>
+          <Link to="/works?filter=full-stack">
+            Full stack <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </nav>
+      </div>
     </section>
   );
 }

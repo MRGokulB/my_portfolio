@@ -1,8 +1,11 @@
-import { useSearchParams } from 'react-router-dom';
-import { FolderOpen, Grid2X2, List } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { ArrowUpRight, FolderOpen, Grid2X2, List } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import { projectGroups } from '../../data/projectGroups';
-import { records } from '../../data/projectRecords';
+import { records, projectNumber } from '../../data/projectRecords';
+import ProjectImage from '../ProjectImage';
+import IllustrativePlate from '../IllustrativePlate';
 import ProjectCard from '../ProjectCard';
 import ProjectFolioFolder from '../visuals/ProjectFolioFolder';
 import PageHeading from '../PageHeading';
@@ -18,6 +21,48 @@ const views = [
   ['grid', 'Grid', Grid2X2],
   ['folder', 'Folder', FolderOpen],
 ];
+
+function ArchiveIndex({ projects, params }) {
+  const [selected, setSelected] = useState(projects[0].id);
+  const current = projects.find((project) => project.id === selected) || projects[0];
+  const record = records[current.id];
+  const query = new URLSearchParams(params);
+  query.set('project', record.slug);
+  return (
+    <div className="archive-desk">
+      <div className="record-index">
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            current={project === current}
+            onPreview={setSelected}
+          />
+        ))}
+      </div>
+      <aside className="archive-preview" aria-label="Selected project preview">
+        <div className="preview-cap">
+          <span>Project preview</span>
+          <span>File {projectNumber(current)}</span>
+        </div>
+        <Link className="preview-print" to={'?' + query} state={{ inspection: true }}>
+          <div className="preview-image" key={record.slug}>
+            {record.plate ? (
+              <IllustrativePlate name={record.plate} />
+            ) : (
+              <ProjectImage project={current} />
+            )}
+          </div>
+          <strong>
+            {record.title}
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </strong>
+        </Link>
+        <p>{record.result}</p>
+      </aside>
+    </div>
+  );
+}
 
 export default function WorksDirectory() {
   const [params, setParams] = useSearchParams();
@@ -36,9 +81,22 @@ export default function WorksDirectory() {
   return (
     <section className="directory section container">
       <PageHeading
-        title="Project"
-        accent="index."
+        title="Work"
+        accent="archive."
         aside={portfolioData.projects.length + ' project records'}
+        artwork={
+          <div className="archive-prints" aria-hidden="true">
+            {[1, 10, 9].map((id) => (
+              <img
+                key={id}
+                alt=""
+                width="1440"
+                height="900"
+                src={portfolioData.projects.find((project) => project.id === id).image}
+              />
+            ))}
+          </div>
+        }
       >
         Production platforms, independent experiments and software for everyday services.
       </PageHeading>
@@ -91,8 +149,10 @@ export default function WorksDirectory() {
           autoOpen
           onSelectProject={(project) => update('project', records[project.id].slug, true)}
         />
+      ) : view === 'index' ? (
+        <ArchiveIndex projects={projects} params={params} />
       ) : (
-        <div className={view === 'grid' ? 'record-grid' : 'record-index'}>
+        <div className="record-grid">
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

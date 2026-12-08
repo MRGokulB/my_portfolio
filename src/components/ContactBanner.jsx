@@ -7,8 +7,7 @@ export default function ContactBanner() {
     <section className="contact-banner">
       <div className="container">
         <h2>
-          A product to build.
-          <br />A team to join.
+          Get in <span className="title-line">touch.</span>
         </h2>
         <div className="contact-banner-content">
           <p>I’m open to full stack and AI work. Let’s talk about what you’re building.</p>

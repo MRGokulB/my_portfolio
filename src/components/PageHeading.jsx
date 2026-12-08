@@ -1,6 +1,6 @@
 import Reveal from './motion/Reveal';
 
-export default function PageHeading({ label, title, accent, children, aside }) {
+export default function PageHeading({ label, title, accent, children, aside, artwork }) {
   return (
     <header className="page-heading">
       <Reveal>
@@ -16,7 +16,12 @@ export default function PageHeading({ label, title, accent, children, aside }) {
         {children && <p className="page-description">{children}</p>}
         {label && <p className="page-context">{label}</p>}
       </Reveal>
-      {aside && <span className="page-heading-aside">{aside}</span>}
+      {(aside || artwork) && (
+        <div className="page-heading-side">
+          {artwork}
+          {aside && <span className="page-heading-aside">{aside}</span>}
+        </div>
+      )}
     </header>
   );
 }

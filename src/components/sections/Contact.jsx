@@ -31,6 +31,15 @@ export default function Contact() {
         title="Get in"
         accent="touch."
         aside="Open to projects & opportunities"
+        artwork={
+          <img
+            className="envelope-print"
+            alt=""
+            width="660"
+            height="497"
+            src={import.meta.env.BASE_URL + 'assets/studio/correspondence.webp'}
+          />
+        }
       >
         A web product, an AI workflow, or a place on your team. Tell me what you’re working on.
       </PageHeading>

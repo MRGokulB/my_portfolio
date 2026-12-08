@@ -352,9 +352,10 @@ export default function ProjectFolioFolder({
   }, [size.w, size.h, sheets.length]);
 
   useLayoutEffect(() => {
+    // A volume change mounts new sheets even when the folder dimensions stay the same.
     m.current.L = L;
     paint();
-  }, [L, paint]);
+  }, [L, paint, sheets]);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -426,7 +427,6 @@ export default function ProjectFolioFolder({
     m.current.S = restState(3, true);
     m.current.open = true;
     setOpen(true);
-    paint();
   };
 
   const fw = L ? L.fw : 0;

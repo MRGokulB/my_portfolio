@@ -26,14 +26,16 @@ export default function Layout() {
 
   useEffect(() => {
     const project = findProject(new URLSearchParams(search).get('project'));
-    const page = project?.title || navigation.find((item) => item.path === pathname)?.name || 'Home';
+    const page =
+      project?.title || navigation.find((item) => item.path === pathname)?.name || 'Home';
     document.title =
       page === 'Home'
         ? `${personal.name} · Full Stack & AI Systems Engineer`
         : `${page} · ${personal.name}`;
     if (previousPath.current !== pathname) {
       // Back/forward restores where the visitor left off (e.g. a filtered Works archive).
-      const saved = navigationType === 'POP' ? scrollPositions.current.get(key) : undefined;
+      const saved =
+        navigationType === 'POP' ? scrollPositions.current.get(pathname + ':' + key) : undefined;
       window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
       mainRef.current?.focus({ preventScroll: true });
       previousPath.current = pathname;
@@ -43,14 +45,14 @@ export default function Layout() {
   useEffect(() => {
     // ponytail: in-memory per history entry; sessionStorage if reload restoration is ever needed.
     const positions = scrollPositions.current;
-    const save = () => positions.set(key, window.scrollY);
+    const save = () => positions.set(pathname + ':' + key, window.scrollY);
     save(); // record entries that are left without scrolling (e.g. right after a filter change)
     window.addEventListener('scroll', save, { passive: true });
     return () => window.removeEventListener('scroll', save);
-  }, [key]);
+  }, [pathname, key]);
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-page={pathname.slice(1) || 'home'}>
       {!reducedMotion && (
         <motion.div className="reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
       )}
@@ -64,55 +66,57 @@ export default function Layout() {
       >
         Skip to content
       </a>
-      <header className="site-header container">
-        <Link className="brand" to="/">
-          <span className="brand-mark" aria-hidden="true">
-            gb<span>.</span>
-          </span>
-          <span className="brand-name">
-            Gangaprasad
-            <br />
-            Boddawar
-          </span>
-          <span className="sr-only">, home</span>
-        </Link>
-        <nav className="navigation" aria-label="Primary navigation">
-          {navigation.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-            >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      className="nav-active"
-                      layoutId="navigation-pill"
-                      transition={
-                        reducedMotion
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 360, damping: 32 }
-                      }
-                    />
-                  )}
-                  <span>{item.name}</span>
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-        {pathname === '/contact' ? (
-          <a className="header-contact" href={personal.resume} target="_blank" rel="noreferrer">
-            View résumé <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        ) : (
-          <Link to="/contact" className="header-contact">
-            Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
+      <div className="masthead-band">
+        <header className="site-header container">
+          <Link className="brand" to="/">
+            <span className="brand-mark" aria-hidden="true">
+              gb<span>.</span>
+            </span>
+            <span className="brand-name">
+              Gangaprasad
+              <br />
+              Boddawar
+            </span>
+            <span className="sr-only">, home</span>
           </Link>
-        )}
-      </header>
+          <nav className="navigation" aria-label="Primary navigation">
+            {navigation.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              >
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <motion.span
+                        className="nav-active"
+                        layoutId="navigation-pill"
+                        transition={
+                          reducedMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 360, damping: 32 }
+                        }
+                      />
+                    )}
+                    <span>{item.name}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </nav>
+          {pathname === '/contact' ? (
+            <a className="header-contact" href={personal.resume} target="_blank" rel="noreferrer">
+              View résumé <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          ) : (
+            <Link to="/contact" className="header-contact">
+              Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+        </header>
+      </div>
       <main id="main-content" ref={mainRef} tabIndex={-1}>
         <motion.div
           key={pathname}

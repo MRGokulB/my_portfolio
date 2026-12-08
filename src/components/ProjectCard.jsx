@@ -6,14 +6,26 @@ import { records, projectNumber } from '../data/projectRecords';
 import IllustrativePlate from './IllustrativePlate';
 import ProjectImage from './ProjectImage';
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, onPreview, current }) {
   const { pathname, search } = useLocation();
   const record = records[project.id];
   const query = new URLSearchParams(search);
   query.set('project', record.slug);
   const to = { pathname, search: '?' + query };
   return (
-    <article className="record-card" id={'project-' + project.id}>
+    <article
+      className="record-card"
+      id={'project-' + project.id}
+      data-previewing={current || undefined}
+      onPointerMove={
+        onPreview && !current
+          ? (event) => {
+              if (event.pointerType === 'mouse') onPreview(project.id);
+            }
+          : undefined
+      }
+      onFocusCapture={onPreview ? () => onPreview(project.id) : undefined}
+    >
       <div className="record-layout">
         <div className="record-image">
           {record.plate ? (

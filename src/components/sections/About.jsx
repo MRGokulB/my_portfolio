@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import PageHeading from '../PageHeading';
 import Reveal from '../motion/Reveal';
@@ -10,20 +10,24 @@ export default function About() {
       <PageHeading
         title="Gangaprasad"
         accent="Boddawar."
-        aside="Full stack & AI engineer"
+        aside="Gangaprasad Boddawar / Nanded, India"
+        artwork={
+          <div className="portrait-print">
+            <img
+              src={`${import.meta.env.BASE_URL}profile.jpg`}
+              alt="Gangaprasad Boddawar"
+              width="896"
+              height="1200"
+            />
+          </div>
+        }
       />
       <div className="about-grid">
-        <Reveal className="portrait-frame">
-          <img
-            src={`${import.meta.env.BASE_URL}profile.jpg`}
-            alt="Gangaprasad Boddawar"
-            width="896"
-            height="1200"
-          />
-          <span className="portrait-caption">
-            <MapPin size={14} aria-hidden="true" /> Nanded, India
-          </span>
-        </Reveal>
+        <h2>
+          About the
+          <br />
+          <span className="title-line">engineer.</span>
+        </h2>
         <Reveal className="about-copy">
           <p className="about-lead">
             I’m Gangaprasad, a full stack engineer who cares as much about how a product feels as
