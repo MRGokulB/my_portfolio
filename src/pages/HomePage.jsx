@@ -1,67 +1,13 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUpRight, Disc3, Repeat2 } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
 import { records } from '../data/projectRecords';
-import ProjectImage from '../components/ProjectImage';
+import ProjectShelf from '../components/listening/ProjectShelf';
 import RecordPlayer from '../components/listening/RecordPlayer';
-import { releases } from '../components/listening/records';
+import useRecordPlayer from '../components/listening/useRecordPlayer';
 import ContactBanner from '../components/ContactBanner';
-
-function Sleeve({ release }) {
-  const [flipped, setFlipped] = useState(false);
-  const ref = useRef(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 55%'] });
-  const rise = useTransform(scrollYProgress, [0, 1], [54, 0]);
-  const { record, project, number, color, ink } = release;
-  return (
-    <article className="release" ref={ref} style={{ '--sleeve': color, '--print': ink }}>
-      <motion.div style={reduced ? undefined : { y: rise }}>
-        <div className="sleeve-jacket" data-flipped={flipped}>
-          <span className="sleeve-rotation">
-            <span className="sleeve-front" aria-hidden="true">
-              <img
-                src={import.meta.env.BASE_URL + 'assets/listening-room/sleeve-' + number + '.webp'}
-                alt=""
-                loading="lazy"
-                width="720"
-                height="720"
-              />
-              <span className="sleeve-print-top">
-                GB <span>STEREO</span>
-              </span>
-              <span className="sleeve-print-title">{record.title}</span>
-              <span className="sleeve-code">
-                A{number} · {release.bpm} BPM
-              </span>
-            </span>
-            <span className="sleeve-back" aria-hidden={!flipped}>
-              <ProjectImage project={project} alt={record.title + ' homepage'} loading="lazy" />
-            </span>
-          </span>
-          <button type="button" className="sleeve-button" onClick={() => setFlipped(!flipped)}>
-            <span className="sleeve-flip">
-              <Repeat2 size={15} aria-hidden="true" />
-              {flipped ? 'Show sleeve' : 'View site capture'}
-              <span className="sr-only"> for {record.title}</span>
-            </span>
-          </button>
-        </div>
-        <div className="release-meta">
-          <h3>
-            <Link to={'/?project=' + record.slug} state={{ inspection: true }}>
-              {record.title}
-              <ArrowUpRight size={21} />
-            </Link>
-          </h3>
-          <p>{record.result}</p>
-        </div>
-      </motion.div>
-    </article>
-  );
-}
 
 function SignalChain() {
   const [stage, setStage] = useState(0);
@@ -120,6 +66,7 @@ function SignalChain() {
 }
 
 export default function HomePage() {
+  const player = useRecordPlayer();
   const hero = useRef(null);
   const collection = useRef(null);
   const reduced = useReducedMotion();
@@ -167,32 +114,11 @@ export default function HomePage() {
             className="cover-instrument"
             style={reduced ? undefined : { y: drift, rotate: turn }}
           >
-            <RecordPlayer />
+            <RecordPlayer player={player} />
           </motion.div>
         </div>
       </section>
-      <section className="collection" aria-labelledby="collection-heading">
-        <div className="container">
-          <div className="collection-header">
-            <div>
-              <p className="room-kicker">
-                <Disc3 size={16} /> Selected projects
-              </p>
-              <h2 ref={collection} tabIndex={-1} id="collection-heading">
-                The collection.
-              </h2>
-            </div>
-            <Link className="room-inline" to="/works">
-              All {portfolioData.projects.length} projects <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div className="record-shelf">
-            {releases.map((release) => (
-              <Sleeve key={release.id} release={release} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProjectShelf headingRef={collection} player={player} />
       <SignalChain />
       <section className="room-bio container">
         <img

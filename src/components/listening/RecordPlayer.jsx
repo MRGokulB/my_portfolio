@@ -2,43 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
-import { releases } from './records';
-import { renderLoop } from './synth';
 
-export default function RecordPlayer() {
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [silent, setSilent] = useState(false);
+export default function RecordPlayer({ player }) {
+  const { index, release, playing, muted, silent, activated, action, toggleMute } = player;
   const [ready, setReady] = useState(false);
-  const [activated, setActivated] = useState(false);
   const reduced = useReducedMotion();
   const host = useRef(null);
   const scene = useRef(null);
-  const audio = useRef(null);
-  const loops = useRef(new Map());
   const dispatch = useRef(null);
-  const release = releases[index];
 
-  function enableAudio() {
-    try {
-      if (!audio.current) audio.current = new AudioContext();
-      if (audio.current.state !== 'running') audio.current.resume().catch(() => setSilent(true));
-      setSilent(false);
-    } catch {
-      setSilent(true);
-    }
-  }
-  const action = (name) => {
-    setActivated(true);
-    if (name === 'play') {
-      if (!playing && !muted) enableAudio();
-      setPlaying(!playing);
-    } else {
-      const offset = name === 'next' ? 1 : -1;
-      setIndex((i) => (i + offset + releases.length) % releases.length);
-    }
-  };
   useEffect(() => {
     dispatch.current = action;
   });
@@ -48,17 +20,23 @@ export default function RecordPlayer() {
     if (!activated) return;
     let disposed = false;
     const element = host.current;
-    import('./turntableScene')
-      .then(({ mountTurntable }) => {
-        if (disposed) return;
-        scene.current = mountTurntable(element, (name) => dispatch.current?.(name), showPoster);
-        setReady(true);
-      })
-      .catch(() => {
-        if (!disposed) showPoster();
-      });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || disposed) return;
+      observer.disconnect();
+      import('./turntableScene')
+        .then(({ mountTurntable }) => {
+          if (disposed) return;
+          scene.current = mountTurntable(element, (name) => dispatch.current?.(name), showPoster);
+          setReady(true);
+        })
+        .catch(() => {
+          if (!disposed) showPoster();
+        });
+    });
+    observer.observe(element);
     return () => {
       disposed = true;
+      observer.disconnect();
       scene.current?.dispose();
       scene.current = null;
     };
@@ -66,46 +44,6 @@ export default function RecordPlayer() {
   useEffect(() => {
     scene.current?.update(index, playing, reduced);
   }, [index, playing, reduced, ready]);
-
-  useEffect(() => {
-    const context = audio.current;
-    if (!playing || muted || !context) return;
-    let stopped = false,
-      source;
-    if (!loops.current.has(index))
-      loops.current.set(
-        index,
-        Promise.resolve().then(() => renderLoop(release))
-      );
-    loops.current
-      .get(index)
-      .then((buffer) => {
-        if (stopped || context.state === 'closed') return;
-        source = context.createBufferSource();
-        source.buffer = buffer;
-        source.loop = true;
-        source.connect(context.destination);
-        source.start();
-      })
-      .catch(() => {
-        if (!stopped) setSilent(true);
-      });
-    return () => {
-      stopped = true;
-      source?.stop();
-      source?.disconnect();
-    };
-  }, [release, index, playing, muted]);
-  useEffect(() => {
-    const pauseWhenHidden = () => {
-      if (document.hidden) setPlaying(false);
-    };
-    document.addEventListener('visibilitychange', pauseWhenHidden);
-    return () => {
-      document.removeEventListener('visibilitychange', pauseWhenHidden);
-      audio.current?.close().catch(() => {});
-    };
-  }, []);
 
   return (
     <div
@@ -155,7 +93,8 @@ export default function RecordPlayer() {
       <div className="transport">
         <div className="track-display">
           <span className="track-number">
-            A{release.number} <span>/</span> 03
+            <span className="cue-light" aria-hidden="true" />
+            {playing ? 'Playing' : 'Cued'} · A{release.number} · {release.bpm} BPM
           </span>
           <Link
             to={'/?project=' + release.record.slug}
@@ -193,10 +132,7 @@ export default function RecordPlayer() {
             className="sound-key"
             aria-label="Mute sound"
             aria-pressed={muted}
-            onClick={() => {
-              if (muted && playing) enableAudio();
-              setMuted(!muted);
-            }}
+            onClick={toggleMute}
           >
             {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
           </button>

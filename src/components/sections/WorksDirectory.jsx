@@ -9,6 +9,7 @@ import IllustrativePlate from '../IllustrativePlate';
 import ProjectCard from '../ProjectCard';
 import ProjectFolioFolder from '../visuals/ProjectFolioFolder';
 import PageHeading from '../PageHeading';
+import { releases } from '../listening/records';
 
 const categories = [
   ['', 'All work'],
@@ -86,14 +87,8 @@ export default function WorksDirectory() {
         aside={portfolioData.projects.length + ' project records'}
         artwork={
           <div className="archive-prints" aria-hidden="true">
-            {['03', '02', '01'].map((number) => (
-              <img
-                key={number}
-                alt=""
-                width="720"
-                height="720"
-                src={import.meta.env.BASE_URL + 'assets/listening-room/sleeve-' + number + '.webp'}
-              />
+            {releases.map(({ project }) => (
+              <img key={project.id} alt="" width="1440" height="900" src={project.image} />
             ))}
           </div>
         }
