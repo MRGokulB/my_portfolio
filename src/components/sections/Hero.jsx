@@ -11,12 +11,17 @@ const channels = [9, 10, 1].map((id) =>
 const monitor = import.meta.env.BASE_URL + 'assets/studio/monitor';
 
 export default function Hero() {
-  const [channel, setChannel] = useState(0);
+  const [{ channel, signal }, setTuner] = useState({ channel: 0, signal: 0 });
   const rig = useRef(null);
   const stage = useRef(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: stage, offset: ['start start', 'end start'] });
-  const lift = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const { scrollYProgress } = useScroll({ target: stage, offset: ['start 82px', 'end start'] });
+  const headline = useTransform(scrollYProgress, [0, 0.48], ['0%', '-18%']);
+  const signature = useTransform(scrollYProgress, [0, 0.56], ['0%', '14%']);
+  const bank = useTransform(scrollYProgress, [0, 0.65], [0, 13]);
+  const lift = useTransform(scrollYProgress, [0, 0.8], ['0%', '-14%']);
+  const depth = useTransform(scrollYProgress, [0, 0.65], [1, 0.84]);
+  const orbit = useTransform(scrollYProgress, [0, 1], [0, -100]);
   const project = channels[channel];
   const record = records[project.id];
   const destination = '/?project=' + record.slug;
@@ -33,8 +38,20 @@ export default function Hero() {
     rig.current.style.removeProperty('--turn');
     rig.current.style.removeProperty('--pitch');
   }
-  function tune(direction) {
-    setChannel((current) => (current + direction + channels.length) % channels.length);
+  function tune(index) {
+    setTuner((previous) => ({
+      channel: (index + channels.length) % channels.length,
+      signal: previous.signal + 1,
+    }));
+  }
+
+  function moveSwitch(event, index) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    const next = (index + direction + channels.length) % channels.length;
+    event.currentTarget.parentElement.children[next].focus({ preventScroll: true });
+    tune(next);
   }
 
   return (
@@ -45,8 +62,10 @@ export default function Hero() {
             <span aria-hidden="true" /> Nanded, India / Engineering portfolio
           </p>
           <h1 id="broadcast-title">
-            <span>Full stack</span>
-            <span className="title-line">engineer.</span>
+            <motion.span style={reduced ? undefined : { x: headline }}>Full stack</motion.span>
+            <motion.span className="title-line" style={reduced ? undefined : { x: signature }}>
+              engineer.
+            </motion.span>
           </h1>
           <p className="broadcast-intro">
             I’m Gangaprasad. I build interfaces, AI pipelines and the cloud services that connect
@@ -67,38 +86,72 @@ export default function Hero() {
           </div>
         </div>
         <div className="broadcast-instrument">
-          <Link className="monitor-link" to={destination} state={{ inspection: true }}>
+          <motion.div
+            className="monitor-field"
+            style={reduced ? undefined : { y: lift, rotate: bank, scale: depth }}
+            onPointerMove={tilt}
+            onPointerLeave={resetTilt}
+          >
             <motion.div
-              className="monitor-field"
-              style={{ y: reduced ? 0 : lift }}
-              onPointerMove={tilt}
-              onPointerLeave={resetTilt}
+              className="orbit-rings"
+              aria-hidden="true"
+              style={reduced ? undefined : { rotate: orbit }}
             >
-              <div className="orbit-rings" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="monitor-rig" ref={rig}>
+              <i />
+              <i />
+              <i />
+            </motion.div>
+            <div className="monitor-rig" ref={rig}>
+              <Link
+                className="monitor-link"
+                to={destination}
+                state={{ inspection: true }}
+                aria-label={'Open ' + record.title + ' project record'}
+              >
                 <img
                   className="monitor-shell"
                   src={monitor + '-960.webp'}
                   srcSet={monitor + '-540.webp 540w, ' + monitor + '-960.webp 960w'}
                   sizes="(max-width: 740px) 94vw, 52vw"
                   width="960"
-                  height="720"
+                  height="723"
                   alt=""
                   fetchPriority="high"
                 />
-                <div className="monitor-glass" aria-hidden="true">
-                  <img key={project.id} src={project.image} alt="" width="1440" height="900" />
+                <div className="monitor-glass" key={signal} aria-hidden="true">
+                  <img src={project.image} alt="" width="1440" height="900" />
                 </div>
+              </Link>
+              <div className="monitor-switches" role="group" aria-label="Project channels">
+                {channels.map((item, index) => {
+                  const title = records[item.id].title;
+                  return (
+                    <button
+                      type="button"
+                      className="channel-switch"
+                      key={item.id}
+                      style={{ '--slot': index - 1 }}
+                      aria-label={'Show ' + title + ' on monitor'}
+                      aria-pressed={index === channel}
+                      onClick={() => tune(index)}
+                      onKeyDown={(event) => moveSwitch(event, index)}
+                    >
+                      <span className="switch-cap" aria-hidden="true" />
+                      <span className="switch-label" aria-hidden="true">
+                        {title}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            </motion.div>
+            </div>
+          </motion.div>
+          <Link className="tuner-link" to={destination} state={{ inspection: true }}>
             <div className="tuner">
               <div className="tuner-meta">
                 <span className="tuner-counter" aria-hidden="true">
-                  CH. {String(channel + 1).padStart(2, '0')} / 03
+                  CH. {String(channel + 1).padStart(2, '0')} /{' '}
+                  {String(channels.length).padStart(2, '0')}
                 </span>
                 <span className="tuner-title">
                   <span aria-live="polite" aria-atomic="true">
@@ -110,10 +163,18 @@ export default function Hero() {
             </div>
           </Link>
           <div className="tuner-controls" role="group" aria-label="Change project on the monitor">
-            <button type="button" aria-label="Previous project on monitor" onClick={() => tune(-1)}>
+            <button
+              type="button"
+              aria-label="Previous project on monitor"
+              onClick={() => tune(channel - 1)}
+            >
               <ArrowLeft size={19} />
             </button>
-            <button type="button" aria-label="Next project on monitor" onClick={() => tune(1)}>
+            <button
+              type="button"
+              aria-label="Next project on monitor"
+              onClick={() => tune(channel + 1)}
+            >
               <ArrowRight size={19} />
             </button>
           </div>

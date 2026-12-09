@@ -1,12 +1,17 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin } from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Reveal from '../motion/Reveal';
 
 export default function AboutPreview() {
   const reduced = useReducedMotion();
   const frameRef = useRef(null);
+  const section = useRef(null);
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
+  const rotate = useTransform(scrollYProgress, [0, 0.43, 1], [-12, -2, 5]);
+  const lift = useTransform(scrollYProgress, [0, 0.5, 1], [84, 0, -52]);
+  const crop = useTransform(scrollYProgress, [0, 0.46], [1.25, 1]);
 
   const onMove = (event) => {
     if (reduced || event.pointerType !== 'mouse' || !frameRef.current) return;
@@ -23,15 +28,19 @@ export default function AboutPreview() {
   };
 
   return (
-    <section className="about-preview container">
-      <Reveal className="about-preview-frame-wrap">
+    <section className="about-preview container" ref={section}>
+      <motion.div
+        className="about-preview-frame-wrap"
+        style={reduced ? undefined : { rotate, y: lift }}
+      >
         <div
           ref={frameRef}
           className="about-preview-portrait"
           onPointerMove={onMove}
           onPointerLeave={onLeave}
         >
-          <img
+          <motion.img
+            style={reduced ? undefined : { scale: crop }}
             src={`${import.meta.env.BASE_URL}profile.jpg`}
             alt="Gangaprasad Boddawar"
             width="896"
@@ -43,7 +52,7 @@ export default function AboutPreview() {
             Nanded, India
           </span>
         </div>
-      </Reveal>
+      </motion.div>
       <Reveal className="about-preview-copy" delay={0.08}>
         <h2>
           The human
