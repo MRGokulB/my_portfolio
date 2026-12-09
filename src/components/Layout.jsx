@@ -70,7 +70,7 @@ export default function Layout() {
         <header className="site-header container">
           <Link className="brand" to="/">
             <span className="brand-mark" aria-hidden="true">
-              gb<span>.</span>
+              <span>gb</span>
             </span>
             <span className="brand-name">
               Gangaprasad

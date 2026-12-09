@@ -28,17 +28,17 @@ export default function Contact() {
   return (
     <section className="contact-page section container">
       <PageHeading
-        title="Get in"
-        accent="touch."
+        title="Drop me"
+        accent="a line."
         aside="Open to projects & opportunities"
         artwork={
-          <img
-            className="envelope-print"
-            alt=""
-            width="660"
-            height="497"
-            src={import.meta.env.BASE_URL + 'assets/studio/correspondence.webp'}
-          />
+          <div className="room-postcard" aria-hidden="true">
+            <span className="postcard-stamp">
+              <Mail size={24} />
+            </span>
+            <strong>G. Boddawar</strong>
+            <span>Nanded, Maharashtra</span>
+          </div>
         }
       >
         A web product, an AI workflow, or a place on your team. Tell me what you’re working on.

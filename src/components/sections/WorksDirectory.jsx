@@ -81,18 +81,18 @@ export default function WorksDirectory() {
   return (
     <section className="directory section container">
       <PageHeading
-        title="Work"
-        accent="archive."
+        title="Project"
+        accent="catalogue."
         aside={portfolioData.projects.length + ' project records'}
         artwork={
           <div className="archive-prints" aria-hidden="true">
-            {[1, 10, 9].map((id) => (
+            {['03', '02', '01'].map((number) => (
               <img
-                key={id}
+                key={number}
                 alt=""
-                width="1440"
-                height="900"
-                src={portfolioData.projects.find((project) => project.id === id).image}
+                width="720"
+                height="720"
+                src={import.meta.env.BASE_URL + 'assets/listening-room/sleeve-' + number + '.webp'}
               />
             ))}
           </div>
