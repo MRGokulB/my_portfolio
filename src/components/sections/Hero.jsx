@@ -1,86 +1,57 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
+import BuildStack from '../visuals/BuildStack';
 
 export default function Hero() {
-  const spread = useRef(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: spread, offset: ['start start', 'end start'] });
-  const pan = useTransform(scrollYProgress, [0, 1], ['-1.5%', '3%']);
-  const cover = import.meta.env.BASE_URL + 'assets/plates/registration';
+
+  function jumpToProjects() {
+    const projects = document.getElementById('projects');
+    projects?.focus({ preventScroll: true });
+    projects?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+  }
+
   return (
-    <section ref={spread} className="cover container" aria-labelledby="cover-title">
-      <div className="cover-spread">
-        <div className="cover-type">
-          <p className="cover-byline">
-            Gangaprasad Boddawar <span>/ Engineering portfolio</span>
-          </p>
-          <h1 id="cover-title">
-            Software
-            <br />
-            <span className="title-line">in practice.</span>
-          </h1>
-          <p className="cover-intro">
-            I’m a full stack and AI engineer in Nanded, India. I build the interfaces people use and
-            the systems that keep them running.
-          </p>
-          <div className="cover-actions">
-            <Link className="button button-primary" to="/works">
-              Explore the work <ArrowDownRight size={18} aria-hidden="true" />
+    <section className="hero container" aria-labelledby="hero-title">
+      <motion.div
+        className="hero-heading"
+        initial={reduced ? false : { y: 10 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <h1 id="hero-title">
+          From first click
+          <br />
+          to final deploy.
+        </h1>
+        <div className="hero-intro">
+          <p>I’m Gangaprasad. I build interfaces, AI, and the cloud systems underneath.</p>
+          <div className="hero-actions">
+            <Link to="/works" className="button button-primary">
+              Explore my work
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
             <a
-              className="resume-link"
               href={portfolioData.personal.resume}
               target="_blank"
               rel="noreferrer"
+              className="resume-link"
             >
-              View résumé <ArrowUpRight size={15} aria-hidden="true" />
+              View résumé
             </a>
           </div>
         </div>
-        <Link
-          to="/?project=proposal-engine&step=compile"
-          state={{ inspection: true }}
-          className="cover-plate"
-        >
-          <div className="plate-frame">
-            <motion.img
-              style={reduced ? undefined : { y: pan, scale: 1.07 }}
-              src={cover + '-1168.webp'}
-              srcSet={cover + '-640.webp 640w, ' + cover + '-1168.webp 1168w'}
-              sizes="(max-width: 760px) 94vw, 49vw"
-              fetchPriority="high"
-              width="1168"
-              height="880"
-              alt="An editorial illustration of registration plates aligned above a metal base."
-            />
-          </div>
-          <div className="plate-caption">
-            <div>
-              <span>Cover illustration</span>
-              <strong>Proposal Capture Engine</strong>
-            </div>
-            <span className="sr-only">Inspect the PDF compilation stage</span>
-            <ArrowUpRight size={21} aria-hidden="true" />
-          </div>
-        </Link>
+      </motion.div>
+      <BuildStack />
+      <div className="hero-bottom">
+        <span>Full stack engineer. Based in India.</span>
+        <button className="scroll-prompt" type="button" onClick={jumpToProjects}>
+          A few things I’ve built
+          <ArrowDown size={16} aria-hidden="true" />
+        </button>
       </div>
-      <dl className="cover-facts">
-        <div>
-          <dt>Practice</dt>
-          <dd>Full stack & AI engineering</dd>
-        </div>
-        <div>
-          <dt>Core tools</dt>
-          <dd>React, FastAPI, PostgreSQL</dd>
-        </div>
-        <div>
-          <dt>Working hours</dt>
-          <dd>India, with US Eastern overlap</dd>
-        </div>
-      </dl>
     </section>
   );
 }

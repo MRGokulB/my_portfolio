@@ -1,10 +1,28 @@
+.hero .resume-link {
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 0.3em;
+}
+.hero .resume-link:hover {
+  text-decoration-color: currentColor;
+}
+.selected-work .section-heading h2 {
+  max-width: none;
+}
+.selected-work .project-art-frame picture {
+  display: contents;
+}
+.case-study {
+  padding-top: var(--section-gap-s);
+}
+.case-study .build-note {
+  padding-top: var(--space-xl);
+}
 .plate-frame,
 .record-image,
 .inspection {
   border-radius: var(--radius-card);
-}
-.highlights .record-card {
-  height: 100%;
 }
 .listening-section {
   background: var(--color-field);
@@ -186,6 +204,14 @@
   padding-top: var(--section-gap-s);
 }
 @media (max-width: 760px) {
+  .hero .proof-live {
+    display: block;
+  }
+  .hero .proof-live > div {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: var(--space-md);
+  }
   .room-spread {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
@@ -203,6 +229,12 @@
   }
 }
 @media (max-width: 600px) {
+  .selected-work .project-art-frame:has(source) {
+    aspect-ratio: 4 / 5;
+  }
+  .selected-work .project-art-frame:has(source) img {
+    height: 100%;
+  }
   .record-grid .record-image:has(source) {
     aspect-ratio: 4 / 5;
   }

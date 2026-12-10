@@ -332,7 +332,7 @@ main:focus {
   text-align: left;
   min-height: 50px;
 }
-.layer-option > span {
+.layer-option > span:not(.layer-active-pill) {
   position: relative;
   z-index: 1;
 }
