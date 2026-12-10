@@ -67,4 +67,24 @@
   --z-toast: 500;
   --z-tooltip: 600;
   --tracking-display: -0.035em;
+  --color-night: #102522;
+  --color-night-rule: #798780;
+  --color-light: #f6f3ea;
+  --color-light-muted: #c3cfc7;
+  --color-modal-backdrop: oklch(22% 0.012 45 / 0.52);
+  --color-paper-sheet: oklch(99% 0.004 270);
+  --color-paper-sheet-2: oklch(94.5% 0.008 270);
+  --color-acrylic-shell: oklch(29% 0.02 165 / 0.9);
+  --color-acrylic-shell-deep: oklch(21% 0.016 165 / 0.95);
+  --color-acrylic-rim: oklch(98% 0.005 270 / 0.36);
+  --color-acrylic-sheen: oklch(99% 0.004 270 / 0.24);
+  --color-metal-hi: oklch(97% 0.005 270);
+  --color-metal-mid: oklch(72% 0.01 270);
+  --color-metal-lo: oklch(48% 0.01 270);
+  --color-clip-body: oklch(22% 0.012 45);
+  --color-clip-seam: oklch(38% 0.012 45);
+  --color-aura-interface: oklch(80% 0.09 305 / 0.22);
+  --color-aura-intelligence: oklch(88% 0.11 90 / 0.24);
+  --color-aura-infrastructure: oklch(83% 0.06 165 / 0.26);
+  --font-serif: 'Instrument Serif', Georgia, serif;
 }

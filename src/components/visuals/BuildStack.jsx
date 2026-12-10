@@ -1,5 +1,11 @@
 import { useRef, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion';
 import { ArrowUpRight, Braces, Cpu, Database, Grip, RotateCcw } from 'lucide-react';
 import { buildLayers } from '../../data/buildLayers';
 import { portfolioData } from '../../data/portfolio';
@@ -14,6 +20,7 @@ export default function BuildStack() {
   const [separated, setSeparated] = useState(true);
   const [dragging, setDragging] = useState(false);
   const reduced = useReducedMotion();
+  const stageRef = useRef(null);
   const pointer = useRef(null);
   const yaw = useMotionValue(restingAngle.yaw);
   const pitch = useMotionValue(restingAngle.pitch);
@@ -30,6 +37,28 @@ export default function BuildStack() {
   }
   function reset() {
     selectLayer(0);
+  }
+  function stageHover(event) {
+    if (reduced || pointer.current || event.pointerType !== 'mouse') return;
+    const node = stageRef.current;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    node.style.setProperty('--glow-x', `${(50 + nx * 18).toFixed(1)}%`);
+    node.style.setProperty('--glow-y', `${(48 + ny * 16).toFixed(1)}%`);
+    yaw.set(restingAngle.yaw + nx * 4.5);
+    pitch.set(restingAngle.pitch - ny * 3.5);
+  }
+  function stageLeave() {
+    if (pointer.current) return;
+    const node = stageRef.current;
+    if (node) {
+      node.style.setProperty('--glow-x', '50%');
+      node.style.setProperty('--glow-y', '48%');
+    }
+    yaw.set(restingAngle.yaw);
+    pitch.set(restingAngle.pitch);
   }
   function pointerDown(event) {
     if (reduced || event.pointerType === 'touch' || event.button !== 0) return;
@@ -87,19 +116,32 @@ export default function BuildStack() {
         <div className="layer-options" aria-label="Explore the build stack">
           {buildLayers.map((item, index) => {
             const Icon = icons[index];
+            const isSelected = active === index;
             return (
               <button
                 key={item.id}
                 type="button"
                 className={`layer-option layer-${item.id}`}
-                aria-pressed={active === index}
+                aria-pressed={isSelected}
                 aria-controls="layer-detail"
                 onClick={() => selectLayer(index)}
               >
+                {isSelected && (
+                  <motion.span
+                    className="layer-active-pill"
+                    layoutId="stack-active-layer"
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 360, damping: 32 }
+                    }
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="layer-symbol">
                   <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
                 </span>
-                <span>{item.label}</span>
+                <span className="layer-text">{item.label}</span>
                 <span className="layer-selection" aria-hidden="true" />
               </button>
             );
@@ -116,11 +158,16 @@ export default function BuildStack() {
       </div>
 
       <div
+        ref={stageRef}
         className={`stack-stage${dragging ? ' is-dragging' : ''}`}
         onPointerDown={pointerDown}
-        onPointerMove={pointerMove}
+        onPointerMove={(event) => {
+          pointerMove(event);
+          stageHover(event);
+        }}
         onPointerUp={pointerUp}
         onPointerCancel={pointerUp}
+        onPointerLeave={stageLeave}
       >
         <div className="stack-ground" aria-hidden="true" />
         <div className="stack-fit">
@@ -208,12 +255,22 @@ export default function BuildStack() {
         aria-label="Selected layer project"
       >
         <div className="proof-live" aria-live="polite" aria-atomic="true">
-          <span className={`proof-key proof-${layer.id}`} aria-hidden="true">
-            {layer.legend}
-          </span>
-          <h2>{layer.title}</h2>
-          <p>{layer.description}</p>
-          <strong className="proof-project">{layer.projectName}</strong>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={layer.id}
+              initial={reduced ? false : { y: 8 }}
+              animate={{ y: 0 }}
+              exit={reduced ? undefined : { y: -6 }}
+              transition={{ duration: reduced ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className={`proof-key proof-${layer.id}`} aria-hidden="true">
+                {layer.legend}
+              </span>
+              <h2>{layer.title}</h2>
+              <p>{layer.description}</p>
+              <strong className="proof-project">{layer.projectName}</strong>
+            </motion.div>
+          </AnimatePresence>
         </div>
         <a
           className="text-link"

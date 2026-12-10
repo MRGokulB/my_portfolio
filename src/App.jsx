@@ -4,7 +4,6 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import WorksPage from './pages/WorksPage';
 import ContactPage from './pages/ContactPage';
-import './styles/globals.css';
 import { MotionConfig } from 'framer-motion';
 
 function App() {

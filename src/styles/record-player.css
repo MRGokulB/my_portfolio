@@ -1,0 +1,137 @@
+.turntable-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.5;
+  isolation: isolate;
+}
+.turntable-canvas,
+.turntable-poster,
+.poster-controls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.turntable-poster {
+  object-fit: contain;
+}
+.turntable-art[data-renderer='webgl'] .turntable-poster {
+  visibility: hidden;
+}
+.turntable-art[data-renderer='poster'] .turntable-canvas {
+  visibility: hidden;
+}
+.turntable-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.poster-controls button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.poster-disc {
+  left: 43.5%;
+  top: 40.5%;
+  width: 42.5%;
+  height: 53%;
+  border-radius: 50%;
+}
+.poster-key {
+  width: 5.8%;
+  height: 8%;
+}
+.poster-prev {
+  left: 54.9%;
+  top: 72.7%;
+}
+.poster-play {
+  left: 60.6%;
+  top: 75.1%;
+}
+.poster-next {
+  left: 66.4%;
+  top: 77.9%;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-inline: 7%;
+  padding-block: var(--space-md);
+  border-block: 1px solid var(--color-rule);
+}
+.track-display {
+  display: grid;
+  gap: 2px;
+}
+.track-number {
+  font: 600 11px/1.4 var(--font-code);
+}
+.track-number {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink-2);
+}
+.cue-light {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.record-player[data-playing='true'] .cue-light {
+  background: #287449;
+  box-shadow: 0 0 0 2px #28744926;
+}
+.track-display a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.track-display a {
+  min-height: 30px;
+  font: 740 clamp(18px, 1.65vw, 25px)/1.1 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.track-display a:hover {
+  color: var(--color-focus);
+}
+.transport-buttons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.transport-buttons button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-ink);
+}
+.transport-buttons button:hover {
+  background: var(--color-paper);
+}
+.transport-buttons .play-key {
+  color: var(--color-paper);
+  background: var(--color-ink);
+  width: 44px;
+}
+.transport-buttons .play-key:hover {
+  background: var(--color-focus);
+}
+.transport-buttons .sound-key {
+  margin-left: var(--space-2xs);
+}
+.sound-key[aria-pressed='true'] {
+  background: var(--color-paper);
+}
+.sound-status {
+  font-size: 13px;
+  margin: 8px 7%;
+}

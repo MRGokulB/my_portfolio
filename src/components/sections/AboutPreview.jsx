@@ -1,23 +1,15 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import PortraitMonitor from '../visuals/PortraitMonitor';
+import Reveal from '../motion/Reveal';
 
 export default function AboutPreview() {
   return (
     <section className="about-preview container">
-      <div className="about-preview-portrait">
-        <img
-          src={`${import.meta.env.BASE_URL}profile.jpg`}
-          alt="Gangaprasad Boddawar"
-          width="896"
-          height="1200"
-          loading="lazy"
-        />
-        <span>
-          <MapPin size={15} aria-hidden="true" />
-          Nanded, India
-        </span>
-      </div>
-      <div className="about-preview-copy">
+      <Reveal className="about-preview-frame-wrap">
+        <PortraitMonitor />
+      </Reveal>
+      <Reveal className="about-preview-copy" delay={0.08}>
         <h2>
           The human
           <br />
@@ -36,7 +28,7 @@ export default function AboutPreview() {
           A little more about me
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
-      </div>
+      </Reveal>
     </section>
   );
 }
