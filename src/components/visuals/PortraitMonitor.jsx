@@ -1,3 +1,4 @@
+import { MapPin } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
@@ -54,7 +55,9 @@ export default function PortraitMonitor() {
         ))}
       </motion.div>
       <figcaption>
-        <span>Portrait channel</span>
+        <span>
+          <MapPin size={14} aria-hidden="true" /> Nanded, India
+        </span>
         <div role="group" aria-label="Portrait treatment">
           {channels.map((label, i) => (
             <button

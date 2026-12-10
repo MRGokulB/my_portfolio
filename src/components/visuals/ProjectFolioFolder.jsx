@@ -7,7 +7,6 @@ import ProjectImage from '../ProjectImage';
 
 const ASPECT = 0.78;
 const SPINE = 0.07;
-const HINT_H = 44;
 const PRINT_RATIO = 1.06;
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -73,7 +72,7 @@ function layoutFor(W, H, n) {
   const compact = W < 740;
   const g = compact ? 16 : W < 1100 ? 36 : 52;
   const vp = compact ? 18 : 24;
-  const cy = (H - vp - HINT_H) / 2;
+  const cy = H / 2;
   const areaH = cy * 2 - vp * 2;
   const fh = Math.max(
     140,
@@ -110,9 +109,9 @@ function layoutFor(W, H, n) {
   }
   const bcW = fw * (compact ? 0.24 : 0.27);
   const jaw = { x: closed.x + fw - (bcW * 8) / 120, y: closed.y + fh * 0.415 };
-  const hintTop = H - vp - HINT_H;
+  const bottom = H - vp;
   const rest = compact
-    ? { x: W / 2 + fw * 0.3, y: closed.y + fh + (hintTop - closed.y - fh) * 0.5, r: -16 }
+    ? { x: W / 2 + fw * 0.3, y: closed.y + fh + (bottom - closed.y - fh) * 0.5, r: -16 }
     : { x: jaw.x + fw * 0.44 + bcW * 0.9, y: closed.y + fh * 0.96, r: 18 };
   const via = compact
     ? { x: jaw.x + bcW * 0.55, y: jaw.y + (rest.y - jaw.y) * 0.35 }
@@ -226,14 +225,17 @@ function poseFor(L, S, lift) {
   };
 }
 
-export default function ProjectFolioFolder({
-  onSelectProject,
-  initialCategory,
-  volume,
-  onVolumeChange,
-  surface = 'field',
-  autoOpen = true,
-}) {
+export default function ProjectFolioFolder({ category, onSelectProject }) {
+  return (
+    <div className="folio-collection">
+      {VOLUMES.filter((volume) => category === 'All work' || category === volume.id).map((volume) => (
+        <ProjectFolder key={volume.id} activeVolume={volume} onSelectProject={onSelectProject} />
+      ))}
+    </div>
+  );
+}
+
+function ProjectFolder({ activeVolume, onSelectProject }) {
   const uid = useId().replace(/:/g, '');
   const reduced = useReducedMotion();
   const rootRef = useRef(null);
@@ -251,9 +253,6 @@ export default function ProjectFolioFolder({
   const [size, setSize] = useState({ w: 0, h: 0 });
   const hasAutoOpened = useRef(false);
 
-  const activeCategory = initialCategory && initialCategory !== 'All work' ? initialCategory : volume;
-  const activeVolume = VOLUMES.find((v) => v.id === activeCategory) || VOLUMES[0];
-
   const sheets = useMemo(() => {
     return activeVolume.ids
       .map((id) => portfolioData.projects.find((p) => p.id === id))
@@ -261,7 +260,7 @@ export default function ProjectFolioFolder({
   }, [activeVolume]);
 
   const m = useRef({
-    S: restState(3, Boolean(reduced)),
+    S: restState(sheets.length, Boolean(reduced)),
     L: null,
     open: Boolean(reduced),
     reduced: Boolean(reduced),
@@ -380,7 +379,7 @@ export default function ProjectFolioFolder({
   }, [reduced, sheets.length, paint]);
 
   useEffect(() => {
-    if (!autoOpen || reduced || hasAutoOpened.current) return;
+    if (reduced || hasAutoOpened.current) return;
     const el = rootRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -397,7 +396,7 @@ export default function ProjectFolioFolder({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [autoOpen, reduced, kick]);
+  }, [reduced, kick]);
 
   useEffect(() => {
     const state = m.current;
@@ -408,6 +407,7 @@ export default function ProjectFolioFolder({
   }, []);
 
   const toggleOpen = (next) => {
+    hasAutoOpened.current = true;
     const goal = typeof next === 'boolean' ? next : !m.current.open;
     m.current.open = goal;
     m.current.hover = 0;
@@ -418,15 +418,6 @@ export default function ProjectFolioFolder({
     } else {
       kick();
     }
-  };
-
-  const switchVolume = (id) => {
-    if (id === activeVolume.id) return;
-    onVolumeChange(id);
-    m.current.S = restState(3, true);
-    m.current.open = true;
-    setOpen(true);
-    paint();
   };
 
   const fw = L ? L.fw : 0;
@@ -445,43 +436,25 @@ export default function ProjectFolioFolder({
   };
 
   return (
-    <div className={`folio-explorer folio-surface-${surface}`}>
+    <motion.section
+      className="folio-explorer folio-surface-paper"
+      aria-labelledby={uid + '-volume'}
+      layout={reduced ? false : 'position'}
+      initial={reduced ? false : { y: 12 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: reduced ? 0 : 0.3 }}
+    >
       <div className="folio-toolbar">
-        {(!initialCategory || initialCategory === 'All work') && (
-          <div className="folio-volumes" role="group" aria-label="Project archive volumes">
-            {VOLUMES.map((vol) => {
-              const selected = vol.id === activeVolume.id;
-              return (
-                <button
-                  key={vol.id}
-                  type="button"
-                  aria-pressed={selected}
-                  className={`folio-volume-tab tab-${vol.accent}${selected ? ' is-selected' : ''}`}
-                  onClick={() => switchVolume(vol.id)}
-                >
-                  {selected && (
-                    <motion.span
-                      className="folio-volume-bg"
-                      layoutId="folio-active-volume"
-                      transition={
-                        reduced
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 360, damping: 32 }
-                      }
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className={`folio-volume-swatch swatch-${vol.accent}`} aria-hidden="true" />
-                  <span className="folio-volume-label">{vol.label}</span>
-                  <span className="folio-volume-count num">{vol.ids.length}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        <h3 className="volume-heading" id={uid + '-volume'}>
+          <span>{activeVolume.code}</span>
+          {activeVolume.label}
+        </h3>
         <button
           type="button"
           className="folio-toggle-btn"
+          aria-label={(open ? 'Close ' : 'Open ') + activeVolume.label + ' folder'}
+          aria-controls={uid + '-contents'}
           aria-expanded={open}
           onClick={() => toggleOpen()}
         >
@@ -491,6 +464,7 @@ export default function ProjectFolioFolder({
       </div>
 
       <div
+        id={uid + '-contents'}
         ref={rootRef}
         className={`folio-root${open ? ' is-open' : ''}`}
         data-accent={activeVolume.accent}
@@ -629,7 +603,7 @@ export default function ProjectFolioFolder({
                   <p>Nanded studio archive</p>
                 </div>
                 <div className="folio-foot">
-                  <p>3 builds inside</p>
+                  <p>{sheets.length} builds inside</p>
                   <svg className="folio-mark" viewBox="0 0 280 78" role="img" aria-label="Work Archive">
                     <defs>
                       <linearGradient id={`${uid}c`} x1="0" y1="0" x2="0" y2="1">
@@ -803,16 +777,7 @@ export default function ProjectFolioFolder({
           </div>
         </div>
 
-        <button
-          type="button"
-          className="folio-hint"
-          style={{ bottom: L ? L.vp : 18, height: HINT_H }}
-          aria-expanded={open}
-          onClick={() => toggleOpen()}
-        >
-          {open ? 'Close file' : 'Open file'}
-        </button>
       </div>
-    </div>
+    </motion.section>
   );
 }

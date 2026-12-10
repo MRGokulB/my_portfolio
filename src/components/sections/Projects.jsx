@@ -3,11 +3,9 @@ import { ArrowUpRight, Github } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import ProjectImage from '../ProjectImage';
 import { projectGroups } from '../../data/projectGroups';
-import { records } from '../../data/projectRecords';
 
 function FeaturedProject({ project }) {
   const title = project.title.split('(')[0].trim();
-  const projectRecord = '/?project=' + records[project.id].slug;
   const hasSource = project.githubUrl && project.githubUrl !== portfolioData.personal.social.github;
   return (
     <article className="project-card project-featured" id={'project-' + project.id}>
@@ -40,9 +38,12 @@ function FeaturedProject({ project }) {
               View project <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           ) : (
-            <Link className="text-link" to={projectRecord} state={{ inspection: true }}>
-              Open project record <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
+            <a
+              className="text-link"
+              href={`mailto:${portfolioData.personal.email}?subject=${encodeURIComponent('Tell me about ' + title)}`}
+            >
+              Discuss this project <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           )}
           {hasSource && (
             <a

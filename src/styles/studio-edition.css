@@ -13,95 +13,26 @@
 .selected-work .project-art-frame picture {
   display: contents;
 }
-.case-study {
-  padding-top: var(--section-gap-s);
-}
-.case-study .build-note {
-  padding-top: var(--space-xl);
-}
 .plate-frame,
 .record-image,
 .inspection {
   border-radius: var(--radius-card);
 }
-.listening-section {
-  background: var(--color-field);
-  border-block: 1px solid var(--color-rule);
-}
-.room-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 90px);
-  padding-block: clamp(48px, 7vw, 110px);
-}
-.room-label,
-.portrait-monitor figcaption > span,
-.track-id {
+.portrait-monitor figcaption > span {
   font: 600 var(--text-xs)/1.4 var(--font-code);
   letter-spacing: 0.065em;
   text-transform: uppercase;
 }
-.room-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-.room-copy h2 {
-  margin: var(--space-md) 0;
-  font: 600 clamp(52px, 6.1vw, 96px)/0.91 var(--font-display);
-  letter-spacing: -0.055em;
-}
-.room-copy em {
-  font: italic 400 1.14em/0.85 var(--font-serif);
-}
-.room-instructions {
-  max-width: 36ch;
-  color: var(--color-ink-2);
-  line-height: 1.55;
-}
-.room-tracklist {
-  max-width: 420px;
-  margin-top: var(--space-xl);
-  border-bottom: 1px solid var(--color-rule);
-}
-.room-tracklist button {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 3em 1fr auto;
-  align-items: center;
-  min-height: 48px;
-  gap: var(--space-xs);
-  border-top: 1px solid var(--color-rule);
-  padding: var(--space-xs) var(--space-sm);
-  text-align: left;
-  font-weight: 600;
-}
-.room-tracklist button[aria-pressed='true'] {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-.room-tracklist button:not([aria-pressed='true']) svg {
-  visibility: hidden;
-}
-.room-tracklist button:hover:not([aria-pressed='true']) {
-  background: var(--color-highlight);
-}
-.room-deck {
-  min-width: 0;
-}
-.transport {
-  margin-inline: 4%;
-  flex-wrap: wrap;
-  border-color: color-mix(in srgb, var(--color-ink) 26%, transparent);
-}
-.transport-buttons button {
-  width: 44px;
-}
 .portrait-monitor {
   margin: 0;
-  padding: clamp(12px, 2.5vw, 42px);
-  background: color-mix(in srgb, var(--color-interface) 32%, var(--color-paper));
+  min-width: 0;
+  padding: clamp(var(--space-md), 2vw, var(--space-xl));
+  background: linear-gradient(
+    150deg,
+    var(--color-paper),
+    color-mix(in srgb, var(--color-interface) 22%, var(--color-paper))
+  );
+  border: 1px solid var(--color-rule);
   border-radius: var(--radius-card);
 }
 .portrait-rig {
@@ -188,7 +119,9 @@
 }
 .portrait-monitor figcaption div {
   display: flex;
-  flex-wrap: wrap;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  border-radius: var(--radius-control);
 }
 .portrait-monitor figcaption button {
   padding: 0 var(--space-xs);
@@ -196,12 +129,30 @@
   font-size: var(--text-sm);
 }
 .portrait-monitor figcaption button[aria-pressed='true'] {
-  text-decoration: underline 2px;
-  text-underline-offset: 4px;
-  font-weight: 700;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: var(--radius-control);
 }
-.about-preview {
-  padding-top: var(--section-gap-s);
+.portrait-monitor figcaption > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.folio-collection {
+  display: grid;
+  gap: var(--space-3xl);
+}
+.volume-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font: 600 var(--text-xl)/1.2 var(--font-display);
+}
+.volume-heading span {
+  font: 500 var(--text-xs)/1.4 var(--font-code);
+  color: var(--color-muted);
 }
 @media (max-width: 760px) {
   .hero .proof-live {
@@ -211,21 +162,6 @@
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr);
     column-gap: var(--space-md);
-  }
-  .room-spread {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-  }
-  .room-tracklist {
-    max-width: none;
-  }
-  .room-deck {
-    max-width: 580px;
-    width: 100%;
-    justify-self: center;
-  }
-  .transport {
-    margin: 0;
   }
 }
 @media (max-width: 600px) {

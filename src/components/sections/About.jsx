@@ -1,6 +1,7 @@
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import PageHeading from '../PageHeading';
+import PortraitMonitor from '../visuals/PortraitMonitor';
 import Reveal from '../motion/Reveal';
 
 export default function About() {
@@ -13,17 +14,7 @@ export default function About() {
         aside="Gangaprasad Boddawar"
       />
       <div className="about-grid">
-        <Reveal className="portrait-frame">
-          <img
-            src={`${import.meta.env.BASE_URL}profile.jpg`}
-            alt="Gangaprasad Boddawar"
-            width="896"
-            height="1200"
-          />
-          <span className="portrait-caption">
-            <MapPin size={14} aria-hidden="true" /> Nanded, India
-          </span>
-        </Reveal>
+        <PortraitMonitor />
         <Reveal className="about-copy">
           <p className="about-lead">
             I’m Gangaprasad, a full stack engineer who cares as much about how a product feels as

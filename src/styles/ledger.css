@@ -107,8 +107,8 @@ html {
 }
 .record-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xl) var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
 }
 .record-card {
   min-width: 0;
@@ -118,8 +118,12 @@ html {
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-top: 1px solid var(--color-ink);
-  padding-top: var(--space-sm);
+}
+.record-link svg {
+  display: inline-block;
+  vertical-align: 0.04em;
+  margin-left: 0.28em;
+  color: var(--color-muted);
 }
 .record-link::after {
   content: '';
@@ -131,7 +135,7 @@ html {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  min-height: 32px;
+  min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -161,6 +165,9 @@ html {
 }
 .record-meta span:first-child {
   color: var(--color-focus);
+  font-variant-numeric: tabular-nums;
+  border-right: 1px solid var(--color-rule);
+  padding-right: var(--space-sm);
 }
 .record-copy h3 {
   margin: var(--space-xs) 0;
@@ -177,7 +184,18 @@ html {
   margin-top: var(--space-sm);
 }
 .record-stack {
-  margin-top: var(--space-3xs);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  padding: 0;
+  list-style: none;
+  margin: var(--space-xs) 0 0;
+}
+.record-stack li {
+  padding: 2px var(--space-xs);
+  border-radius: 5px;
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
 }
 .record-edge {
   display: flex;
@@ -193,30 +211,31 @@ html {
 }
 .record-index .record-layout {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) minmax(132px, 0.25fr);
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr) max-content;
   align-items: center;
   gap: clamp(var(--space-md), 3vw, var(--space-2xl));
-  padding: var(--space-md) 0;
-  border-color: var(--color-rule);
+  padding-block: clamp(var(--space-lg), 2.6vw, var(--space-2xl));
+  border-bottom: 1px solid var(--color-rule);
 }
 .record-index .record-card:first-child .record-layout {
-  border-color: var(--color-ink);
+  padding-top: 0;
+}
+.record-index .record-image {
+  aspect-ratio: 1.85;
 }
 .record-index .record-copy {
   padding: 0;
 }
 .record-index .record-copy h3 {
-  margin: var(--space-2xs) 0;
-}
-.record-index .record-credits {
-  margin-top: var(--space-2xs);
+  margin: var(--space-xs) 0;
 }
 .record-index .record-edge {
   margin: 0;
   border: 0;
-  gap: var(--space-xs);
-  justify-content: flex-end;
-  align-self: start;
+  padding: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
 }
 .build-note {
   display: grid;
@@ -253,32 +272,42 @@ html {
   display: block;
   color: var(--color-muted);
 }
-.portrait-frame,
-.about-preview-portrait,
-.contact-form,
-.education-card,
-.capability,
-.portrait-frame img {
+.contact-form {
   border-radius: var(--radius-card);
 }
-.page-heading {
+.contact-page .page-heading {
   border-top: 1px solid var(--color-ink);
   padding-top: clamp(var(--space-lg), 4vw, var(--space-2xl));
 }
-.directory.section,
-.about-section.section,
 .contact-page.section {
   padding-top: 0;
 }
-.directory .page-heading h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(64px, 7.7vw, 110px);
-  letter-spacing: -0.04em;
-  line-height: 0.91;
+.directory .title-line,
+.about-section .title-line {
+  font-style: normal;
 }
-.filter-toolbar {
-  margin-bottom: var(--space-md);
+.directory .view-switch button {
+  position: relative;
+  isolation: isolate;
+}
+.directory .view-switch button[aria-pressed='true'] {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-inline: var(--space-sm);
+  background: transparent;
+}
+.view-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.view-selection {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-paper-3);
 }
 .inspection {
   position: fixed;
@@ -458,9 +487,6 @@ html {
   }
 }
 @media (max-width: 900px) {
-  .record-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .build-note {
     gap: var(--space-lg);
   }
@@ -490,16 +516,49 @@ html {
     grid-template-columns: minmax(0, 1fr);
   }
   .record-index .record-layout {
-    grid-template-columns: 80px minmax(0, 1fr);
-    gap: var(--space-2xs) var(--space-sm);
+    grid-template-columns: minmax(0, 1fr) clamp(82px, 25vw, 165px);
+    grid-template-areas:
+      'meta image'
+      'title image'
+      'summary summary'
+      'credit credit'
+      'stack stack'
+      'actions actions';
+    gap: var(--space-xs) var(--space-sm);
     align-items: start;
   }
   .record-index .record-image {
-    aspect-ratio: 1;
+    grid-area: image;
+    aspect-ratio: 1.4;
+  }
+  .record-index .record-copy {
+    display: contents;
+  }
+  .record-index .record-meta {
+    grid-area: meta;
+  }
+  .record-index .record-copy h3 {
+    grid-area: title;
+    margin: 0;
+    align-self: start;
+  }
+  .record-index .record-copy p {
+    grid-area: summary;
+  }
+  .record-index .record-credits {
+    grid-area: credit;
+    margin: 0;
+  }
+  .record-index .record-stack {
+    grid-area: stack;
+    margin: 0;
   }
   .record-index .record-edge {
-    grid-column: 2;
-    justify-content: space-between;
+    grid-area: actions;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-lg);
   }
   .build-note {
     grid-template-columns: minmax(0, 1fr);

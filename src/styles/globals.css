@@ -1521,68 +1521,6 @@ main:focus {
   justify-content: space-between;
   gap: var(--space-md);
 }
-.folio-volumes {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-2xs);
-  border-radius: var(--radius-control);
-  background: color-mix(in oklab, var(--color-paper) 65%, transparent);
-  border: 1px solid var(--color-rule);
-}
-.folio-surface-paper .folio-volumes {
-  background: var(--color-paper-2);
-}
-.folio-volume-tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 44px;
-  padding: var(--space-xs) var(--space-md);
-  border: 0;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-ink-2);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.folio-volume-tab > span {
-  position: relative;
-  z-index: 1;
-}
-.folio-volume-tab.is-selected {
-  color: var(--color-ink);
-}
-.folio-volume-bg {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-paper);
-  box-shadow: 0 2px 8px var(--color-shadow);
-  z-index: 0;
-}
-.folio-volume-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-pill);
-  flex-shrink: 0;
-}
-.swatch-interface {
-  background: var(--color-interface);
-}
-.swatch-intelligence {
-  background: var(--color-intelligence);
-}
-.swatch-infrastructure {
-  background: var(--color-infrastructure);
-}
-.folio-volume-count {
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
 .folio-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -1931,26 +1869,6 @@ main:focus {
   top: 0;
   overflow: visible;
   pointer-events: none;
-}
-.folio-hint {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  width: max-content;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-lg);
-  color: var(--color-ink);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-rule);
-  background: var(--color-paper);
-}
-.folio-hint:hover {
-  border-color: var(--color-ink);
 }
 .project-modal-backdrop {
   position: fixed;
@@ -2380,16 +2298,6 @@ main:focus {
   }
   .folio-toolbar {
     align-items: stretch;
-  }
-  .folio-volumes {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .folio-volume-tab {
-    flex: 1;
-    justify-content: center;
-    padding-inline: var(--space-xs);
-    font-size: var(--text-xs);
   }
   .folio-root {
     height: clamp(580px, 84dvh, 680px);
