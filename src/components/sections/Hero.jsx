@@ -1,57 +1,49 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
-import BuildStack from '../visuals/BuildStack';
+import { specimens } from '../../data/beneath';
+import { EnclaviaBeneath } from '../loupe/Drawings';
+import Specimen from '../loupe/Specimen';
+import { useCaseLink } from '../../hooks/useCaseLink';
 
 export default function Hero() {
-  const reduced = useReducedMotion();
-
-  function jumpToProjects() {
-    const projects = document.getElementById('projects');
-    projects?.focus({ preventScroll: true });
-    projects?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
-  }
-
+  const { personal } = portfolioData;
+  const { pathname } = useLocation();
+  const openCase = useCaseLink();
   return (
-    <section className="hero container" aria-labelledby="hero-title">
-      <motion.div
-        className="hero-heading"
-        initial={reduced ? false : { y: 10 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <h1 id="hero-title">
-          From first click
-          <br />
-          to final deploy.
-        </h1>
-        <div className="hero-intro">
-          <p>I’m Gangaprasad. I build interfaces, AI, and the cloud systems underneath.</p>
-          <div className="hero-actions">
-            <Link to="/works" className="button button-primary">
-              Explore my work
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-            <a
-              href={portfolioData.personal.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="resume-link"
-            >
-              View résumé
-            </a>
-          </div>
+    <section className="hero-look container" aria-labelledby="hero-title">
+      <div className="hero-look-copy">
+        <h1 id="hero-title">Gangaprasad Boddawar builds AI products and the systems beneath them.</h1>
+        <p className="hero-look-lede">
+          Full stack and AI engineer. React and Next.js on the surface; FastAPI, PostgreSQL with
+          pgvector and Cloud Run underneath. Most recently at Enclavia.
+        </p>
+        <div className="hero-look-actions">
+          <Link to="/works" className="button button-primary">
+            See the work
+          </Link>
+          <a className="button button-light" href={`mailto:${personal.email}`}>
+            Email me
+          </a>
         </div>
-      </motion.div>
-      <BuildStack />
-      <div className="hero-bottom">
-        <span>Full stack engineer. Based in India.</span>
-        <button className="scroll-prompt" type="button" onClick={jumpToProjects}>
-          A few things I’ve built
-          <ArrowDown size={16} aria-hidden="true" />
-        </button>
       </div>
+      <Specimen
+        specimen={specimens.enclavia}
+        drawing={<EnclaviaBeneath />}
+        priority
+        thumbSlug="enclavia"
+        label="Inspection points on Enclavia.ai"
+        actions={
+          <Link
+            className="tool-button tool-button-strong"
+            to={{ pathname, search: '?project=enclavia' }}
+            state={{ inspection: true }}
+            onClick={(event) => openCase.go(event, 'enclavia')}
+          >
+            Open the Enclavia case <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+        }
+      />
     </section>
   );
 }

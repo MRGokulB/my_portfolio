@@ -93,7 +93,7 @@ export const portfolioData = {
       title: "Autonomous Proposal Capture & Compliance Engine",
       description:
         "A high-reliability proposal capture system orchestrating solicitation interpretation, pgvector semantic search, async durable job queues, and deterministic WeasyPrint PDF compilation.",
-      image: `${import.meta.env.BASE_URL}assets/proposal-compliance-engine.jpg`,
+      image: `${import.meta.env.BASE_URL}assets/plates/registration-1168.webp`,
       tags: ["FastAPI", "Python", "pgvector", "PostgreSQL", "Cloud Run", "WeasyPrint"],
       liveUrl: "",
       githubUrl: "https://github.com/MRGokulB",

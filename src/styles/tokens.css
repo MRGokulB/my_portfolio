@@ -1,18 +1,18 @@
 :root {
-  --color-paper: oklch(97% 0.006 270);
-  --color-paper-2: oklch(94% 0.008 270);
-  --color-paper-3: oklch(90% 0.012 270);
-  --color-ink: oklch(25% 0.009 45);
-  --color-ink-2: oklch(39% 0.01 45);
-  --color-muted: oklch(48% 0.009 270);
-  --color-rule: oklch(84% 0.009 270);
+  --color-paper: #f3f1ec;
+  --color-paper-2: #eae7e0;
+  --color-paper-3: #e0dcd3;
+  --color-ink: #1e1b18;
+  --color-ink-2: #3a3530;
+  --color-muted: #5a544c;
+  --color-rule: #d8d3c9;
   --color-field: oklch(91% 0.035 160);
-  --color-accent: oklch(68% 0.18 35);
-  --color-accent-ink: oklch(22% 0.025 35);
-  --color-focus: oklch(46% 0.19 35);
-  --color-interface: oklch(80% 0.09 305);
-  --color-intelligence: oklch(88% 0.11 90);
-  --color-infrastructure: oklch(83% 0.06 165);
+  --color-accent: #c8411b;
+  --color-accent-ink: #ffffff;
+  --color-focus: #a8350f;
+  --color-interface: #b9a6f5;
+  --color-intelligence: #f2c14e;
+  --color-infrastructure: #7fd1ae;
   --color-error: oklch(47% 0.17 30);
   --color-success: oklch(43% 0.09 155);
   --color-overlay: oklch(25% 0.009 45 / 0.14);
@@ -20,7 +20,7 @@
   --color-highlight: oklch(99% 0.004 270 / 0.6);
   --font-display: 'Clash Grotesk', 'Figtree', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-code: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
   --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;
@@ -38,10 +38,10 @@
   --text-lg: 1.125rem;
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
-  --text-display: clamp(3rem, 5.8vw, 5.5rem);
-  --text-section: clamp(2.25rem, 4vw, 3.75rem);
-  --text-title: clamp(1.5rem, 2.3vw, 2.25rem);
-  --text-lead: clamp(1.125rem, 1.6vw, 1.5rem);
+  --text-display: clamp(2.6rem, 1.4rem + 4.2vw, 5.5rem);
+  --text-section: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  --text-title: clamp(1.3rem, 1rem + 0.9vw, 1.9rem);
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
   --container: 1440px;
   --gutter: 64px;
   --gap-columns: 32px;
@@ -66,7 +66,7 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
-  --tracking-display: -0.035em;
+  --tracking-display: -0.03em;
   --color-night: #102522;
   --color-night-rule: #798780;
   --color-light: #f6f3ea;
@@ -87,4 +87,10 @@
   --color-aura-intelligence: oklch(88% 0.11 90 / 0.24);
   --color-aura-infrastructure: oklch(83% 0.06 165 / 0.26);
   --font-serif: 'Instrument Serif', Georgia, serif;
+  --color-graphite: #12171a;
+  --color-graphite-2: #1b2226;
+  --color-graphite-line: #2c363b;
+  --color-graphite-text: #c9d2d6;
+  --color-graphite-muted: #8e9a9f;
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -57,16 +57,14 @@
 
     <!-- Typography Preconnect -->
     <link rel="preconnect" href="https://api.fontshare.com" />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@600,700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts load without blocking first paint; the hero capture is preloaded. -->
+    <link rel="preload" as="image" href="%BASE_URL%assets/enclavia-showcase.jpg" fetchpriority="high" />
+    <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@600,700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@600,700&display=swap" /></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
 
     <!-- Comprehensive Structured Data: SEO, AEO (Answer Engines), and GEO (Generative Engines) -->
     <script type="application/ld+json">

@@ -103,15 +103,10 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
-        {pathname === '/contact' ? (
-          <a className="header-contact" href={personal.resume} target="_blank" rel="noreferrer">
-            View résumé <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        ) : (
-          <Link to="/contact" className="header-contact">
-            Let’s talk <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        )}
+        <a className="header-contact" href={personal.resume} target="_blank" rel="noreferrer">
+          Résumé <span className="sr-only">(PDF, opens in a new tab)</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
       </header>
       <main id="main-content" ref={mainRef} tabIndex={-1}>
         <motion.div

@@ -4,12 +4,14 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { projectGroups } from '../data/projectGroups';
 import { portfolioData } from '../data/portfolio';
 import { records, projectNumber } from '../data/projectRecords';
+import { useCaseLink } from '../hooks/useCaseLink';
 import IllustrativePlate from './IllustrativePlate';
 import ProjectImage from './ProjectImage';
 
 export default function ProjectCard({ project, index, layoutKey }) {
   const { pathname, search } = useLocation();
   const reduced = useReducedMotion();
+  const openCase = useCaseLink();
   const record = records[project.id];
   const query = new URLSearchParams(search);
   query.set('project', record.slug);
@@ -35,9 +37,12 @@ export default function ProjectCard({ project, index, layoutKey }) {
       }
     >
       <div className="record-layout">
-        <div className="record-image">
+        <div
+          className="record-image"
+          data-vt={record.slug}
+        >
           {record.plate ? (
-            <IllustrativePlate name={record.plate} />
+            <IllustrativePlate name={record.plate} alt="" />
           ) : (
             <ProjectImage project={project} loading="lazy" />
           )}
@@ -48,7 +53,12 @@ export default function ProjectCard({ project, index, layoutKey }) {
             <span>{projectGroups[project.id]}</span>
           </div>
           <h3>
-            <Link to={to} state={{ inspection: true }} className="record-link">
+            <Link
+              to={to}
+              state={{ inspection: true }}
+              className="record-link"
+              onClick={(event) => openCase.go(event, record.slug)}
+            >
               {record.title}
               <ArrowUpRight size={18} aria-hidden="true" />
               <span className="sr-only"> project record</span>

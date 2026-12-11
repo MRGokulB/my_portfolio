@@ -3,9 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { FolderOpen, Grid2X2, List } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import { projectGroups } from '../../data/projectGroups';
-import { records } from '../../data/projectRecords';
 import ProjectCard from '../ProjectCard';
-import ProjectFolioFolder from '../visuals/ProjectFolioFolder';
+import FolderView from '../visuals/FolderView';
 import PageHeading from '../PageHeading';
 
 const categories = [
@@ -101,10 +100,7 @@ export default function WorksDirectory() {
       </div>
       <h2 className="sr-only">Projects</h2>
       {view === 'folder' ? (
-        <ProjectFolioFolder
-          category={filter}
-          onSelectProject={(project) => update('project', records[project.id].slug, true)}
-        />
+        <FolderView category={filter} />
       ) : (
         <div className={view === 'grid' ? 'record-grid' : 'record-index'}>
           {projects.map((project, index) => (
